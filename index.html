@@ -751,23 +751,32 @@
 
                     <!-- 4 · RESPUESTA — ¿Sabías que...? (diapositiva 4) -->
                     <div id="sq-btc" class="sq-step hidden">
-                        <p class="sq-fact">BTC: Medio de pago</p>
                         <img src="images/bitcoin.png" alt="Ícono de Bitcoin" class="crypto-icon">
-                        <button type="button" class="sq-option" id="sq-btc-ok" data-value="ok" onclick="sqGo('sq-eth', this)">📚 ¡Tiene todo el sentido, continuemos!</button>
+                        <p class="sq-fact sq-coin"><span class="sq-coin-name">Bitcoin · BTC</span>Medio de pago</p>
+                        <div class="sq-coin-nav">
+                            <span class="sq-coin-dots" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span>
+                            <button type="button" class="sq-next" id="sq-btc-ok" data-value="ok" onclick="sqGo('sq-eth', this)">Siguiente ›</button>
+                        </div>
                     </div>
 
                     <!-- 4 · RESPUESTA — ¿Sabías que...? (diapositiva 5) -->
                     <div id="sq-eth" class="sq-step hidden">
-                        <p class="sq-fact">ETH: Contratos inteligentes y aplicaciones descentralizadas.</p>
                         <img src="images/ethereum.png" alt="Ícono de Ethereum" class="crypto-icon">
-                        <button type="button" class="sq-option" id="sq-eth-ok" data-value="ok" onclick="sqGo('sq-xrp', this)">💡 ¡Entendido, continuemos!</button>
+                        <p class="sq-fact sq-coin"><span class="sq-coin-name">Ethereum · ETH</span>Contratos inteligentes y aplicaciones descentralizadas</p>
+                        <div class="sq-coin-nav">
+                            <span class="sq-coin-dots" aria-label="2 de 3"><i></i><i class="on"></i><i></i></span>
+                            <button type="button" class="sq-next" id="sq-eth-ok" data-value="ok" onclick="sqGo('sq-xrp', this)">Siguiente ›</button>
+                        </div>
                     </div>
 
                     <!-- 4 · RESPUESTA — ¿Sabías que...? (diapositiva 6) -->
                     <div id="sq-xrp" class="sq-step hidden">
-                        <p class="sq-fact">XRP: Transferencias globales rápidas y eficientes.</p>
                         <img src="images/xrp.svg" alt="Ícono de XRP" class="crypto-icon">
-                        <button type="button" class="sq-option" id="sq-xrp-ok" data-value="ok" onclick="sqGo('q7', this)">📚 ¡Tiene todo el sentido, continuemos!</button>
+                        <p class="sq-fact sq-coin"><span class="sq-coin-name">XRP</span>Transferencias globales rápidas y eficientes</p>
+                        <div class="sq-coin-nav">
+                            <span class="sq-coin-dots" aria-label="3 de 3"><i></i><i></i><i class="on"></i></span>
+                            <button type="button" class="sq-next" id="sq-xrp-ok" data-value="ok" onclick="sqGo('q7', this)">Continuar ›</button>
+                        </div>
                     </div>
 
                     <!-- 5 · PREGUNTA — El riesgo real -->
@@ -797,19 +806,34 @@
             <style>
                 /* Todo el quiz usa la misma tipografía del cuestionario (#questionnaire en styles.css) */
                 #questionnaire .sq-start { font-family: var(--font-primary); font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.35; color: var(--color-primary); margin: 0 0 1.5rem; text-align: left; }
-                #questionnaire .sq-step { animation: sqFade 0.35s ease; }
+                #questionnaire .sq-step { animation: sqFade 0.2s ease-out; }
                 #questionnaire .sq-empty { display: none; }
                 #sq-r6 .sq-fact { margin-bottom: 0; padding-bottom: .35rem; }
                 #sq-r6 .sq-fact + p { margin-top: 0; padding-top: 0; font-weight: 500; }
                 #questionnaire .sq-cta { border-left: none; padding-left: 0; text-align: center; margin: 0; }
                 #questionnaire .crypto-icon { height: 85px; width: 85px; object-fit: contain; display: block; margin: -0.5rem auto 2rem; filter: drop-shadow(0 4px 15px rgba(0, 150, 220, .4)); animation: floatAnim 4s ease-in-out infinite alternate; }
                 /* Opciones: botón completo clicable, con el mismo aspecto que las opciones del cuestionario */
-                #questionnaire .sq-option { font-family: var(--font-reading); font-size: var(--font-size-reading); line-height: var(--line-height-reading); display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.15rem 1.5rem; margin: 0 0 1rem; background: var(--tint-1); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: all .3s cubic-bezier(.25, .8, .25, 1); }
+                #questionnaire .sq-option { font-family: var(--font-reading); font-size: var(--font-size-reading); line-height: var(--line-height-reading); display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.15rem 1.5rem; margin: 0 0 1rem; background: var(--tint-1); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
                 #questionnaire .sq-option::after { content: "›"; font-size: 1.5rem; line-height: 1; color: var(--color-primary); opacity: .6; transition: transform .2s ease, opacity .2s ease; }
-                #questionnaire .sq-option:hover, #questionnaire .sq-option:focus-visible { background: var(--tint-primary); border: 1px solid var(--glow-line); color: var(--text-strong); outline: none; }
-                #questionnaire .sq-option:hover::after { opacity: 1; transform: translateX(4px); }
+                #questionnaire .sq-option:focus-visible { background: var(--tint-primary); border: 1px solid var(--glow-line); color: var(--text-strong); outline: none; }
+                @media (hover: hover) and (pointer: fine) {
+                    #questionnaire .sq-option:hover { background: var(--tint-primary); border: 1px solid var(--glow-line); color: var(--text-strong); }
+                    #questionnaire .sq-option:hover::after { opacity: 1; transform: translateX(4px); }
+                    #questionnaire .sq-next:hover { color: var(--color-primary); border-color: var(--color-primary); }
+                }
                 #questionnaire .sq-option.is-picked { background: var(--tint-primary-strong); border: 1px solid var(--color-primary); color: var(--text-strong); }
                 @media (max-width: 480px) { #questionnaire .sq-option { padding: 1rem; } }
+                /* BTC · ETH · XRP: nombre + función, y avance discreto */
+                #questionnaire .sq-step > .crypto-icon:first-child { margin: 0 auto 1.25rem; }
+                #questionnaire .sq-coin { text-align: center; border-left: none; padding-left: 0; margin-bottom: 1.25rem; }
+                #questionnaire .sq-coin-name { display: block; font-family: var(--font-primary); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: .35rem; }
+                #questionnaire .sq-coin-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+                #questionnaire .sq-coin-dots { display: flex; gap: .4rem; }
+                #questionnaire .sq-coin-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+                #questionnaire .sq-coin-dots i.on { background: var(--color-primary); }
+                #questionnaire .sq-next { font-family: var(--font-reading); font-size: .95rem; font-weight: 500; padding: .55rem 1.1rem; background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-muted); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color .15s ease, border-color .15s ease; }
+                #questionnaire .sq-next:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+                #questionnaire .sq-next.is-picked { color: var(--color-primary); border-color: var(--color-primary); }
                 @keyframes sqFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
             </style>
 
@@ -845,7 +869,7 @@
                         target.classList.remove('hidden');
                         setProgress((PROGRESS[id] / TOTAL) * 100);
                         var box = document.getElementById('questionnaire');
-                        if (!noScroll && box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        if (!noScroll && box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'auto', block: 'start' });
                     }
                     function goSection(section) {
                         if (typeof showContent === 'function') showContent(section);
@@ -869,7 +893,7 @@
                         if (busy) return;
                         busy = true;
                         pick(btn);
-                        setTimeout(function () { show(id); busy = false; }, btn ? 220 : 0);
+                        setTimeout(function () { show(id); busy = false; }, btn ? 120 : 0);
                     };
 
                     // "¡Totalmente, quiero unirme!": abre la ventana emergente; al cerrarla lleva a Contacto
@@ -957,7 +981,7 @@
                     </div>
                     <div class="qr-container">
                         <div class="qr-telefono" id="qr-whatsapp-contacto" style="display: none;">
-                            <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.src='images/contacto.png'">
+                            <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.onerror=null;this.src='images/contacto.png'">
                         </div>
                         <div class="qr-telefono" id="qr-telefono-contacto" style="display: none;">
                             <img src="images/contacto.png" alt="Código QR de contacto telefónico">
@@ -1003,7 +1027,7 @@
 
             <div class="qr-container">
                 <div class="qr-telefono" id="modal-qr-whatsapp" style="display: none;">
-                    <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.src='images/contacto.png'">
+                    <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.onerror=null;this.src='images/contacto.png'">
                 </div>
                 <div class="qr-telefono" id="modal-qr-telefono" style="display: none;">
                     <img src="images/contacto.png" alt="Código QR de contacto telefónico">
