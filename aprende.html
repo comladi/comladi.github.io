@@ -1,0 +1,406 @@
+<!--
+  SECCIÓN "APRENDE" · SEGURIDAD Y PREVENCIÓN DE FRAUDES
+  Contenido unificado de: seguridad-web3.html, guia-seguridad.html y
+  ciberseguridad financiera y prevención de fraudes.html
+
+  Adaptado a CursoCripto: usa solo las variables de styles.css (--surface-article,
+  --glow-line, --color-primary, --link, --positive, --danger-text...), así que
+  funciona en modo oscuro y claro sin tocar styles.css ni script.js.
+  Los estilos de abajo solo aplican dentro de #aprende-content.
+
+  Se carga automáticamente desde script.js (loadAprende) dentro de
+  <section id="aprende-content" class="content"></section> en index.html.
+-->
+<style>
+  #aprende-content .aprende { width: 100%; text-align: left; }
+
+  /* --- Tarjeta base (mismo look que .web3-article / .guia-article) --- */
+  #aprende-content .aprende-header,
+  #aprende-content .aprende-modulo {
+    background: var(--surface-article);
+    border: 1px solid var(--glow-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 2.25rem 2rem;
+    margin: 0 0 1.75rem;
+    scroll-margin-top: 95px; /* compensa la barra de navegación fija */
+  }
+
+  /* --- Tipografía --- */
+  #aprende-content .aprende-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 .75rem;
+    text-align: left;
+  }
+  #aprende-content .aprende-modulo-title {
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: var(--color-secondary);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+  }
+  #aprende-content .aprende-num {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  #aprende-content .aprende p {
+    color: var(--text-on-surface);
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1rem;
+  }
+  #aprende-content .aprende p:last-child { margin-bottom: 0; }
+  #aprende-content .aprende a:not(.cta-button) {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #aprende-content .aprende a:not(.cta-button):hover { color: var(--warm-text); }
+  #aprende-content .aprende strong { color: var(--text-strong); }
+
+  /* --- Etiquetas (Web3 / Nivel avanzado) --- */
+  #aprende-content .aprende-etiqueta {
+    display: inline-block;
+    font-family: var(--font-reading);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    color: var(--warm-text);
+    border: 1px solid currentColor;
+    vertical-align: middle;
+  }
+
+  /* --- Índice --- */
+  #aprende-content .aprende-header > p { color: var(--text-muted); }
+  #aprende-content .aprende-indice ol {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+  }
+  #aprende-content .aprende-indice li { margin: 0; }
+  #aprende-content .aprende-indice a:not(.cta-button) {
+    display: inline-block;
+    padding: .5rem .9rem;
+    border-radius: 999px;
+    background: var(--tint-2);
+    border: 1px solid var(--line-strong);
+    color: var(--text-on-surface);
+    text-decoration: none;
+    font-size: .92rem;
+    transition: var(--transition-smooth);
+  }
+  #aprende-content .aprende-indice a:not(.cta-button):hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  /* --- Rejillas de tarjetas --- */
+  #aprende-content .aprende-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  #aprende-content .aprende-grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  #aprende-content .aprende-card {
+    background: var(--surface-inset);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    scroll-margin-top: 95px;
+  }
+  #aprende-content .aprende-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-strong);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: auto;
+    display: block;
+  }
+  #aprende-content .aprende-card-title .aprende-etiqueta { margin-left: .35rem; }
+  #aprende-content .aprende-card p { margin: 0; }
+
+  /* --- Cajas Señal / Acción --- */
+  #aprende-content .aprende-alerta,
+  #aprende-content .aprende-accion {
+    padding: .75rem .9rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid;
+  }
+  #aprende-content .aprende-alerta {
+    background: var(--negative-bg);
+    border-left-color: var(--danger-text);
+  }
+  #aprende-content .aprende-accion {
+    background: var(--positive-bg);
+    border-left-color: var(--positive);
+  }
+  #aprende-content .aprende-relacion {
+    font-size: .92rem !important;
+    color: var(--text-muted) !important;
+    margin-top: auto !important;
+  }
+
+  /* --- Módulo 4 --- */
+  #aprende-content .aprende-puente {
+    background: var(--tint-1);
+    border: 1px dashed var(--line-secondary);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+  }
+  #aprende-content .aprende-bloque { margin-top: 1.75rem; }
+  #aprende-content .aprende-bloque-title {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0 0 .75rem;
+    padding: 0;
+    border: 0;
+    width: auto;
+    display: block;
+  }
+  #aprende-content .aprende-encorto {
+    border-left: 3px solid var(--color-secondary);
+    padding-left: .9rem;
+  }
+
+  /* --- Cierre --- */
+  #aprende-content .aprende-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  #aprende-content .aprende-acciones .cta-button { margin: 0; }
+  #aprende-content .aprende-aviso {
+    font-size: .9rem !important;
+    color: var(--text-muted) !important;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1rem;
+    margin-top: 1.75rem !important;
+  }
+
+  @media (max-width: 600px) {
+    #aprende-content .aprende-header,
+    #aprende-content .aprende-modulo { padding: 1.5rem 1.1rem; }
+    #aprende-content .aprende-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="aprende">
+
+  <!-- ===================== ENCABEZADO E ÍNDICE ===================== -->
+  <header class="aprende-header">
+    <h1 class="aprende-title">Seguridad y prevención de fraudes</h1>
+    <p>Aprende a reconocer las estafas financieras y Web3 más comunes antes de que te alcancen: qué señales buscar, qué hacer en cada caso y cómo se protege la tecnología por dentro.</p>
+    <nav class="aprende-indice" aria-label="Módulos de Aprende">
+      <ol>
+        <li><a href="#aprende-modulo-1">1 · Señales de alerta</a></li>
+        <li><a href="#aprende-modulo-2">2 · Las 6 estafas más comunes</a></li>
+        <li><a href="#aprende-modulo-3">3 · Estafas en auge en LATAM</a></li>
+        <li><a href="#aprende-modulo-4">4 · Seguridad Web3 a fondo</a></li>
+        <li><a href="#aprende-cierre">Cierre</a></li>
+      </ol>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================== -->
+  <!-- MÓDULO 1 · SEÑALES DE ALERTA                                   -->
+  <!-- ============================================================== -->
+  <section id="aprende-modulo-1" class="aprende-modulo">
+    <h2 class="aprende-modulo-title"><span class="aprende-num">Módulo 1</span> Señales de alerta antes de hacer clic</h2>
+
+    <p>
+      Navegar por el ecosistema financiero digital, incluida la Web3 y las tecnologías descentralizadas, ofrece grandes oportunidades de autonomía financiera, pero también expone a los usuarios novatos a ataques cibernéticos y esquemas fraudulentos. Estas son las señales que aparecen (casi) en todas las estafas.
+    </p>
+
+    <div class="aprende-grid aprende-grid-2">
+      <div id="aprende-senal-1" class="aprende-card">
+        <h3 class="aprende-card-title">⏱️ 1. La urgencia es la señal número uno</h3>
+        <p>Ninguna oportunidad legítima exige que decidas antes de entender el escenario. En Web3 suele aparecer como temporizadores en cuenta regresiva para obligarte a conectar tu billetera sin verificar la URL. Recuérdalo siempre: la prisa es mala consejera.</p>
+      </div>
+      <div id="aprende-senal-2" class="aprende-card">
+        <h3 class="aprende-card-title">🔗 2. Nunca hagas clic en el link que llegó</h3>
+        <p>El link que llega listo por correo, DM, WhatsApp o comentario es el vector más común de estafa. La regla es clara: <strong>tú vas al servicio. El servicio no viene a ti.</strong></p>
+      </div>
+      <div id="aprende-senal-3" class="aprende-card">
+        <h3 class="aprende-card-title">🔒 3. Si te piden dinero para liberar tu dinero, es estafa</h3>
+        <p>Una plataforma legítima no cobra por devolver lo que es tuyo. Si el retiro solo sale después de un nuevo depósito, el monto anterior probablemente ya no está ahí.</p>
+      </div>
+      <div id="aprende-senal-4" class="aprende-card">
+        <h3 class="aprende-card-title">📄 4. Inexistencia de documentación técnica <span class="aprende-etiqueta">Web3</span></h3>
+        <p>Carecen de enlaces a repositorios de código abierto (como GitHub) o auditorías de contratos inteligentes realizables por terceros.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================== -->
+  <!-- MÓDULO 2 · LAS 6 ESTAFAS MÁS COMUNES                           -->
+  <!-- ============================================================== -->
+  <section id="aprende-modulo-2" class="aprende-modulo">
+    <h2 class="aprende-modulo-title"><span class="aprende-num">Módulo 2</span> Las 6 estafas más comunes</h2>
+
+    <div class="aprende-grid">
+
+      <div class="aprende-card">
+        <h3 class="aprende-card-title">👤 1. Acceso no autorizado a la cuenta</h3>
+        <p>Alguien entra a tu cuenta sin que te des cuenta y observa en silencio, a veces durante semanas.</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> activa la verificación en dos pasos, revisa los dispositivos conectados y cierra la sesión al terminar de usarla.</p>
+      </div>
+
+      <div class="aprende-card">
+        <h3 class="aprende-card-title">👛 2. Permisos que drenan la billetera</h3>
+        <p>Autorizas una conexión inofensiva y olvidas que sigue activa.</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> revisa y revoca los permisos que ya no usas.</p>
+      </div>
+
+      <div id="aprende-estafa-3" class="aprende-card">
+        <h3 class="aprende-card-title">🎧 3. Falso soporte</h3>
+        <p>Alguien se hace pasar por soporte, por un amigo o por un perfil oficial para ganarse tu confianza.</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> el soporte oficial no inicia conversaciones. Nunca compartas tu código de verificación o contraseña.</p>
+        <p class="aprende-relacion">Relacionado: <a href="#aprende-latam-2">Falso mentor</a>.</p>
+      </div>
+
+      <div class="aprende-card">
+        <h3 class="aprende-card-title">📈 4. Rendimiento "demasiado bueno"</h3>
+        <p>Promesa de transformar poco en mucho, con "riesgo cero" y "solo hasta hoy". Ningún protocolo legítimo de blockchain garantiza rendimientos fijos acumulativos.</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> compáralo con el costo de oportunidad. Si paga mucho más que el mercado, hay un riesgo que no estás viendo.</p>
+      </div>
+
+      <div class="aprende-card">
+        <h3 class="aprende-card-title">💔 5. La estafa que empieza con afecto</h3>
+        <p>Semanas de conversación e interés genuino... hasta que aparece una "inversión imperdible".</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> separa el afecto de la billetera. Quien te quiere no administra tus activos.</p>
+      </div>
+
+      <div id="aprende-estafa-6" class="aprende-card">
+        <h3 class="aprende-card-title">🌐 6. Sitio o app clonado</h3>
+        <p>Una página casi idéntica a la verdadera, con una letra cambiada que pasa desapercibida.</p>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> escribe la dirección tú mismo y, si tu exchange o plataforma lo ofrece, activa el Código Anti-Phishing.</p>
+        <p class="aprende-relacion">Es la <a href="#aprende-senal-2">señal 2</a> en acción: tú vas al servicio.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================== -->
+  <!-- MÓDULO 3 · 3 ESTAFAS EN AUGE EN LATAM                          -->
+  <!-- ============================================================== -->
+  <section id="aprende-modulo-3" class="aprende-modulo">
+    <h2 class="aprende-modulo-title"><span class="aprende-num">Módulo 3</span> 3 estafas en auge en LATAM</h2>
+
+    <div class="aprende-grid">
+
+      <div id="aprende-latam-1" class="aprende-card">
+        <h3 class="aprende-card-title">💲 1. Saldo falso</h3>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la <a href="#aprende-senal-3">señal 3</a>: te piden depositar más para poder retirar.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
+      </div>
+
+      <div id="aprende-latam-2" class="aprende-card">
+        <h3 class="aprende-card-title">🧑‍🏫 2. Falso mentor</h3>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
+        <p class="aprende-relacion">Relacionado: <a href="#aprende-senal-2">señal 2</a> y <a href="#aprende-estafa-3">falso soporte</a>.</p>
+      </div>
+
+      <div id="aprende-latam-3" class="aprende-card">
+        <h3 class="aprende-card-title">💬 3. Grupos de señales y apuestas</h3>
+        <p class="aprende-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
+        <p class="aprende-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================== -->
+  <!-- MÓDULO 4 · SEGURIDAD WEB3 A FONDO (NIVEL AVANZADO)             -->
+  <!-- ============================================================== -->
+  <section id="aprende-modulo-4" class="aprende-modulo">
+    <h2 class="aprende-modulo-title"><span class="aprende-num">Módulo 4</span> Seguridad Web3 a fondo <span class="aprende-etiqueta">Nivel avanzado</span></h2>
+
+    <p class="aprende-puente">
+      Este módulo explica cómo se protege la tecnología por dentro. Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
+    </p>
+
+    <p>
+      La seguridad en Web3 es el conjunto de metodologías y arquitecturas criptográficas diseñadas para proteger datos y activos en redes descentralizadas. A diferencia del modelo centralizado de la Web2, la Web3 delega la custodia de los activos de forma directa al usuario final y a redes blockchain auto-ejecutables.
+    </p>
+
+    <div class="aprende-bloque">
+      <h3 class="aprende-bloque-title">🔎 4.1 · Gestión de claves y riesgos de infraestructura</h3>
+      <p class="aprende-encorto"><strong>En corto:</strong> tu clave privada es tu dinero; si se pierde o se filtra, no hay a quién reclamar.</p>
+      <p>
+        El pilar fundamental de la Web3 radica en la administración de claves privadas. Su pérdida implica el extravío irreversible de los fondos al no existir intermediarios institucionales para restablecer credenciales. Al respecto, <a href="https://aws.amazon.com/what-is/web3/" target="_blank" rel="noopener noreferrer">Amazon Web Services (2024)</a> establece que la infraestructura en la nube para Web3 exige computación aislada basada en hardware dedicado (como AWS Nitro Enclaves) para procesar firmas criptográficas sin exponer secretos del sistema operativo. En el plano general de la nube, los <a href="https://access.redhat.com/compliance/ncsc-14-cloud-principles" target="_blank" rel="noopener noreferrer">14 principios de seguridad en la nube del NCSC, documentados por Red Hat</a>, piden diseñar, desarrollar y desplegar los servicios de forma que se minimicen sus amenazas. Aplicado a blockchain, esto se traduce en el endurecimiento (hardening) de los sistemas base de los nodos, indispensable para resistir ataques de denegación de servicio (DDoS) que puedan inhabilitar el acceso a la red de bloques.
+      </p>
+    </div>
+
+    <div class="aprende-bloque">
+      <h3 class="aprende-bloque-title">⚠️ 4.2 · El vector de ataque social: phishing y manipulación de interfaces</h3>
+      <p class="aprende-encorto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Ver <a href="#aprende-senal-2">señal 2</a> y <a href="#aprende-estafa-6">sitio o app clonado</a>.</p>
+      <p>
+        El phishing en Web3 opera mediante la suplantación de interfaces visuales o el secuestro de nombres de dominio (DNS), induciendo al usuario a ejecutar firmas maliciosas. Para contrarrestarlo, el estándar global <a href="https://scs.owasp.org/SCSVS/" target="_blank" rel="noopener noreferrer">SCSVS de la Fundación OWASP (2026)</a> exige reglas estrictas de validación en la autenticación del origen de los mensajes firmados. Asimismo, las directrices de seguridad de <a href="https://scs.owasp.org/handbooks/07-infrastructure-security/" target="_blank" rel="noopener noreferrer">OWASP (2026)</a> alinean estas defensas con la Arquitectura de Confianza Cero (Zero Trust), tratando cualquier interacción del front-end como inherentemente hostil antes de procesar transacciones en la red.
+      </p>
+    </div>
+
+    <div class="aprende-bloque">
+      <h3 class="aprende-bloque-title">💡 4.3 · Contratos inteligentes y seguridad económica</h3>
+      <p class="aprende-encorto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (<a href="#aprende-senal-4">señal 4</a>).</p>
+      <p>
+        Los contratos inteligentes ejecutan lógica de negocios de forma autónoma, pero fallas como el control de acceso deficiente o la reentrada generan exploits masivos. El estándar <a href="https://scs.owasp.org/sctop10/" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10 (2026)</a> clasifica estas vulnerabilidades lógicas como las amenazas críticas del sector. Para mitigarlas, líderes como <a href="https://developers.uniswap.org/docs/protocols/v3/audits" target="_blank" rel="noopener noreferrer">Uniswap Labs</a> someten sus contratos a auditorías independientes, mantienen programas de recompensas por errores y promueven resiliencia económica frente a la manipulación de oráculos de precios. Paralelamente, auditoras como <a href="https://www.certik.com/products/formal-verification" target="_blank" rel="noopener noreferrer">CertiK</a>, fundada por académicos de Yale y Columbia, impulsan el uso de análisis estático de código y verificación formal matemática para probar la precisión del software.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================== -->
+  <!-- CIERRE                                                         -->
+  <!-- ============================================================== -->
+  <section id="aprende-cierre" class="aprende-modulo">
+    <h2 class="aprende-modulo-title">➡️ Un ecosistema en evolución que invita al aprendizaje</h2>
+    <p>
+      La seguridad descentralizada es una disciplina dinámica en donde la innovación tecnológica y las amenazas avanzan simultáneamente. La alfabetización fintech es vital para garantizar la soberanía digital de los usuarios. Te invitamos a expandir tus horizontes profesionales estudiando los nuevos estándares de la industria; tu aprendizaje hoy definirá la solidez y resiliencia de la infraestructura del mañana.
+    </p>
+
+    <div class="aprende-acciones">
+      <a href="#cursos" onclick="showContent('cursos'); return false;" class="cta-button">Explorar Cursos</a>
+      <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+    </div>
+
+    <p class="aprende-aviso">
+      Contenido con fines educativos; no constituye asesoría financiera, legal ni de inversión. Consulta nuestro <a href="#descargo-responsabilidad" onclick="showContent('descargo-responsabilidad'); return false;">Descargo de Responsabilidad</a>.
+    </p>
+  </section>
+
+</div>
