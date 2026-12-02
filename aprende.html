@@ -236,6 +236,83 @@
 
   #aprende-content .ap-aviso { font-size: .85rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; }
 
+
+  /* ================= Numeración (insignias) ================= */
+  #aprende-content .ap-num {
+    display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .35rem;
+    margin-right: .55rem; border-radius: .5rem; vertical-align: middle;
+    font-family: var(--font-primary); font-size: .9rem; font-weight: 800; line-height: 1;
+    color: var(--on-primary); background: var(--color-primary);
+    box-shadow: 0 4px 10px -4px var(--color-primary);
+  }
+  #aprende-content .ap-item .ap-h3,
+  #aprende-content .ap-caso .ap-h3 { display: flex; align-items: flex-start; gap: .1rem; line-height: 1.4; }
+  #aprende-content .ap-item .ap-h3 .ap-num,
+  #aprende-content .ap-caso .ap-h3 .ap-num { flex: none; margin-top: -.05rem; }
+  #aprende-content .ap-leccion .ap-h3 { display: flex; align-items: center; }
+
+  /* Submenú: número grande con etiqueta */
+  #aprende-content .ap-submenu { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  #aprende-content .ap-sub { padding: .8rem 1rem .8rem .8rem; gap: .9rem; }
+  #aprende-content .ap-sub-num {
+    width: 3.1rem; height: 3.1rem; border-radius: .7rem; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-family: var(--font-primary);
+    font-size: 1.35rem; font-weight: 800; line-height: 1;
+    background: var(--tint-secondary); color: var(--color-secondary);
+  }
+  #aprende-content .ap-sub-num::before {
+    content: "Paso"; font-size: .52rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; opacity: .85;
+  }
+  #aprende-content .ap-submenu-lecciones .ap-sub-num::before { content: "Lección"; font-size: .46rem; }
+
+  /* Barra de progreso */
+  #aprende-content .ap-prog { display: inline-flex; align-items: center; gap: .3rem; }
+  #aprende-content .ap-prog i { display: block; width: 1.6rem; height: .4rem; border-radius: 99px; background: var(--line-strong); }
+  #aprende-content .ap-prog i.on,
+  #aprende-content .ap-prog i.now { background: var(--color-primary); }
+  #aprende-content .ap-prog i.now { width: 2.4rem; }
+  #aprende-content .ap-prog i.done { background: var(--color-secondary); opacity: .55; }
+  #aprende-content .ap-prog-txt { margin-left: .5rem; font-size: .85rem; font-weight: 600; color: var(--text-on-surface); }
+  #aprende-content .ap-prog-head { margin-top: .6rem; }
+  #aprende-content .ap-grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* ================= Navegación al pie ================= */
+  #aprende-content .ap-nav {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+    margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+  }
+  #aprende-content .ap-nav .ap-nav-prev { grid-column: 1; justify-self: start; }
+  #aprende-content .ap-nav .ap-nav-info { grid-column: 2; }
+  #aprende-content .ap-nav .ap-nav-next { grid-column: 3; justify-self: end; text-align: right; }
+  #aprende-content .ap-nav-btn {
+    display: flex; flex-direction: column; gap: .15rem; max-width: 100%; padding: .7rem 1.1rem;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-inset);
+    transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-nav-btn:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+  #aprende-content .ap-nav-dir { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-primary); }
+  #aprende-content .ap-nav-dest { font-family: var(--font-primary); font-size: .95rem; font-weight: 600; line-height: 1.3; color: var(--text-strong); }
+  #aprende-content .ap-nav-next { background: var(--tint-primary); border-color: var(--color-primary); }
+
+  /* ================= Cierre: volver a Aprende ================= */
+  #aprende-content .ap-fin {
+    margin-top: 1.75rem; padding: 1.25rem; border-radius: var(--radius-md);
+    background: var(--surface-inset); border: 1px solid var(--line-strong);
+  }
+  #aprende-content .ap-fin .ap-fin-title {
+    margin: 0 0 .9rem; text-align: left; font-family: var(--font-primary); font-size: 1.05rem; font-weight: 700; color: var(--text-strong);
+  }
+  #aprende-content .ap-fin-niveles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  #aprende-content .ap-fin-nivel {
+    display: flex; flex-direction: column; gap: .25rem; padding: .9rem 1rem; border-radius: var(--radius-md);
+    background: var(--surface); border: 1px solid var(--line-strong); transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-fin-nivel:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+  #aprende-content .ap-fin-nombre { font-family: var(--font-primary); font-size: 1.05rem; font-weight: 700; color: var(--text-strong); }
+  #aprende-content .ap-fin-desc { font-size: .82rem; line-height: 1.4; color: var(--text-muted); }
+  #aprende-content .ap-fin-nivel.is-actual { background: var(--tint-primary); border-color: var(--color-primary); }
+  #aprende-content .ap-fin-nivel.is-actual .ap-fin-nombre::after { content: " ✓"; color: var(--color-primary); }
+
   /* ================= Móvil ================= */
   @media (max-width: 767px) {
     #aprende-content .aprende-modulos { grid-template-columns: 1fr; gap: .75rem; }
@@ -256,8 +333,14 @@
     #aprende-content .ap-cr-3:checked ~ .ap-caso-tabs .ap-ct-3, .ap-cr-4:checked ~ .ap-caso-tabs .ap-ct-4,
     #aprende-content .ap-cr-5:checked ~ .ap-caso-tabs .ap-ct-5, .ap-cr-6:checked ~ .ap-caso-tabs .ap-ct-6 { box-shadow: inset 0 -3px 0 var(--color-primary); }
     #aprende-content .ap-caso-panel { padding: 1.15rem; }
-    #aprende-content .ap-nav { flex-direction: column-reverse; align-items: stretch; text-align: center; }
-    #aprende-content .ap-btn { justify-content: center; }
+    #aprende-content .ap-nav { grid-template-columns: 1fr; gap: .75rem; }
+    #aprende-content .ap-nav .ap-nav-prev,
+    #aprende-content .ap-nav .ap-nav-info,
+    #aprende-content .ap-nav .ap-nav-next { grid-column: 1; justify-self: stretch; text-align: left; }
+    #aprende-content .ap-nav .ap-nav-next { order: 1; }
+    #aprende-content .ap-nav .ap-nav-prev { order: 2; }
+    #aprende-content .ap-nav .ap-nav-info { order: 3; justify-self: center; }
+    #aprende-content .ap-fin-niveles { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -295,7 +378,7 @@
         <span class="ap-ruta-icon" aria-hidden="true">🛡️</span>
         <span>
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
-          <span class="ap-ruta-meta">Paso 1 de 3</span>
+          <span class="ap-prog ap-prog-head" role="img" aria-label="Paso 1 de 3"><i class="on"></i><i></i><i></i><span class="ap-prog-txt">Paso 1 de 3</span></span>
         </span>
       </div>
 
@@ -315,26 +398,31 @@
 
         <div class="ap-grid ap-grid-2">
           <div class="ap-item">
-            <h3 class="ap-h3">⏱️ 1. La urgencia es la señal número uno</h3>
+            <h3 class="ap-h3"><span class="ap-num">1</span>⏱️ La urgencia es la señal número uno</h3>
             <p>Ninguna oportunidad legítima exige que decidas antes de entender el escenario. En Web3 suele aparecer como temporizadores en cuenta regresiva para obligarte a conectar tu billetera sin verificar la URL. Recuérdalo siempre: la prisa es mala consejera.</p>
           </div>
           <div class="ap-item">
-            <h3 class="ap-h3">🔗 2. Nunca hagas clic en el link que llegó</h3>
+            <h3 class="ap-h3"><span class="ap-num">2</span>🔗 Nunca hagas clic en el link que llegó</h3>
             <p>El link que llega listo por correo, DM, WhatsApp o comentario es el vector más común de estafa. La regla es clara: <strong>tú vas al servicio. El servicio no viene a ti.</strong></p>
           </div>
           <div class="ap-item">
-            <h3 class="ap-h3">🔒 3. Si te piden dinero para liberar tu dinero, es estafa</h3>
+            <h3 class="ap-h3"><span class="ap-num">3</span>🔒 Si te piden dinero para liberar tu dinero, es estafa</h3>
             <p>Una plataforma legítima no cobra por devolver lo que es tuyo. Si el retiro solo sale después de un nuevo depósito, el monto anterior probablemente ya no está ahí.</p>
           </div>
-          <div class="ap-item">
-            <h3 class="ap-h3">📄 4. Inexistencia de documentación técnica <span class="ap-etiqueta">Web3</span></h3>
-            <p>Carecen de enlaces a repositorios de código abierto (como GitHub) o auditorías de contratos inteligentes realizables por terceros.</p>
+        </div>
+
+        <div class="ap-fin">
+          <p class="ap-fin-title">Volver a Aprende</p>
+          <div class="ap-fin-niveles">
+            <label class="ap-fin-nivel is-actual" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Básico</span><span class="ap-fin-desc">Señales de alerta</span></label>
+            <label class="ap-fin-nivel" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Intermedio</span><span class="ap-fin-desc">Las 6 estafas más comunes · En auge en LATAM</span></label>
+            <label class="ap-fin-nivel" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Avanzado</span><span class="ap-fin-desc">Seguridad Web3 a fondo</span></label>
           </div>
         </div>
 
         <div class="ap-nav">
-          <span class="ap-nav-info">Paso 1 de 3</span>
-          <label class="ap-btn" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: las 6 estafas más comunes ›</label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Paso 1 de 3"><i class="now"></i><i></i><i></i><span class="ap-prog-txt">Paso 1 de 3</span></span>
+          <label class="ap-nav-btn ap-nav-next" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">Siguiente · Intermedio ›</span><span class="ap-nav-dest">Las 6 estafas más comunes</span></label>
         </div>
       </div>
 
@@ -357,7 +445,7 @@
         <span class="ap-ruta-icon" aria-hidden="true">🛡️</span>
         <span>
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
-          <span class="ap-ruta-meta">Pasos 2 y 3 de 3</span>
+          <span class="ap-prog ap-prog-head" role="img" aria-label="Pasos 2 y 3 de 3"><i></i><i class="on"></i><i class="on"></i><span class="ap-prog-txt">Pasos 2 y 3 de 3</span></span>
         </span>
       </div>
 
@@ -393,7 +481,7 @@
 
           <div class="ap-caso-panel">
             <article class="ap-caso ap-caso-1">
-              <h3 class="ap-h3">👤 1. Acceso no autorizado a la cuenta</h3>
+              <h3 class="ap-h3"><span class="ap-num">1</span>👤 Acceso no autorizado a la cuenta</h3>
               <p class="ap-caso-desc">Alguien entra a tu cuenta sin que te des cuenta y observa en silencio, a veces durante semanas.</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
@@ -402,7 +490,7 @@
             </article>
 
             <article class="ap-caso ap-caso-2">
-              <h3 class="ap-h3">👛 2. Permisos que drenan la billetera</h3>
+              <h3 class="ap-h3"><span class="ap-num">2</span>👛 Permisos que drenan la billetera</h3>
               <p class="ap-caso-desc">Autorizas una conexión inofensiva y olvidas que sigue activa.</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
@@ -411,7 +499,7 @@
             </article>
 
             <article class="ap-caso ap-caso-3">
-              <h3 class="ap-h3">🎧 3. Falso soporte</h3>
+              <h3 class="ap-h3"><span class="ap-num">3</span>🎧 Falso soporte</h3>
               <p class="ap-caso-desc">Alguien se hace pasar por soporte, por un amigo o por un perfil oficial para ganarse tu confianza.</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
@@ -420,7 +508,7 @@
             </article>
 
             <article class="ap-caso ap-caso-4">
-              <h3 class="ap-h3">📈 4. Rendimiento "demasiado bueno"</h3>
+              <h3 class="ap-h3"><span class="ap-num">4</span>📈 Rendimiento "demasiado bueno"</h3>
               <p class="ap-caso-desc">Promesa de transformar poco en mucho, con "riesgo cero" y "solo hasta hoy". Ningún protocolo legítimo de blockchain garantiza rendimientos fijos acumulativos.</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
@@ -429,7 +517,7 @@
             </article>
 
             <article class="ap-caso ap-caso-5">
-              <h3 class="ap-h3">💔 5. La estafa que empieza con afecto</h3>
+              <h3 class="ap-h3"><span class="ap-num">5</span>💔 La estafa que empieza con afecto</h3>
               <p class="ap-caso-desc">Semanas de conversación e interés genuino... hasta que aparece una "inversión imperdible".</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
@@ -438,7 +526,7 @@
             </article>
 
             <article class="ap-caso ap-caso-6">
-              <h3 class="ap-h3">🌐 6. Sitio o app clonado</h3>
+              <h3 class="ap-h3"><span class="ap-num">6</span>🌐 Sitio o app clonado</h3>
               <p class="ap-caso-desc">Una página casi idéntica a la verdadera, con una letra cambiada que pasa desapercibida.</p>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
@@ -449,9 +537,9 @@
         </div>
 
         <div class="ap-nav">
-          <label class="ap-btn ap-btn-sec" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">‹ Señales</label>
-          <span class="ap-nav-info">Paso 2 de 3</span>
-          <label class="ap-btn" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: en auge en LATAM ›</label>
+          <label class="ap-nav-btn ap-nav-prev" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">‹ Anterior · Básico</span><span class="ap-nav-dest">Señales de alerta</span></label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Paso 2 de 3"><i class="done"></i><i class="now"></i><i></i><span class="ap-prog-txt">Paso 2 de 3</span></span>
+          <label class="ap-nav-btn ap-nav-next" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">Siguiente ›</span><span class="ap-nav-dest">En auge en LATAM</span></label>
         </div>
       </div>
 
@@ -473,7 +561,7 @@
 
           <div class="ap-caso-panel">
             <article class="ap-caso ap-caso-1">
-              <h3 class="ap-h3">💲 1. Saldo falso</h3>
+              <h3 class="ap-h3"><span class="ap-num">1</span>💲 Saldo falso</h3>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la señal 3: te piden depositar más para poder retirar.</p>
                 <p class="ap-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
@@ -481,7 +569,7 @@
             </article>
 
             <article class="ap-caso ap-caso-2">
-              <h3 class="ap-h3">🧑‍🏫 2. Falso mentor</h3>
+              <h3 class="ap-h3"><span class="ap-num">2</span>🧑‍🏫 Falso mentor</h3>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
                 <p class="ap-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
@@ -489,7 +577,7 @@
             </article>
 
             <article class="ap-caso ap-caso-3">
-              <h3 class="ap-h3">💬 3. Grupos de señales y apuestas</h3>
+              <h3 class="ap-h3"><span class="ap-num">3</span>💬 Grupos de señales y apuestas</h3>
               <div class="ap-sa">
                 <p class="ap-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
                 <p class="ap-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
@@ -502,14 +590,23 @@
           <p class="ap-cta-title">🎉 Completaste la Guía Anti-Estafas</p>
           <p>Ya reconoces las estafas más comunes. En el <strong>Curso 101</strong> das el siguiente paso: cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</p>
           <div class="ap-cta-actions">
-            <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Ver Curso 101</a>
+            <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Curso 101: ¿Qué son las criptomonedas?</a>
             <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
           </div>
         </div>
 
+        <div class="ap-fin">
+          <p class="ap-fin-title">Volver a Aprende</p>
+          <div class="ap-fin-niveles">
+            <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Básico</span><span class="ap-fin-desc">Señales de alerta</span></label>
+            <label class="ap-fin-nivel is-actual" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Intermedio</span><span class="ap-fin-desc">Las 6 estafas más comunes · En auge en LATAM</span></label>
+            <label class="ap-fin-nivel" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Avanzado</span><span class="ap-fin-desc">Seguridad Web3 a fondo</span></label>
+          </div>
+        </div>
+
         <div class="ap-nav">
-          <label class="ap-btn ap-btn-sec" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Estafas comunes</label>
-          <span class="ap-nav-info">Paso 3 de 3</span>
+          <label class="ap-nav-btn ap-nav-prev" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">‹ Anterior</span><span class="ap-nav-dest">Las 6 estafas más comunes</span></label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Paso 3 de 3"><i class="done"></i><i class="done"></i><i class="now"></i><span class="ap-prog-txt">Paso 3 de 3</span></span>
         </div>
       </div>
     </section>
@@ -532,7 +629,7 @@
         <span class="ap-ruta-icon" aria-hidden="true">🔐</span>
         <span>
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
-          <span class="ap-ruta-meta">3 lecciones · ≈ 4 min</span>
+          <span class="ap-prog ap-prog-head" role="img" aria-label="3 lecciones · ≈ 4 min"><i class="on"></i><i class="on"></i><i class="on"></i><span class="ap-prog-txt">3 lecciones · ≈ 4 min</span></span>
         </span>
       </div>
 
@@ -543,7 +640,7 @@
         </p>
       </div>
 
-      <ol class="ap-submenu" aria-label="Lecciones de Seguridad Web3">
+      <ol class="ap-submenu ap-submenu-lecciones" aria-label="Lecciones de Seguridad Web3">
         <li><label class="ap-sub ap-sub-1" for="ap-w-1" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">1</span><span>🔎 Gestión de claves y riesgos de infraestructura</span></label></li>
         <li><label class="ap-sub ap-sub-2" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">2</span><span>⚠️ El vector de ataque social: phishing y manipulación de interfaces</span></label></li>
         <li><label class="ap-sub ap-sub-3" for="ap-w-3" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">3</span><span>💡 Contratos inteligentes y seguridad económica</span></label></li>
@@ -559,7 +656,7 @@
         </p>
 
         <div class="ap-leccion">
-          <h3 class="ap-h3">🔎 1 · Gestión de claves y riesgos de infraestructura</h3>
+          <h3 class="ap-h3"><span class="ap-num">1</span>🔎 Gestión de claves y riesgos de infraestructura</h3>
           <p class="ap-leccion-corto"><strong>En corto:</strong> tu clave privada es tu dinero; si se pierde o se filtra, no hay a quién reclamar.</p>
           <div class="ap-leccion-detalle">
             <p>
@@ -569,15 +666,15 @@
         </div>
 
         <div class="ap-nav">
-          <span class="ap-nav-info">Lección 1 de 3</span>
-          <label class="ap-btn" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente lección ›</label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Lección 1 de 3"><i class="now"></i><i></i><i></i><span class="ap-prog-txt">Lección 1 de 3</span></span>
+          <label class="ap-nav-btn ap-nav-next" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">Siguiente ›</span><span class="ap-nav-dest">El vector de ataque social</span></label>
         </div>
       </div>
 
       <!-- ---------- LECCIÓN 2 ---------- -->
       <div class="ap-step ap-step-2">
         <div class="ap-leccion">
-          <h3 class="ap-h3">⚠️ 2 · El vector de ataque social: phishing y manipulación de interfaces</h3>
+          <h3 class="ap-h3"><span class="ap-num">2</span>⚠️ El vector de ataque social: phishing y manipulación de interfaces</h3>
           <p class="ap-leccion-corto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Es la señal 2 de la Guía: tú vas al servicio.</p>
           <div class="ap-leccion-detalle">
             <p>
@@ -587,16 +684,16 @@
         </div>
 
         <div class="ap-nav">
-          <label class="ap-btn ap-btn-sec" for="ap-w-1" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Lección anterior</label>
-          <span class="ap-nav-info">Lección 2 de 3</span>
-          <label class="ap-btn" for="ap-w-3" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente lección ›</label>
+          <label class="ap-nav-btn ap-nav-prev" for="ap-w-1" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">‹ Anterior</span><span class="ap-nav-dest">Gestión de claves y riesgos de infraestructura</span></label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Lección 2 de 3"><i class="done"></i><i class="now"></i><i></i><span class="ap-prog-txt">Lección 2 de 3</span></span>
+          <label class="ap-nav-btn ap-nav-next" for="ap-w-3" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">Siguiente ›</span><span class="ap-nav-dest">Contratos inteligentes y seguridad económica</span></label>
         </div>
       </div>
 
       <!-- ---------- LECCIÓN 3 + CTA ---------- -->
       <div class="ap-step ap-step-3">
         <div class="ap-leccion">
-          <h3 class="ap-h3">💡 3 · Contratos inteligentes y seguridad económica</h3>
+          <h3 class="ap-h3"><span class="ap-num">3</span>💡 Contratos inteligentes y seguridad económica</h3>
           <p class="ap-leccion-corto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (señal 4 de la Guía).</p>
           <div class="ap-leccion-detalle">
             <p>
@@ -618,9 +715,18 @@
           <p class="ap-cta-alt">¿Empezaste por aquí? <label class="ap-link" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Haz la Guía Anti-Estafas ›</label></p>
         </div>
 
+        <div class="ap-fin">
+          <p class="ap-fin-title">Volver a Aprende</p>
+          <div class="ap-fin-niveles">
+            <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Básico</span><span class="ap-fin-desc">Señales de alerta</span></label>
+            <label class="ap-fin-nivel" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Intermedio</span><span class="ap-fin-desc">Las 6 estafas más comunes · En auge en LATAM</span></label>
+            <label class="ap-fin-nivel is-actual" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-fin-nombre">Avanzado</span><span class="ap-fin-desc">Seguridad Web3 a fondo</span></label>
+          </div>
+        </div>
+
         <div class="ap-nav">
-          <label class="ap-btn ap-btn-sec" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Lección anterior</label>
-          <span class="ap-nav-info">Lección 3 de 3</span>
+          <label class="ap-nav-btn ap-nav-prev" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})"><span class="ap-nav-dir">‹ Anterior</span><span class="ap-nav-dest">El vector de ataque social</span></label>
+          <span class="ap-nav-info ap-prog" role="img" aria-label="Lección 3 de 3"><i class="done"></i><i class="done"></i><i class="now"></i><span class="ap-prog-txt">Lección 3 de 3</span></span>
         </div>
       </div>
     </section>
