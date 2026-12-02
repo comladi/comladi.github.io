@@ -1,141 +1,139 @@
 <!--
-  SECCIÓN "APRENDE" · SEGURIDAD Y PREVENCIÓN DE FRAUDES
-  Contenido unificado de: guia-seguridad.html, ciberseguridad financiera y
-  prevención de fraudes.html y seguridad-web3.html
-
+  SECCIÓN "APRENDE" · Nivel → Submenú → Contenido
   Se carga desde script.js (loadAprende) dentro de
   <section id="aprende-content" class="content"></section> en index.html.
 
-  Estructura (contenido dosificado):
-    Ruta 1 · Guía Anti-Estafas (básico) → 3 pasos: Señales · Estafas comunes · LATAM
-    Ruta 2 · Seguridad Web3 (avanzado)  → 3 lecciones con resumen y detalle desplegable
-  Las pestañas funcionan solo con HTML/CSS (radios + labels) y <details>,
-  porque los <script> no se ejecutan al cargar el archivo con innerHTML.
-  Usa únicamente las variables de styles.css (modo claro y oscuro).
+  Todo funciona con HTML + CSS (radios + <label>), sin <script>,
+  porque los scripts no se ejecutan al cargar el archivo con innerHTML.
+  Los estilos están acotados a #aprende-content y usan únicamente las
+  variables de styles.css, así que respetan el modo claro y el oscuro.
 -->
 <style>
-  #aprende-content .aprende { width: 100%; text-align: left; position: relative; }
-
-  /* ---------- Radios ocultos que controlan las pestañas ---------- */
+  /* ================= Base ================= */
+  #aprende-content .aprende { width: 100%; text-align: left; }
   #aprende-content .ap-radio {
-    position: absolute; opacity: 0; width: 1px; height: 1px;
-    pointer-events: none; margin: 0;
+    position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
   }
-
-  /* ---------- Tarjeta base ---------- */
-  #aprende-content .ap-card {
-    background: var(--surface-article);
-    border: 1px solid var(--glow-line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    padding: 2rem;
-    margin: 0 0 1.5rem;
-    scroll-margin-top: 95px;
-  }
-
-  /* ---------- Texto ---------- */
-  #aprende-content .aprende p {
+  #aprende-content p {
+    font-family: var(--font-reading); font-size: var(--font-size-reading); line-height: var(--line-height-reading);
     color: var(--text-on-surface); text-align: left; max-width: none; margin: 0 0 1rem;
   }
-  #aprende-content .aprende p:last-child { margin-bottom: 0; }
-  #aprende-content .aprende strong { color: var(--text-strong); }
-  #aprende-content .aprende a:not(.cta-button) {
-    color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+  #aprende-content p:last-child { margin-bottom: 0; }
+  #aprende-content strong { color: var(--text-strong); }
+  #aprende-content .ap-texto-enlaces a:not(.cta-button),
+  #aprende-content .ap-aviso a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  #aprende-content .ap-texto-enlaces a:not(.cta-button):hover,
+  #aprende-content .ap-aviso a:hover { color: var(--warm-text); }
+  #aprende-content label { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  /* ================= Nivel 1 · Básico / Intermedio / Avanzado ================= */
+  #aprende-content .aprende-modulos {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem;
   }
-  #aprende-content .aprende h1,
-  #aprende-content .aprende h2,
-  #aprende-content .aprende h3 {
-    text-align: left; max-width: none; border: 0; padding: 0; width: auto; display: block;
+  #aprende-content .aprende-modulo {
+    display: flex; align-items: center; min-height: 110px; padding: 1.75rem;
+    background-color: var(--surface); background-image: var(--surface-gradient);
+    border: var(--border-glow); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
   }
-  #aprende-content .ap-eyebrow {
-    display: block; font-family: var(--font-primary); font-size: .8rem; font-weight: 600;
-    letter-spacing: .1em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: .5rem;
+  #aprende-content .aprende-modulo-titulo {
+    font-family: var(--font-primary); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: var(--text-strong);
   }
+  #aprende-content .aprende-modulo:hover { transform: translateY(-3px); border-color: var(--color-primary); }
+  #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"],
+  #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"],
+  #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] {
+    border-color: var(--color-primary); background-image: none; background-color: var(--tint-primary-strong);
+    box-shadow: var(--shadow-premium), inset 0 0 0 1px var(--color-primary);
+  }
+  #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"] .aprende-modulo-titulo,
+  #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"] .aprende-modulo-titulo,
+  #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] .aprende-modulo-titulo { color: var(--color-primary); }
+  #ap-n-basico:focus-visible ~ .aprende-modulos label[for="ap-n-basico"],
+  #ap-n-inter:focus-visible  ~ .aprende-modulos label[for="ap-n-inter"],
+  #ap-n-avanz:focus-visible  ~ .aprende-modulos label[for="ap-n-avanz"] { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+
+  #aprende-content .ap-nivel,
+  #aprende-content .ap-aviso { display: none; }
+  #ap-n-inter:checked ~ .ap-nivel-inter,
+  #ap-n-avanz:checked ~ .ap-nivel-avanz { display: block; animation: apIn .3s ease-out; }
+  #ap-n-inter:checked ~ .ap-aviso,
+  #ap-n-avanz:checked ~ .ap-aviso { display: block; }
+  @keyframes apIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ================= Tarjetas ================= */
+  #aprende-content .ap-card { margin-bottom: 1.25rem; padding: 2rem; scroll-margin-top: 95px; }
+  #aprende-content .ap-intro .category-badge { margin-bottom: .75rem; }
   #aprende-content .ap-title {
-    font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--color-primary);
-    font-weight: 700; line-height: 1.2; margin: 0 0 .6rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; color: var(--text-strong);
+    text-align: left; margin: 0 0 .5rem;
   }
-  #aprende-content .ap-lead { color: var(--text-muted) !important; }
+  #aprende-content .ap-lead { color: var(--text-muted); }
   #aprende-content .ap-h2 {
-    font-size: clamp(1.25rem, 3vw, 1.55rem); color: var(--color-secondary);
-    font-weight: 600; line-height: 1.3; margin: 0 0 .5rem;
+    font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 700; color: var(--color-secondary);
+    text-align: left; margin: 0 0 .65rem;
   }
-  #aprende-content .ap-h3 {
-    font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: var(--text-strong); margin: 0;
-  }
+  #aprende-content .ap-h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: var(--text-strong); margin: 0; }
   #aprende-content .ap-etiqueta {
-    display: inline-block; font-family: var(--font-reading); font-size: .72rem; font-weight: 600;
+    display: inline-block; font-family: var(--font-reading); font-size: .7rem; font-weight: 600;
     letter-spacing: .04em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 999px;
-    color: var(--warm-text); border: 1px solid currentColor; vertical-align: middle; margin-left: .3rem;
+    color: var(--warm-text); border: 1px solid currentColor; vertical-align: middle; margin-left: .35rem;
   }
 
-  /* ---------- Selector de ruta (2 tarjetas) ---------- */
-  #aprende-content .ap-rutas {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;
+  /* Encabezado de la ruta */
+  #aprende-content .ap-ruta-head {
+    display: flex; gap: .9rem; align-items: flex-start;
+    margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
   }
-  #aprende-content .ap-ruta {
-    display: flex; gap: .9rem; align-items: flex-start; cursor: pointer;
-    padding: 1.1rem 1.2rem; border-radius: var(--radius-md);
-    background: var(--tint-1); border: 1px solid var(--line-strong);
-    transition: border-color .15s ease, background-color .15s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #aprende-content .ap-ruta-icon { font-size: 1.7rem; line-height: 1; }
-  #aprende-content .ap-ruta-nombre {
-    display: block; font-family: var(--font-primary); font-weight: 600; font-size: 1.05rem;
-    color: var(--text-strong); margin-bottom: .2rem;
-  }
-  #aprende-content .ap-ruta-hook { display: block; font-size: .95rem; color: var(--text-muted); line-height: 1.5; }
-  #aprende-content .ap-ruta-meta { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .45rem; opacity: .85; }
-  #ap-ruta-guia:checked ~ .ap-intro label[for="ap-ruta-guia"],
-  #ap-ruta-web3:checked ~ .ap-intro label[for="ap-ruta-web3"] {
-    border-color: var(--color-primary); background: var(--tint-2);
-    box-shadow: inset 0 0 0 1px var(--color-primary);
-  }
-  #ap-ruta-guia:focus-visible ~ .ap-intro label[for="ap-ruta-guia"],
-  #ap-ruta-web3:focus-visible ~ .ap-intro label[for="ap-ruta-web3"] {
-    outline: 2px solid var(--color-primary); outline-offset: 3px;
+  #aprende-content .ap-ruta-icon { font-size: 1.75rem; line-height: 1; }
+  #aprende-content .ap-ruta-nombre { display: block; font-family: var(--font-primary); font-weight: 700; font-size: 1.1rem; color: var(--text-strong); }
+  #aprende-content .ap-ruta-hook { display: block; font-family: var(--font-reading); font-size: .95rem; color: var(--text-on-surface); margin-top: .15rem; }
+  #aprende-content .ap-ruta-meta { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .35rem; }
+
+  #aprende-content .ap-web3-intro { margin-top: 1.25rem; }
+  #aprende-content .ap-puente {
+    background: var(--tint-secondary); border-left: 3px solid var(--color-secondary);
+    border-radius: var(--radius-sm); padding: .9rem 1.1rem;
   }
 
-  /* ---------- Paneles por ruta ---------- */
-  #aprende-content .ap-panel { display: none; }
-  #ap-ruta-guia:checked ~ .ap-panel-guia,
-  #ap-ruta-web3:checked ~ .ap-panel-web3 { display: block; animation: apIn .25s ease-out; }
-  @keyframes apIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* ================= Nivel 2 · Submenú ================= */
+  #aprende-content .ap-submenu {
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+  }
+  #aprende-content .ap-sub {
+    height: 100%; display: flex; align-items: center; gap: .75rem; padding: .9rem 1rem;
+    font-family: var(--font-primary); font-size: .95rem; font-weight: 600; line-height: 1.35; color: var(--text-strong);
+    background: var(--surface-inset); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-sub-num {
+    flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: inline-grid; place-items: center;
+    font-size: .85rem; background: var(--tint-secondary); color: var(--color-secondary);
+  }
+  #aprende-content .ap-sub:hover { border-color: var(--color-primary); }
 
-  /* ---------- Pasos de la guía ---------- */
-  #aprende-content .ap-pasos {
-    list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; gap: .5rem; flex-wrap: wrap;
+  #aprende-content .ap-sr-1:checked ~ .ap-intro .ap-sub-1,
+  #aprende-content .ap-sr-2:checked ~ .ap-intro .ap-sub-2,
+  #aprende-content .ap-sr-3:checked ~ .ap-intro .ap-sub-3 {
+    background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary);
   }
-  #aprende-content .ap-pasos li { margin: 0; }
-  #aprende-content .ap-paso {
-    display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
-    padding: .45rem .9rem .45rem .45rem; border-radius: 999px;
-    border: 1px solid var(--line-strong); color: var(--text-muted);
-    font-size: .92rem; -webkit-tap-highlight-color: transparent;
-    transition: border-color .15s ease, color .15s ease;
-  }
-  #aprende-content .ap-paso-num {
-    width: 1.6rem; height: 1.6rem; border-radius: 50%; display: inline-grid; place-items: center;
-    background: var(--tint-2); font-weight: 600; font-size: .85rem; color: var(--text-strong);
-  }
-  #ap-paso-1:checked ~ .ap-pasos label[for="ap-paso-1"],
-  #ap-paso-2:checked ~ .ap-pasos label[for="ap-paso-2"],
-  #ap-paso-3:checked ~ .ap-pasos label[for="ap-paso-3"] { border-color: var(--color-primary); color: var(--text-strong); }
-  #ap-paso-1:checked ~ .ap-pasos label[for="ap-paso-1"] .ap-paso-num,
-  #ap-paso-2:checked ~ .ap-pasos label[for="ap-paso-2"] .ap-paso-num,
-  #ap-paso-3:checked ~ .ap-pasos label[for="ap-paso-3"] .ap-paso-num { background: var(--color-primary); color: var(--on-primary); }
-  #ap-paso-1:focus-visible ~ .ap-pasos label[for="ap-paso-1"],
-  #ap-paso-2:focus-visible ~ .ap-pasos label[for="ap-paso-2"],
-  #ap-paso-3:focus-visible ~ .ap-pasos label[for="ap-paso-3"] { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-sr-1:checked ~ .ap-intro .ap-sub-1 .ap-sub-num,
+  #aprende-content .ap-sr-2:checked ~ .ap-intro .ap-sub-2 .ap-sub-num,
+  #aprende-content .ap-sr-3:checked ~ .ap-intro .ap-sub-3 .ap-sub-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-1:focus-visible ~ .ap-intro .ap-sub-1,
+  #aprende-content .ap-sr-2:focus-visible ~ .ap-intro .ap-sub-2,
+  #aprende-content .ap-sr-3:focus-visible ~ .ap-intro .ap-sub-3 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
+  /* ================= Nivel 3 · Contenido (solo el elegido) ================= */
+  #aprende-content .ap-contenido,
   #aprende-content .ap-step { display: none; }
-  #ap-paso-1:checked ~ .ap-step-1,
-  #ap-paso-2:checked ~ .ap-step-2,
-  #ap-paso-3:checked ~ .ap-step-3 { display: block; animation: apIn .25s ease-out; }
+  #aprende-content .ap-sr:checked ~ .ap-contenido { display: block; }
+  #aprende-content .ap-sr-1:checked ~ .ap-contenido .ap-step-1,
+  #aprende-content .ap-sr-2:checked ~ .ap-contenido .ap-step-2,
+  #aprende-content .ap-sr-3:checked ~ .ap-contenido .ap-step-3 { display: block; animation: apIn .3s ease-out; }
 
-  /* ---------- Tarjetas de contenido ---------- */
-  #aprende-content .ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  #aprende-content .ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   #aprende-content .ap-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   #aprende-content .ap-item {
     background: var(--surface-inset); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
@@ -143,98 +141,117 @@
   }
   #aprende-content .ap-item p { margin: 0; }
 
-  /* Desplegable "¿Cómo detectarla?" */
-  #aprende-content .ap-more { margin-top: auto; }
-  #aprende-content .ap-more > summary {
-    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem;
-    font-size: .92rem; font-weight: 500; color: var(--color-primary); padding: .25rem 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #aprende-content .ap-more > summary::-webkit-details-marker { display: none; }
-  #aprende-content .ap-more > summary::after { content: "›"; font-size: 1.2rem; line-height: 1; transition: transform .2s ease; }
-  #aprende-content .ap-more[open] > summary::after { transform: rotate(90deg); }
-  #aprende-content .ap-more[open] > summary { margin-bottom: .6rem; }
-  #aprende-content .ap-more > p + p { margin-top: .6rem; }
-
   #aprende-content .ap-alerta,
-  #aprende-content .ap-accion { padding: .7rem .85rem; border-radius: var(--radius-sm); border-left: 3px solid; }
+  #aprende-content .ap-accion { padding: .9rem 1rem; border-radius: var(--radius-sm); border-left: 3px solid; margin: 0; }
   #aprende-content .ap-alerta { background: var(--negative-bg); border-left-color: var(--danger-text); }
   #aprende-content .ap-accion { background: var(--positive-bg); border-left-color: var(--positive); }
 
-  /* ---------- Pie de cada paso ---------- */
+  /* Casos: lista + un caso a la vez */
+  #aprende-content .ap-casos {
+    display: grid; grid-template-columns: minmax(210px, 260px) 1fr; gap: 1rem; margin-top: 1.25rem; align-items: start;
+  }
+  #aprende-content .ap-caso-tabs { display: flex; flex-direction: column; gap: .45rem; }
+  #aprende-content .ap-caso-tab {
+    display: flex; align-items: center; gap: .65rem; padding: .7rem .85rem;
+    font-family: var(--font-primary); font-size: .92rem; font-weight: 600; line-height: 1.3; color: var(--text-muted);
+    background: var(--surface-inset); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-caso-emoji { font-size: 1.15rem; line-height: 1; }
+  #aprende-content .ap-caso-tab:hover { border-color: var(--color-primary); color: var(--text-strong); }
+  #aprende-content .ap-cr-1:checked ~ .ap-caso-tabs .ap-ct-1,
+  #aprende-content .ap-cr-2:checked ~ .ap-caso-tabs .ap-ct-2,
+  #aprende-content .ap-cr-3:checked ~ .ap-caso-tabs .ap-ct-3,
+  #aprende-content .ap-cr-4:checked ~ .ap-caso-tabs .ap-ct-4,
+  #aprende-content .ap-cr-5:checked ~ .ap-caso-tabs .ap-ct-5,
+  #aprende-content .ap-cr-6:checked ~ .ap-caso-tabs .ap-ct-6 {
+    color: var(--text-strong); background: var(--tint-primary); border-color: var(--color-primary);
+    box-shadow: inset 3px 0 0 var(--color-primary);
+  }
+  #aprende-content .ap-cr-1:focus-visible ~ .ap-caso-tabs .ap-ct-1,
+  #aprende-content .ap-cr-2:focus-visible ~ .ap-caso-tabs .ap-ct-2,
+  #aprende-content .ap-cr-3:focus-visible ~ .ap-caso-tabs .ap-ct-3,
+  #aprende-content .ap-cr-4:focus-visible ~ .ap-caso-tabs .ap-ct-4,
+  #aprende-content .ap-cr-5:focus-visible ~ .ap-caso-tabs .ap-ct-5,
+  #aprende-content .ap-cr-6:focus-visible ~ .ap-caso-tabs .ap-ct-6 {
+    outline: 2px solid var(--color-primary); outline-offset: 2px;
+  }
+  #aprende-content .ap-caso-panel {
+    padding: 1.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-inset);
+  }
+  #aprende-content .ap-caso { display: none; }
+  #aprende-content .ap-cr-1:checked ~ .ap-caso-panel .ap-caso-1,
+  #aprende-content .ap-cr-2:checked ~ .ap-caso-panel .ap-caso-2,
+  #aprende-content .ap-cr-3:checked ~ .ap-caso-panel .ap-caso-3,
+  #aprende-content .ap-cr-4:checked ~ .ap-caso-panel .ap-caso-4,
+  #aprende-content .ap-cr-5:checked ~ .ap-caso-panel .ap-caso-5,
+  #aprende-content .ap-cr-6:checked ~ .ap-caso-panel .ap-caso-6 { display: block; animation: apIn .25s ease-out; }
+  #aprende-content .ap-caso .ap-h3 { font-size: 1.2rem; margin-bottom: .75rem; }
+  #aprende-content .ap-caso-desc { color: var(--text-strong); margin-bottom: 0; }
+  #aprende-content .ap-sa { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.1rem; }
+
+  /* Lecciones Web3 */
+  #aprende-content .ap-leccion {
+    border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+    background: var(--surface-inset); padding: 1.25rem 1.35rem; margin-top: 1rem;
+  }
+  #aprende-content .ap-step > .ap-leccion:first-child { margin-top: 0; }
+  #aprende-content .ap-leccion .ap-h3 { color: var(--color-secondary); margin-bottom: .65rem; }
+  #aprende-content .ap-leccion-corto {
+    padding: .85rem 1rem; border-radius: var(--radius-sm);
+    background: var(--tint-primary); border-left: 3px solid var(--color-primary);
+  }
+  #aprende-content .ap-leccion-detalle { margin-top: 1.1rem; }
+
+  /* Navegación al pie */
   #aprende-content .ap-nav {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-    margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line-strong);
+    margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line);
   }
   #aprende-content .ap-nav-info { font-size: .88rem; color: var(--text-muted); }
   #aprende-content .ap-btn {
-    display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
-    padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong);
-    font-size: .95rem; font-weight: 500; color: var(--text-on-surface); background: transparent;
-    -webkit-tap-highlight-color: transparent; transition: border-color .15s ease, color .15s ease;
+    display: inline-flex; align-items: center; gap: .35rem; padding: .55rem 1.1rem;
+    border-radius: 999px; border: 1px solid var(--line-strong);
+    font-family: var(--font-primary); font-size: .95rem; font-weight: 500; color: var(--text-on-surface);
+    transition: var(--transition-smooth);
   }
+  #aprende-content .ap-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
   #aprende-content .ap-btn-sec { color: var(--text-muted); }
-  @media (hover: hover) and (pointer: fine) {
-    #aprende-content .ap-ruta:hover { border-color: var(--color-primary); }
-    #aprende-content .ap-paso:hover,
-    #aprende-content .ap-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
-  }
 
-  /* ---------- Llamado a la acción ---------- */
+  /* Llamado a la acción */
   #aprende-content .ap-cta {
-    margin-top: 1.5rem; padding: 1.4rem; border-radius: var(--radius-md);
-    background: var(--tint-1); border: 1px dashed var(--line-secondary); text-align: center;
+    margin-top: 1.5rem; padding: 1.5rem; border-radius: var(--radius-md);
+    background: var(--tint-secondary); border: 1px dashed var(--line-secondary); text-align: center;
   }
   #aprende-content .ap-cta p { text-align: center; }
-  #aprende-content .ap-cta-title { font-family: var(--font-primary); font-weight: 600; font-size: 1.1rem; color: var(--text-strong) !important; margin-bottom: .4rem !important; }
-  #aprende-content .ap-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.1rem; }
+  #aprende-content .ap-cta .ap-cta-title { font-family: var(--font-primary); font-weight: 700; font-size: 1.15rem; color: var(--text-strong); margin-bottom: .4rem; }
+  #aprende-content .ap-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
   #aprende-content .ap-cta-actions .cta-button { margin: 0; }
-  #aprende-content .ap-cta-alt { margin-top: 1rem !important; font-size: .92rem; }
-  #aprende-content .ap-link {
-    background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
-    color: var(--link); text-decoration: underline; text-underline-offset: 3px;
-  }
+  #aprende-content .ap-cta .ap-cta-alt { margin-top: 1rem; font-size: .92rem; }
+  #aprende-content .ap-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 
-  /* ---------- Ruta Web3 ---------- */
-  #aprende-content .ap-puente {
-    background: var(--tint-1); border: 1px dashed var(--line-secondary);
-    border-radius: var(--radius-md); padding: 1rem 1.1rem;
-  }
-  #aprende-content .ap-leccion {
-    border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-    background: var(--surface-inset); padding: 1.1rem 1.2rem; margin-top: 1rem;
-  }
-  #aprende-content .ap-leccion > summary { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  #aprende-content .ap-leccion > summary::-webkit-details-marker { display: none; }
-  #aprende-content .ap-leccion .ap-h3 { color: var(--color-primary); margin-bottom: .55rem; }
-  #aprende-content .ap-leccion-corto { margin: 0 !important; }
-  #aprende-content .ap-leccion-toggle {
-    display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem;
-    font-size: .92rem; font-weight: 500; color: var(--color-primary);
-  }
-  #aprende-content .ap-leccion-toggle::after { content: "›"; font-size: 1.2rem; line-height: 1; transition: transform .2s ease; }
-  #aprende-content .ap-leccion[open] .ap-leccion-toggle::after { transform: rotate(90deg); }
-  #aprende-content .ap-leccion .ap-cerrar { display: none; }
-  #aprende-content .ap-leccion[open] .ap-abrir { display: none; }
-  #aprende-content .ap-leccion[open] .ap-cerrar { display: inline; }
-  #aprende-content .ap-leccion-detalle { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+  #aprende-content .ap-aviso { font-size: .85rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; }
 
-  #aprende-content .ap-aviso {
-    font-size: .85rem !important; color: var(--text-muted) !important; text-align: center !important;
-    margin-top: 1.5rem !important;
-  }
-
-  @media (max-width: 600px) {
-    #aprende-content .ap-card { padding: 1.35rem 1.05rem; }
-    #aprende-content .ap-grid, #aprende-content .ap-grid-2 { grid-template-columns: 1fr; }
-    #aprende-content .ap-paso-txt { display: none; }
-    #aprende-content .ap-paso { padding: .45rem; }
-    #ap-paso-1:checked ~ .ap-pasos label[for="ap-paso-1"] .ap-paso-txt,
-    #ap-paso-2:checked ~ .ap-pasos label[for="ap-paso-2"] .ap-paso-txt,
-    #ap-paso-3:checked ~ .ap-pasos label[for="ap-paso-3"] .ap-paso-txt { display: inline; }
-    #ap-paso-1:checked ~ .ap-pasos label[for="ap-paso-1"],
-    #ap-paso-2:checked ~ .ap-pasos label[for="ap-paso-2"],
-    #ap-paso-3:checked ~ .ap-pasos label[for="ap-paso-3"] { padding-right: .9rem; }
+  /* ================= Móvil ================= */
+  @media (max-width: 767px) {
+    #aprende-content .aprende-modulos { grid-template-columns: 1fr; gap: .75rem; }
+    #aprende-content .aprende-modulo { min-height: 0; padding: 1.25rem 1.5rem; }
+    #aprende-content .ap-card { padding: 1.5rem 1.15rem; }
+    #aprende-content .ap-submenu,
+    #aprende-content .ap-grid,
+    #aprende-content .ap-grid-2,
+    #aprende-content .ap-casos,
+    #aprende-content .ap-sa { grid-template-columns: 1fr; }
+    #aprende-content .ap-caso-tabs {
+      flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 0 -1.15rem; padding: 0 1.15rem .25rem; scrollbar-width: none;
+    }
+    #aprende-content .ap-caso-tabs::-webkit-scrollbar { display: none; }
+    #aprende-content .ap-caso-tab { flex: none; max-width: 210px; scroll-snap-align: start; }
+    #aprende-content .ap-cr-1:checked ~ .ap-caso-tabs .ap-ct-1, .ap-cr-2:checked ~ .ap-caso-tabs .ap-ct-2,
+    #aprende-content .ap-cr-3:checked ~ .ap-caso-tabs .ap-ct-3, .ap-cr-4:checked ~ .ap-caso-tabs .ap-ct-4,
+    #aprende-content .ap-cr-5:checked ~ .ap-caso-tabs .ap-ct-5, .ap-cr-6:checked ~ .ap-caso-tabs .ap-ct-6 { box-shadow: inset 0 -3px 0 var(--color-primary); }
+    #aprende-content .ap-caso-panel { padding: 1.15rem; }
     #aprende-content .ap-nav { flex-direction: column-reverse; align-items: stretch; text-align: center; }
     #aprende-content .ap-btn { justify-content: center; }
   }
@@ -242,276 +259,343 @@
 
 <div class="aprende" id="aprende-inicio">
 
-  <!-- Radios de ruta (deben ir antes de .ap-intro y de los paneles) -->
-  <input type="radio" class="ap-radio" name="ap-ruta" id="ap-ruta-guia" checked aria-label="Guía Anti-Estafas">
-  <input type="radio" class="ap-radio" name="ap-ruta" id="ap-ruta-web3" aria-label="Seguridad Web3">
+  <!-- Radios de nivel (deben ir antes del menú y de los paneles) -->
+  <input type="radio" class="ap-radio" name="ap-nivel" id="ap-n-basico" aria-label="Básico">
+  <input type="radio" class="ap-radio" name="ap-nivel" id="ap-n-inter" aria-label="Intermedio">
+  <input type="radio" class="ap-radio" name="ap-nivel" id="ap-n-avanz" aria-label="Avanzado">
 
-  <!-- ===================== ENTRADA ===================== -->
-  <header class="ap-card ap-intro">
-    <span class="ap-eyebrow">Aprende gratis</span>
-    <h1 class="ap-title">Seguridad y prevención de fraudes</h1>
-    <p class="ap-lead">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
+  <h1 class="aprende-titulo">Aprende</h1>
 
-    <div class="ap-rutas" role="group" aria-label="Elige una ruta">
-      <label class="ap-ruta" for="ap-ruta-guia">
+  <div class="aprende-modulos">
+    <label class="aprende-modulo" for="ap-n-basico"><span class="aprende-modulo-titulo">Básico</span></label>
+    <label class="aprende-modulo" for="ap-n-inter"><span class="aprende-modulo-titulo">Intermedio</span></label>
+    <label class="aprende-modulo" for="ap-n-avanz"><span class="aprende-modulo-titulo">Avanzado</span></label>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- INTERMEDIO · GUÍA ANTI-ESTAFAS                               -->
+  <!-- ============================================================ -->
+  <div class="ap-nivel ap-nivel-inter">
+
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-guia-paso" id="ap-g-1" aria-label="Paso 1: Señales de alerta">
+    <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-guia-paso" id="ap-g-2" aria-label="Paso 2: Las 6 estafas más comunes">
+    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-guia-paso" id="ap-g-3" aria-label="Paso 3: En auge en LATAM">
+
+    <header class="article-card ap-card ap-intro">
+      <span class="category-badge">Aprende gratis</span>
+      <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
+      <p class="ap-lead">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
+
+      <div class="ap-ruta-head">
         <span class="ap-ruta-icon" aria-hidden="true">🛡️</span>
         <span>
           <span class="ap-ruta-nombre">Guía Anti-Estafas</span>
           <span class="ap-ruta-hook">Detecta una estafa antes de hacer clic.</span>
           <span class="ap-ruta-meta">Básico · 3 pasos · ≈ 5 min</span>
         </span>
-      </label>
-      <label class="ap-ruta" for="ap-ruta-web3">
+      </div>
+
+      <ol class="ap-submenu" aria-label="Pasos de la guía">
+        <li><label class="ap-sub ap-sub-1" for="ap-g-1" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">1</span><span>Señales de alerta</span></label></li>
+        <li><label class="ap-sub ap-sub-2" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">2</span><span>Las 6 estafas más comunes</span></label></li>
+        <li><label class="ap-sub ap-sub-3" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">3</span><span>En auge en LATAM</span></label></li>
+      </ol>
+    </header>
+
+    <section class="article-card ap-card ap-contenido" id="ap-guia" aria-label="Guía Anti-Estafas">
+
+      <!-- ---------- PASO 1 · SEÑALES ---------- -->
+      <div class="ap-step ap-step-1">
+        <h2 class="ap-h2">Señales de alerta antes de hacer clic</h2>
+        <p>
+          Navegar por el ecosistema financiero digital, incluida la Web3 y las tecnologías descentralizadas, ofrece grandes oportunidades de autonomía financiera, pero también expone a los usuarios novatos a ataques cibernéticos y esquemas fraudulentos. Estas son las señales que aparecen (casi) en todas las estafas.
+        </p>
+
+        <div class="ap-grid ap-grid-2">
+          <div class="ap-item">
+            <h3 class="ap-h3">⏱️ 1. La urgencia es la señal número uno</h3>
+            <p>Ninguna oportunidad legítima exige que decidas antes de entender el escenario. En Web3 suele aparecer como temporizadores en cuenta regresiva para obligarte a conectar tu billetera sin verificar la URL. Recuérdalo siempre: la prisa es mala consejera.</p>
+          </div>
+          <div class="ap-item">
+            <h3 class="ap-h3">🔗 2. Nunca hagas clic en el link que llegó</h3>
+            <p>El link que llega listo por correo, DM, WhatsApp o comentario es el vector más común de estafa. La regla es clara: <strong>tú vas al servicio. El servicio no viene a ti.</strong></p>
+          </div>
+          <div class="ap-item">
+            <h3 class="ap-h3">🔒 3. Si te piden dinero para liberar tu dinero, es estafa</h3>
+            <p>Una plataforma legítima no cobra por devolver lo que es tuyo. Si el retiro solo sale después de un nuevo depósito, el monto anterior probablemente ya no está ahí.</p>
+          </div>
+          <div class="ap-item">
+            <h3 class="ap-h3">📄 4. Inexistencia de documentación técnica <span class="ap-etiqueta">Web3</span></h3>
+            <p>Carecen de enlaces a repositorios de código abierto (como GitHub) o auditorías de contratos inteligentes realizables por terceros.</p>
+          </div>
+        </div>
+
+        <div class="ap-nav">
+          <span class="ap-nav-info">Paso 1 de 3</span>
+          <label class="ap-btn" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: las 6 estafas más comunes ›</label>
+        </div>
+      </div>
+
+      <!-- ---------- PASO 2 · 6 ESTAFAS ---------- -->
+      <div class="ap-step ap-step-2">
+        <h2 class="ap-h2">Las 6 estafas más comunes</h2>
+        <p class="ap-lead">Lee el caso y abre cada tarjeta para ver cómo detectarla y qué hacer.</p>
+
+        <div class="ap-casos">
+          <input type="radio" class="ap-radio ap-cr-1" name="ap-casos-comunes" id="ap-c2-1" checked aria-label="Acceso no autorizado a la cuenta">
+          <input type="radio" class="ap-radio ap-cr-2" name="ap-casos-comunes" id="ap-c2-2" aria-label="Permisos que drenan la billetera">
+          <input type="radio" class="ap-radio ap-cr-3" name="ap-casos-comunes" id="ap-c2-3" aria-label="Falso soporte">
+          <input type="radio" class="ap-radio ap-cr-4" name="ap-casos-comunes" id="ap-c2-4" aria-label="Rendimiento demasiado bueno">
+          <input type="radio" class="ap-radio ap-cr-5" name="ap-casos-comunes" id="ap-c2-5" aria-label="La estafa que empieza con afecto">
+          <input type="radio" class="ap-radio ap-cr-6" name="ap-casos-comunes" id="ap-c2-6" aria-label="Sitio o app clonado">
+
+          <div class="ap-caso-tabs">
+            <label class="ap-caso-tab ap-ct-1" for="ap-c2-1"><span class="ap-caso-emoji" aria-hidden="true">👤</span><span>Acceso no autorizado a la cuenta</span></label>
+            <label class="ap-caso-tab ap-ct-2" for="ap-c2-2"><span class="ap-caso-emoji" aria-hidden="true">👛</span><span>Permisos que drenan la billetera</span></label>
+            <label class="ap-caso-tab ap-ct-3" for="ap-c2-3"><span class="ap-caso-emoji" aria-hidden="true">🎧</span><span>Falso soporte</span></label>
+            <label class="ap-caso-tab ap-ct-4" for="ap-c2-4"><span class="ap-caso-emoji" aria-hidden="true">📈</span><span>Rendimiento "demasiado bueno"</span></label>
+            <label class="ap-caso-tab ap-ct-5" for="ap-c2-5"><span class="ap-caso-emoji" aria-hidden="true">💔</span><span>La estafa que empieza con afecto</span></label>
+            <label class="ap-caso-tab ap-ct-6" for="ap-c2-6"><span class="ap-caso-emoji" aria-hidden="true">🌐</span><span>Sitio o app clonado</span></label>
+          </div>
+
+          <div class="ap-caso-panel">
+            <article class="ap-caso ap-caso-1">
+              <h3 class="ap-h3">👤 1. Acceso no autorizado a la cuenta</h3>
+              <p class="ap-caso-desc">Alguien entra a tu cuenta sin que te des cuenta y observa en silencio, a veces durante semanas.</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> activa la verificación en dos pasos, revisa los dispositivos conectados y cierra la sesión al terminar de usarla.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-2">
+              <h3 class="ap-h3">👛 2. Permisos que drenan la billetera</h3>
+              <p class="ap-caso-desc">Autorizas una conexión inofensiva y olvidas que sigue activa.</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> revisa y revoca los permisos que ya no usas.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-3">
+              <h3 class="ap-h3">🎧 3. Falso soporte</h3>
+              <p class="ap-caso-desc">Alguien se hace pasar por soporte, por un amigo o por un perfil oficial para ganarse tu confianza.</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> el soporte oficial no inicia conversaciones. Nunca compartas tu código de verificación o contraseña.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-4">
+              <h3 class="ap-h3">📈 4. Rendimiento "demasiado bueno"</h3>
+              <p class="ap-caso-desc">Promesa de transformar poco en mucho, con "riesgo cero" y "solo hasta hoy". Ningún protocolo legítimo de blockchain garantiza rendimientos fijos acumulativos.</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> compáralo con el costo de oportunidad. Si paga mucho más que el mercado, hay un riesgo que no estás viendo.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-5">
+              <h3 class="ap-h3">💔 5. La estafa que empieza con afecto</h3>
+              <p class="ap-caso-desc">Semanas de conversación e interés genuino... hasta que aparece una "inversión imperdible".</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> separa el afecto de la billetera. Quien te quiere no administra tus activos.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-6">
+              <h3 class="ap-h3">🌐 6. Sitio o app clonado</h3>
+              <p class="ap-caso-desc">Una página casi idéntica a la verdadera, con una letra cambiada que pasa desapercibida.</p>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> escribe la dirección tú mismo y, si tu exchange o plataforma lo ofrece, activa el Código Anti-Phishing. Es la señal 2 en acción: tú vas al servicio.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ap-nav">
+          <label class="ap-btn ap-btn-sec" for="ap-g-1" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Señales</label>
+          <span class="ap-nav-info">Paso 2 de 3</span>
+          <label class="ap-btn" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: en auge en LATAM ›</label>
+        </div>
+      </div>
+
+      <!-- ---------- PASO 3 · LATAM + CTA ---------- -->
+      <div class="ap-step ap-step-3">
+        <h2 class="ap-h2">3 estafas en auge en LATAM</h2>
+        <p class="ap-lead">Las que más estamos viendo en la región. ¿Sabrías qué hacer?</p>
+
+        <div class="ap-casos">
+          <input type="radio" class="ap-radio ap-cr-1" name="ap-casos-latam" id="ap-c3-1" checked aria-label="Saldo falso">
+          <input type="radio" class="ap-radio ap-cr-2" name="ap-casos-latam" id="ap-c3-2" aria-label="Falso mentor">
+          <input type="radio" class="ap-radio ap-cr-3" name="ap-casos-latam" id="ap-c3-3" aria-label="Grupos de señales y apuestas">
+
+          <div class="ap-caso-tabs">
+            <label class="ap-caso-tab ap-ct-1" for="ap-c3-1"><span class="ap-caso-emoji" aria-hidden="true">💲</span><span>Saldo falso</span></label>
+            <label class="ap-caso-tab ap-ct-2" for="ap-c3-2"><span class="ap-caso-emoji" aria-hidden="true">🧑‍🏫</span><span>Falso mentor</span></label>
+            <label class="ap-caso-tab ap-ct-3" for="ap-c3-3"><span class="ap-caso-emoji" aria-hidden="true">💬</span><span>Grupos de señales y apuestas</span></label>
+          </div>
+
+          <div class="ap-caso-panel">
+            <article class="ap-caso ap-caso-1">
+              <h3 class="ap-h3">💲 1. Saldo falso</h3>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la señal 3: te piden depositar más para poder retirar.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-2">
+              <h3 class="ap-h3">🧑‍🏫 2. Falso mentor</h3>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
+              </div>
+            </article>
+
+            <article class="ap-caso ap-caso-3">
+              <h3 class="ap-h3">💬 3. Grupos de señales y apuestas</h3>
+              <div class="ap-sa">
+                <p class="ap-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
+                <p class="ap-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ap-cta">
+          <p class="ap-cta-title">🎉 Completaste la Guía Anti-Estafas</p>
+          <p>Ya reconoces las estafas más comunes. En el <strong>Curso 101</strong> das el siguiente paso: cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</p>
+          <div class="ap-cta-actions">
+            <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Ver Curso 101</a>
+            <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+          </div>
+        </div>
+
+        <div class="ap-nav">
+          <label class="ap-btn ap-btn-sec" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Estafas comunes</label>
+          <span class="ap-nav-info">Paso 3 de 3</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- AVANZADO · SEGURIDAD WEB3                                    -->
+  <!-- ============================================================ -->
+  <div class="ap-nivel ap-nivel-avanz">
+
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-web3-leccion" id="ap-w-1" aria-label="Lección 1: Gestión de claves y riesgos de infraestructura">
+    <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-web3-leccion" id="ap-w-2" aria-label="Lección 2: El vector de ataque social">
+    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-web3-leccion" id="ap-w-3" aria-label="Lección 3: Contratos inteligentes y seguridad económica">
+
+    <header class="article-card ap-card ap-intro">
+      <span class="category-badge">Aprende gratis</span>
+      <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
+      <p class="ap-lead">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
+
+      <div class="ap-ruta-head">
         <span class="ap-ruta-icon" aria-hidden="true">🔐</span>
         <span>
           <span class="ap-ruta-nombre">Seguridad Web3</span>
           <span class="ap-ruta-hook">Cómo se protege la tecnología por dentro.</span>
           <span class="ap-ruta-meta">Avanzado · 3 lecciones · ≈ 4 min</span>
         </span>
-      </label>
-    </div>
-  </header>
-
-
-  <!-- ============================================================== -->
-  <!-- RUTA 1 · GUÍA ANTI-ESTAFAS                                     -->
-  <!-- ============================================================== -->
-  <section class="ap-card ap-panel ap-panel-guia" id="ap-guia" aria-label="Guía Anti-Estafas">
-
-    <input type="radio" class="ap-radio" name="ap-paso" id="ap-paso-1" checked aria-label="Paso 1: Señales de alerta">
-    <input type="radio" class="ap-radio" name="ap-paso" id="ap-paso-2" aria-label="Paso 2: Las 6 estafas más comunes">
-    <input type="radio" class="ap-radio" name="ap-paso" id="ap-paso-3" aria-label="Paso 3: Estafas en auge en LATAM">
-
-    <ol class="ap-pasos" aria-label="Pasos de la guía">
-      <li><label class="ap-paso" for="ap-paso-1"><span class="ap-paso-num">1</span><span class="ap-paso-txt">Señales de alerta</span></label></li>
-      <li><label class="ap-paso" for="ap-paso-2"><span class="ap-paso-num">2</span><span class="ap-paso-txt">Las 6 estafas más comunes</span></label></li>
-      <li><label class="ap-paso" for="ap-paso-3"><span class="ap-paso-num">3</span><span class="ap-paso-txt">En auge en LATAM</span></label></li>
-    </ol>
-
-    <!-- ---------- PASO 1 · SEÑALES ---------- -->
-    <div class="ap-step ap-step-1">
-      <h2 class="ap-h2">Señales de alerta antes de hacer clic</h2>
-      <p>
-        Navegar por el ecosistema financiero digital, incluida la Web3 y las tecnologías descentralizadas, ofrece grandes oportunidades de autonomía financiera, pero también expone a los usuarios novatos a ataques cibernéticos y esquemas fraudulentos. Estas son las señales que aparecen (casi) en todas las estafas.
-      </p>
-
-      <div class="ap-grid ap-grid-2">
-        <div class="ap-item">
-          <h3 class="ap-h3">⏱️ 1. La urgencia es la señal número uno</h3>
-          <p>Ninguna oportunidad legítima exige que decidas antes de entender el escenario. En Web3 suele aparecer como temporizadores en cuenta regresiva para obligarte a conectar tu billetera sin verificar la URL. Recuérdalo siempre: la prisa es mala consejera.</p>
-        </div>
-        <div class="ap-item">
-          <h3 class="ap-h3">🔗 2. Nunca hagas clic en el link que llegó</h3>
-          <p>El link que llega listo por correo, DM, WhatsApp o comentario es el vector más común de estafa. La regla es clara: <strong>tú vas al servicio. El servicio no viene a ti.</strong></p>
-        </div>
-        <div class="ap-item">
-          <h3 class="ap-h3">🔒 3. Si te piden dinero para liberar tu dinero, es estafa</h3>
-          <p>Una plataforma legítima no cobra por devolver lo que es tuyo. Si el retiro solo sale después de un nuevo depósito, el monto anterior probablemente ya no está ahí.</p>
-        </div>
-        <div class="ap-item">
-          <h3 class="ap-h3">📄 4. Inexistencia de documentación técnica <span class="ap-etiqueta">Web3</span></h3>
-          <p>Carecen de enlaces a repositorios de código abierto (como GitHub) o auditorías de contratos inteligentes realizables por terceros.</p>
-        </div>
       </div>
 
-      <div class="ap-nav">
-        <span class="ap-nav-info">Paso 1 de 3</span>
-        <label class="ap-btn" for="ap-paso-2" onclick="var g=document.getElementById('ap-guia');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView();">Siguiente: las 6 estafas más comunes ›</label>
-      </div>
-    </div>
-
-    <!-- ---------- PASO 2 · 6 ESTAFAS ---------- -->
-    <div class="ap-step ap-step-2">
-      <h2 class="ap-h2">Las 6 estafas más comunes</h2>
-      <p class="ap-lead">Lee el caso y abre cada tarjeta para ver cómo detectarla y qué hacer.</p>
-
-      <div class="ap-grid">
-        <div class="ap-item">
-          <h3 class="ap-h3">👤 1. Acceso no autorizado a la cuenta</h3>
-          <p>Alguien entra a tu cuenta sin que te des cuenta y observa en silencio, a veces durante semanas.</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> activa la verificación en dos pasos, revisa los dispositivos conectados y cierra la sesión al terminar de usarla.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">👛 2. Permisos que drenan la billetera</h3>
-          <p>Autorizas una conexión inofensiva y olvidas que sigue activa.</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> revisa y revoca los permisos que ya no usas.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">🎧 3. Falso soporte</h3>
-          <p>Alguien se hace pasar por soporte, por un amigo o por un perfil oficial para ganarse tu confianza.</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> el soporte oficial no inicia conversaciones. Nunca compartas tu código de verificación o contraseña.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">📈 4. Rendimiento "demasiado bueno"</h3>
-          <p>Promesa de transformar poco en mucho, con "riesgo cero" y "solo hasta hoy". Ningún protocolo legítimo de blockchain garantiza rendimientos fijos acumulativos.</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> compáralo con el costo de oportunidad. Si paga mucho más que el mercado, hay un riesgo que no estás viendo.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">💔 5. La estafa que empieza con afecto</h3>
-          <p>Semanas de conversación e interés genuino... hasta que aparece una "inversión imperdible".</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> separa el afecto de la billetera. Quien te quiere no administra tus activos.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">🌐 6. Sitio o app clonado</h3>
-          <p>Una página casi idéntica a la verdadera, con una letra cambiada que pasa desapercibida.</p>
-          <details class="ap-more">
-            <summary>Cómo detectarla y qué hacer</summary>
-            <p class="ap-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
-            <p class="ap-accion">✅ <strong>Acción:</strong> escribe la dirección tú mismo y, si tu exchange o plataforma lo ofrece, activa el Código Anti-Phishing. Es la señal 2 en acción: tú vas al servicio.</p>
-          </details>
-        </div>
-      </div>
-
-      <div class="ap-nav">
-        <label class="ap-btn ap-btn-sec" for="ap-paso-1" onclick="var g=document.getElementById('ap-guia');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView();">‹ Señales</label>
-        <span class="ap-nav-info">Paso 2 de 3</span>
-        <label class="ap-btn" for="ap-paso-3" onclick="var g=document.getElementById('ap-guia');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView();">Siguiente: en auge en LATAM ›</label>
-      </div>
-    </div>
-
-    <!-- ---------- PASO 3 · LATAM + CTA ---------- -->
-    <div class="ap-step ap-step-3">
-      <h2 class="ap-h2">3 estafas en auge en LATAM</h2>
-      <p class="ap-lead">Las que más estamos viendo en la región. ¿Sabrías qué hacer?</p>
-
-      <div class="ap-grid">
-        <div class="ap-item">
-          <h3 class="ap-h3">💲 1. Saldo falso</h3>
-          <p class="ap-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la señal 3: te piden depositar más para poder retirar.</p>
-          <details class="ap-more">
-            <summary>¿Qué hacer?</summary>
-            <p class="ap-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">🧑‍🏫 2. Falso mentor</h3>
-          <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
-          <details class="ap-more">
-            <summary>¿Qué hacer?</summary>
-            <p class="ap-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
-          </details>
-        </div>
-
-        <div class="ap-item">
-          <h3 class="ap-h3">💬 3. Grupos de señales y apuestas</h3>
-          <p class="ap-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
-          <details class="ap-more">
-            <summary>¿Qué hacer?</summary>
-            <p class="ap-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
-          </details>
-        </div>
-      </div>
-
-      <div class="ap-cta">
-        <p class="ap-cta-title">🎉 Completaste la Guía Anti-Estafas</p>
-        <p>Ya reconoces las estafas más comunes. En el <strong>Curso 101</strong> das el siguiente paso: cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</p>
-        <div class="ap-cta-actions">
-          <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Ver Curso 101</a>
-          <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Resolver mis dudas</a>
-        </div>
-        <p class="ap-cta-alt">¿Quieres ir más a fondo? <label class="ap-link" for="ap-ruta-web3" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView();">Sigue con Seguridad Web3 ›</label></p>
-      </div>
-
-      <div class="ap-nav">
-        <label class="ap-btn ap-btn-sec" for="ap-paso-2" onclick="var g=document.getElementById('ap-guia');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView();">‹ Estafas comunes</label>
-        <span class="ap-nav-info">Paso 3 de 3</span>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ============================================================== -->
-  <!-- RUTA 2 · SEGURIDAD WEB3 (AVANZADO)                             -->
-  <!-- ============================================================== -->
-  <section class="ap-card ap-panel ap-panel-web3" id="ap-web3" aria-label="Seguridad Web3">
-    <h2 class="ap-h2">Seguridad Web3 a fondo <span class="ap-etiqueta">Nivel avanzado</span></h2>
-
-    <p class="ap-puente">
-      Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
-    </p>
-
-    <p>
-      La seguridad en Web3 es el conjunto de metodologías y arquitecturas criptográficas diseñadas para proteger datos y activos en redes descentralizadas. A diferencia del modelo centralizado de la Web2, la Web3 delega la custodia de los activos de forma directa al usuario final y a redes blockchain auto-ejecutables.
-    </p>
-
-    <details class="ap-leccion">
-      <summary>
-        <h3 class="ap-h3">🔎 1 · Gestión de claves y riesgos de infraestructura</h3>
-        <p class="ap-leccion-corto"><strong>En corto:</strong> tu clave privada es tu dinero; si se pierde o se filtra, no hay a quién reclamar.</p>
-        <span class="ap-leccion-toggle"><span class="ap-abrir">Ver el detalle técnico</span><span class="ap-cerrar">Ocultar detalle</span></span>
-      </summary>
-      <div class="ap-leccion-detalle">
-        <p>
-          El pilar fundamental de la Web3 radica en la administración de claves privadas. Su pérdida implica el extravío irreversible de los fondos al no existir intermediarios institucionales para restablecer credenciales. Al respecto, <a href="https://aws.amazon.com/what-is/web3/" target="_blank" rel="noopener noreferrer">Amazon Web Services (2024)</a> establece que la infraestructura en la nube para Web3 exige computación aislada basada en hardware dedicado (como AWS Nitro Enclaves) para procesar firmas criptográficas sin exponer secretos del sistema operativo. En el plano general de la nube, los <a href="https://access.redhat.com/compliance/ncsc-14-cloud-principles" target="_blank" rel="noopener noreferrer">14 principios de seguridad en la nube del NCSC, documentados por Red Hat</a>, piden diseñar, desarrollar y desplegar los servicios de forma que se minimicen sus amenazas. Aplicado a blockchain, esto se traduce en el endurecimiento (hardening) de los sistemas base de los nodos, indispensable para resistir ataques de denegación de servicio (DDoS) que puedan inhabilitar el acceso a la red de bloques.
+      <div class="ap-web3-intro">
+        <h3 class="ap-h2">Seguridad Web3 a fondo <span class="ap-etiqueta">Nivel avanzado</span></h3>
+        <p class="ap-puente">
+          Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
         </p>
       </div>
-    </details>
 
-    <details class="ap-leccion">
-      <summary>
-        <h3 class="ap-h3">⚠️ 2 · El vector de ataque social: phishing y manipulación de interfaces</h3>
-        <p class="ap-leccion-corto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Es la señal 2 de la Guía: tú vas al servicio.</p>
-        <span class="ap-leccion-toggle"><span class="ap-abrir">Ver el detalle técnico</span><span class="ap-cerrar">Ocultar detalle</span></span>
-      </summary>
-      <div class="ap-leccion-detalle">
+      <ol class="ap-submenu" aria-label="Lecciones de Seguridad Web3">
+        <li><label class="ap-sub ap-sub-1" for="ap-w-1" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">1</span><span>🔎 Gestión de claves y riesgos de infraestructura</span></label></li>
+        <li><label class="ap-sub ap-sub-2" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">2</span><span>⚠️ El vector de ataque social: phishing y manipulación de interfaces</span></label></li>
+        <li><label class="ap-sub ap-sub-3" for="ap-w-3" onclick="var c=document.getElementById('ap-web3');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">3</span><span>💡 Contratos inteligentes y seguridad económica</span></label></li>
+      </ol>
+    </header>
+
+    <section class="article-card ap-card ap-contenido ap-texto-enlaces" id="ap-web3" aria-label="Seguridad Web3">
+
+      <!-- ---------- LECCIÓN 1 ---------- -->
+      <div class="ap-step ap-step-1">
         <p>
-          El phishing en Web3 opera mediante la suplantación de interfaces visuales o el secuestro de nombres de dominio (DNS), induciendo al usuario a ejecutar firmas maliciosas. Para contrarrestarlo, el estándar global <a href="https://scs.owasp.org/SCSVS/" target="_blank" rel="noopener noreferrer">SCSVS de la Fundación OWASP (2026)</a> exige reglas estrictas de validación en la autenticación del origen de los mensajes firmados. Asimismo, las directrices de seguridad de <a href="https://scs.owasp.org/handbooks/07-infrastructure-security/" target="_blank" rel="noopener noreferrer">OWASP (2026)</a> alinean estas defensas con la Arquitectura de Confianza Cero (Zero Trust), tratando cualquier interacción del front-end como inherentemente hostil antes de procesar transacciones en la red.
+          La seguridad en Web3 es el conjunto de metodologías y arquitecturas criptográficas diseñadas para proteger datos y activos en redes descentralizadas. A diferencia del modelo centralizado de la Web2, la Web3 delega la custodia de los activos de forma directa al usuario final y a redes blockchain auto-ejecutables.
         </p>
-      </div>
-    </details>
 
-    <details class="ap-leccion">
-      <summary>
-        <h3 class="ap-h3">💡 3 · Contratos inteligentes y seguridad económica</h3>
-        <p class="ap-leccion-corto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (señal 4 de la Guía).</p>
-        <span class="ap-leccion-toggle"><span class="ap-abrir">Ver el detalle técnico</span><span class="ap-cerrar">Ocultar detalle</span></span>
-      </summary>
-      <div class="ap-leccion-detalle">
-        <p>
-          Los contratos inteligentes ejecutan lógica de negocios de forma autónoma, pero fallas como el control de acceso deficiente o la reentrada generan exploits masivos. El estándar <a href="https://scs.owasp.org/sctop10/" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10 (2026)</a> clasifica estas vulnerabilidades lógicas como las amenazas críticas del sector. Para mitigarlas, líderes como <a href="https://developers.uniswap.org/docs/protocols/v3/audits" target="_blank" rel="noopener noreferrer">Uniswap Labs</a> someten sus contratos a auditorías independientes, mantienen programas de recompensas por errores y promueven resiliencia económica frente a la manipulación de oráculos de precios. Paralelamente, auditoras como <a href="https://www.certik.com/products/formal-verification" target="_blank" rel="noopener noreferrer">CertiK</a>, fundada por académicos de Yale y Columbia, impulsan el uso de análisis estático de código y verificación formal matemática para probar la precisión del software.
-        </p>
-      </div>
-    </details>
+        <div class="ap-leccion">
+          <h3 class="ap-h3">🔎 1 · Gestión de claves y riesgos de infraestructura</h3>
+          <p class="ap-leccion-corto"><strong>En corto:</strong> tu clave privada es tu dinero; si se pierde o se filtra, no hay a quién reclamar.</p>
+          <div class="ap-leccion-detalle">
+            <p>
+              El pilar fundamental de la Web3 radica en la administración de claves privadas. Su pérdida implica el extravío irreversible de los fondos al no existir intermediarios institucionales para restablecer credenciales. Al respecto, <a href="https://aws.amazon.com/what-is/web3/" target="_blank" rel="noopener noreferrer">Amazon Web Services (2024)</a> establece que la infraestructura en la nube para Web3 exige computación aislada basada en hardware dedicado (como AWS Nitro Enclaves) para procesar firmas criptográficas sin exponer secretos del sistema operativo. En el plano general de la nube, los <a href="https://access.redhat.com/compliance/ncsc-14-cloud-principles" target="_blank" rel="noopener noreferrer">14 principios de seguridad en la nube del NCSC, documentados por Red Hat</a>, piden diseñar, desarrollar y desplegar los servicios de forma que se minimicen sus amenazas. Aplicado a blockchain, esto se traduce en el endurecimiento (hardening) de los sistemas base de los nodos, indispensable para resistir ataques de denegación de servicio (DDoS) que puedan inhabilitar el acceso a la red de bloques.
+            </p>
+          </div>
+        </div>
 
-    <div class="ap-cta">
-      <p class="ap-cta-title">➡️ Un ecosistema en evolución que invita al aprendizaje</p>
-      <p>
-        La seguridad descentralizada es una disciplina dinámica en donde la innovación tecnológica y las amenazas avanzan simultáneamente. La alfabetización fintech es vital para garantizar la soberanía digital de los usuarios. Te invitamos a expandir tus horizontes profesionales estudiando los nuevos estándares de la industria; tu aprendizaje hoy definirá la solidez y resiliencia de la infraestructura del mañana.
-      </p>
-      <p>En el curso <strong>Entiende la WEB3</strong> vemos desde cero las billeteras digitales, los contratos inteligentes y las finanzas descentralizadas (DeFi).</p>
-      <div class="ap-cta-actions">
-        <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver curso Web3</a>
-        <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+        <div class="ap-nav">
+          <span class="ap-nav-info">Lección 1 de 3</span>
+          <label class="ap-btn" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente lección ›</label>
+        </div>
       </div>
-      <p class="ap-cta-alt">¿Empezaste por aquí? <label class="ap-link" for="ap-ruta-guia" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView();">Haz la Guía Anti-Estafas ›</label></p>
-    </div>
-  </section>
+
+      <!-- ---------- LECCIÓN 2 ---------- -->
+      <div class="ap-step ap-step-2">
+        <div class="ap-leccion">
+          <h3 class="ap-h3">⚠️ 2 · El vector de ataque social: phishing y manipulación de interfaces</h3>
+          <p class="ap-leccion-corto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Es la señal 2 de la Guía: tú vas al servicio.</p>
+          <div class="ap-leccion-detalle">
+            <p>
+              El phishing en Web3 opera mediante la suplantación de interfaces visuales o el secuestro de nombres de dominio (DNS), induciendo al usuario a ejecutar firmas maliciosas. Para contrarrestarlo, el estándar global <a href="https://scs.owasp.org/SCSVS/" target="_blank" rel="noopener noreferrer">SCSVS de la Fundación OWASP (2026)</a> exige reglas estrictas de validación en la autenticación del origen de los mensajes firmados. Asimismo, las directrices de seguridad de <a href="https://scs.owasp.org/handbooks/07-infrastructure-security/" target="_blank" rel="noopener noreferrer">OWASP (2026)</a> alinean estas defensas con la Arquitectura de Confianza Cero (Zero Trust), tratando cualquier interacción del front-end como inherentemente hostil antes de procesar transacciones en la red.
+            </p>
+          </div>
+        </div>
+
+        <div class="ap-nav">
+          <label class="ap-btn ap-btn-sec" for="ap-w-1" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Lección anterior</label>
+          <span class="ap-nav-info">Lección 2 de 3</span>
+          <label class="ap-btn" for="ap-w-3" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente lección ›</label>
+        </div>
+      </div>
+
+      <!-- ---------- LECCIÓN 3 + CTA ---------- -->
+      <div class="ap-step ap-step-3">
+        <div class="ap-leccion">
+          <h3 class="ap-h3">💡 3 · Contratos inteligentes y seguridad económica</h3>
+          <p class="ap-leccion-corto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (señal 4 de la Guía).</p>
+          <div class="ap-leccion-detalle">
+            <p>
+              Los contratos inteligentes ejecutan lógica de negocios de forma autónoma, pero fallas como el control de acceso deficiente o la reentrada generan exploits masivos. El estándar <a href="https://scs.owasp.org/sctop10/" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10 (2026)</a> clasifica estas vulnerabilidades lógicas como las amenazas críticas del sector. Para mitigarlas, líderes como <a href="https://developers.uniswap.org/docs/protocols/v3/audits" target="_blank" rel="noopener noreferrer">Uniswap Labs</a> someten sus contratos a auditorías independientes, mantienen programas de recompensas por errores y promueven resiliencia económica frente a la manipulación de oráculos de precios. Paralelamente, auditoras como <a href="https://www.certik.com/products/formal-verification" target="_blank" rel="noopener noreferrer">CertiK</a>, fundada por académicos de Yale y Columbia, impulsan el uso de análisis estático de código y verificación formal matemática para probar la precisión del software.
+            </p>
+          </div>
+        </div>
+
+        <div class="ap-cta">
+          <p class="ap-cta-title">➡️ Un ecosistema en evolución que invita al aprendizaje</p>
+          <p>
+            La seguridad descentralizada es una disciplina dinámica en donde la innovación tecnológica y las amenazas avanzan simultáneamente. La alfabetización fintech es vital para garantizar la soberanía digital de los usuarios. Te invitamos a expandir tus horizontes profesionales estudiando los nuevos estándares de la industria; tu aprendizaje hoy definirá la solidez y resiliencia de la infraestructura del mañana.
+          </p>
+          <p>En el curso <strong>Entiende la WEB3</strong> vemos desde cero las billeteras digitales, los contratos inteligentes y las finanzas descentralizadas (DeFi).</p>
+          <div class="ap-cta-actions">
+            <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver curso Web3</a>
+            <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+          </div>
+          <p class="ap-cta-alt">¿Empezaste por aquí? <label class="ap-link" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Haz la Guía Anti-Estafas ›</label></p>
+        </div>
+
+        <div class="ap-nav">
+          <label class="ap-btn ap-btn-sec" for="ap-w-2" onclick="var c=document.getElementById('ap-web3');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Lección anterior</label>
+          <span class="ap-nav-info">Lección 3 de 3</span>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <p class="ap-aviso">
     Contenido con fines educativos; no constituye asesoría financiera, legal ni de inversión. Consulta nuestro <a href="#descargo-responsabilidad" onclick="showContent('descargo-responsabilidad'); return false;">Descargo de Responsabilidad</a>.
