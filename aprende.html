@@ -53,10 +53,14 @@
   #ap-n-inter:focus-visible  ~ .aprende-modulos label[for="ap-n-inter"],
   #ap-n-avanz:focus-visible  ~ .aprende-modulos label[for="ap-n-avanz"] { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 
+  #aprende-inicio { scroll-margin-top: 95px; }
+  #aprende-content .ap-lead-top { text-align: center; max-width: 750px; margin: 0 auto 2rem; }
   #aprende-content .ap-nivel,
   #aprende-content .ap-aviso { display: none; }
+  #ap-n-basico:checked ~ .ap-nivel-basico,
   #ap-n-inter:checked ~ .ap-nivel-inter,
   #ap-n-avanz:checked ~ .ap-nivel-avanz { display: block; animation: apIn .3s ease-out; }
+  #ap-n-basico:checked ~ .ap-aviso,
   #ap-n-inter:checked ~ .ap-aviso,
   #ap-n-avanz:checked ~ .ap-aviso { display: block; }
   @keyframes apIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -83,9 +87,9 @@
   /* Encabezado de la ruta */
   #aprende-content .ap-ruta-head {
     display: flex; gap: .9rem; align-items: flex-start;
-    margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+    margin-top: .25rem;
   }
-  #aprende-content .ap-ruta-icon { font-size: 1.75rem; line-height: 1; }
+  #aprende-content .ap-ruta-icon { font-size: 1.9rem; line-height: 1; margin-top: .2rem; }
   #aprende-content .ap-ruta-nombre { display: block; font-family: var(--font-primary); font-weight: 700; font-size: 1.1rem; color: var(--text-strong); }
   #aprende-content .ap-ruta-hook { display: block; font-family: var(--font-reading); font-size: .95rem; color: var(--text-on-surface); margin-top: .15rem; }
   #aprende-content .ap-ruta-meta { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .35rem; }
@@ -265,6 +269,7 @@
   <input type="radio" class="ap-radio" name="ap-nivel" id="ap-n-avanz" aria-label="Avanzado">
 
   <h1 class="aprende-titulo">Aprende</h1>
+  <p class="ap-lead ap-lead-top">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
 
   <div class="aprende-modulos">
     <label class="aprende-modulo" for="ap-n-basico"><span class="aprende-modulo-titulo">Básico</span></label>
@@ -276,34 +281,30 @@
   <!-- ============================================================ -->
   <!-- INTERMEDIO · GUÍA ANTI-ESTAFAS                               -->
   <!-- ============================================================ -->
-  <div class="ap-nivel ap-nivel-inter">
+  <!-- ============================================================ -->
+  <!-- BÁSICO · GUÍA ANTI-ESTAFAS (paso 1)                          -->
+  <!-- ============================================================ -->
+  <div class="ap-nivel ap-nivel-basico">
 
-    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-guia-paso" id="ap-g-1" aria-label="Paso 1: Señales de alerta">
-    <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-guia-paso" id="ap-g-2" aria-label="Paso 2: Las 6 estafas más comunes">
-    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-guia-paso" id="ap-g-3" aria-label="Paso 3: En auge en LATAM">
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-basico-paso" id="ap-g-1" aria-label="Paso 1: Señales de alerta">
 
     <header class="article-card ap-card ap-intro">
-      <span class="category-badge">Aprende gratis</span>
-      <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
-      <p class="ap-lead">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
+      <span class="category-badge">Guía Anti-Estafas</span>
 
       <div class="ap-ruta-head">
         <span class="ap-ruta-icon" aria-hidden="true">🛡️</span>
         <span>
-          <span class="ap-ruta-nombre">Guía Anti-Estafas</span>
-          <span class="ap-ruta-hook">Detecta una estafa antes de hacer clic.</span>
-          <span class="ap-ruta-meta">Básico · 3 pasos · ≈ 5 min</span>
+          <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
+          <span class="ap-ruta-meta">Paso 1 de 3</span>
         </span>
       </div>
 
       <ol class="ap-submenu" aria-label="Pasos de la guía">
-        <li><label class="ap-sub ap-sub-1" for="ap-g-1" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">1</span><span>Señales de alerta</span></label></li>
-        <li><label class="ap-sub ap-sub-2" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">2</span><span>Las 6 estafas más comunes</span></label></li>
-        <li><label class="ap-sub ap-sub-3" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">3</span><span>En auge en LATAM</span></label></li>
+        <li><label class="ap-sub ap-sub-1" for="ap-g-1" onclick="var c=document.getElementById('ap-basico');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">1</span><span>Señales de alerta</span></label></li>
       </ol>
     </header>
 
-    <section class="article-card ap-card ap-contenido" id="ap-guia" aria-label="Guía Anti-Estafas">
+    <section class="article-card ap-card ap-contenido" id="ap-basico" aria-label="Guía Anti-Estafas · Básico">
 
       <!-- ---------- PASO 1 · SEÑALES ---------- -->
       <div class="ap-step ap-step-1">
@@ -333,9 +334,40 @@
 
         <div class="ap-nav">
           <span class="ap-nav-info">Paso 1 de 3</span>
-          <label class="ap-btn" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: las 6 estafas más comunes ›</label>
+          <label class="ap-btn" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: las 6 estafas más comunes ›</label>
         </div>
       </div>
+
+    </section>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- INTERMEDIO · GUÍA ANTI-ESTAFAS (pasos 2 y 3)                 -->
+  <!-- ============================================================ -->
+  <div class="ap-nivel ap-nivel-inter">
+
+    <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-guia-paso" id="ap-g-2" aria-label="Paso 2: Las 6 estafas más comunes">
+    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-guia-paso" id="ap-g-3" aria-label="Paso 3: En auge en LATAM">
+
+    <header class="article-card ap-card ap-intro">
+      <span class="category-badge">Guía Anti-Estafas</span>
+
+      <div class="ap-ruta-head">
+        <span class="ap-ruta-icon" aria-hidden="true">🛡️</span>
+        <span>
+          <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
+          <span class="ap-ruta-meta">Pasos 2 y 3 de 3</span>
+        </span>
+      </div>
+
+      <ol class="ap-submenu" aria-label="Pasos de la guía">
+        <li><label class="ap-sub ap-sub-2" for="ap-g-2" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">2</span><span>Las 6 estafas más comunes</span></label></li>
+        <li><label class="ap-sub ap-sub-3" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');setTimeout(function(){var t=c.getBoundingClientRect().top;if(t<80||t>innerHeight*.65)c.scrollIntoView({behavior:'smooth',block:'start'})},40)"><span class="ap-sub-num">3</span><span>En auge en LATAM</span></label></li>
+      </ol>
+    </header>
+
+    <section class="article-card ap-card ap-contenido" id="ap-guia" aria-label="Guía Anti-Estafas · Intermedio">
 
       <!-- ---------- PASO 2 · 6 ESTAFAS ---------- -->
       <div class="ap-step ap-step-2">
@@ -417,7 +449,7 @@
         </div>
 
         <div class="ap-nav">
-          <label class="ap-btn ap-btn-sec" for="ap-g-1" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Señales</label>
+          <label class="ap-btn ap-btn-sec" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">‹ Señales</label>
           <span class="ap-nav-info">Paso 2 de 3</span>
           <label class="ap-btn" for="ap-g-3" onclick="var c=document.getElementById('ap-guia');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: en auge en LATAM ›</label>
         </div>
@@ -494,16 +526,13 @@
     <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-web3-leccion" id="ap-w-3" aria-label="Lección 3: Contratos inteligentes y seguridad económica">
 
     <header class="article-card ap-card ap-intro">
-      <span class="category-badge">Aprende gratis</span>
-      <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
-      <p class="ap-lead">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
+      <span class="category-badge">Seguridad Web3</span>
 
       <div class="ap-ruta-head">
         <span class="ap-ruta-icon" aria-hidden="true">🔐</span>
         <span>
-          <span class="ap-ruta-nombre">Seguridad Web3</span>
-          <span class="ap-ruta-hook">Cómo se protege la tecnología por dentro.</span>
-          <span class="ap-ruta-meta">Avanzado · 3 lecciones · ≈ 4 min</span>
+          <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
+          <span class="ap-ruta-meta">3 lecciones · ≈ 4 min</span>
         </span>
       </div>
 
@@ -586,7 +615,7 @@
             <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver curso Web3</a>
             <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
           </div>
-          <p class="ap-cta-alt">¿Empezaste por aquí? <label class="ap-link" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Haz la Guía Anti-Estafas ›</label></p>
+          <p class="ap-cta-alt">¿Empezaste por aquí? <label class="ap-link" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Haz la Guía Anti-Estafas ›</label></p>
         </div>
 
         <div class="ap-nav">
