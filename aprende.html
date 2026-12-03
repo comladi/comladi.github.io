@@ -217,6 +217,30 @@
   }
   #aprende-content .ap-leccion-detalle { margin-top: 1.1rem; }
 
+
+  /* ================= Avanzado: lectura dosificada ================= */
+  #aprende-content .ap-stepper-3 .ap-seg-txt { font-size: .95rem; }
+  #aprende-content .ap-nivel-avanz .ap-seg { align-items: center; text-align: center; }
+  #aprende-content .ap-nivel-avanz .ap-seg-body { flex-direction: column; gap: .45rem; }
+  #aprende-content .ap-nivel-avanz .ap-leccion { background: transparent; border: 0; padding: 0; box-shadow: none; }
+  #aprende-content .ap-nivel-avanz .ap-leccion .ap-h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+  #aprende-content .ap-nivel-avanz .ap-leccion-corto { font-size: 1.05rem; }
+  #aprende-content .ap-nivel-avanz .ap-puente { margin: 0 0 1.5rem; }
+  #aprende-content .ap-more-btn {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .55rem 1.1rem;
+    border-radius: 999px; border: 1px solid var(--color-primary); color: var(--color-primary);
+    font-family: var(--font-primary); font-size: .92rem; font-weight: 700; transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-more-btn:hover { background: var(--tint-primary); }
+  #aprende-content .ap-more-btn .t-close { display: none; }
+  #aprende-content .ap-chev { width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: var(--transition-smooth); }
+  #aprende-content .ap-more:checked ~ .ap-more-btn .t-open { display: none; }
+  #aprende-content .ap-more:checked ~ .ap-more-btn .t-close { display: inline; }
+  #aprende-content .ap-more:checked ~ .ap-more-btn .ap-chev { transform: rotate(225deg); }
+  #aprende-content .ap-more:focus-visible ~ .ap-more-btn { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-nivel-avanz .ap-leccion-detalle { display: none; margin-top: 1rem; }
+  #aprende-content .ap-nivel-avanz .ap-more:checked ~ .ap-leccion-detalle { display: block; animation: apIn .3s ease-out; }
+
   /* ================= Navegación al pie (Anterior / Siguiente) ================= */
   #aprende-content .ap-nav {
     display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap;
@@ -283,6 +307,10 @@
     #aprende-content .ap-stepper { grid-auto-flow: row; grid-template-columns: 1fr; }
     #aprende-content .ap-seg { flex-direction: row; align-items: center; gap: .8rem; padding: .7rem .85rem; }
     #aprende-content .ap-seg-bar { width: .3rem; height: 2rem; flex: none; }
+    #aprende-content .ap-stepper-3 { grid-auto-flow: column; grid-template-columns: none; gap: .4rem; }
+    #aprende-content .ap-stepper-3 .ap-seg { flex-direction: column; padding: .6rem .3rem .75rem; gap: .5rem; }
+    #aprende-content .ap-stepper-3 .ap-seg-bar { width: auto; height: .3rem; align-self: stretch; }
+    #aprende-content .ap-stepper-3 .ap-seg-txt { font-size: .8rem; }
     #aprende-content .ap-nav { flex-direction: column-reverse; align-items: stretch; }
     #aprende-content .ap-btn-next { margin-left: 0; }
     #aprende-content .ap-fin { flex-direction: column; align-items: flex-start; }
@@ -375,7 +403,7 @@
   <!-- INTERMEDIO · Guía Anti-Estafas: estafas comunes y LATAM      -->
   <!-- ============================================================ -->
   <div class="ap-nivel ap-nivel-inter">
-    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-i" id="ap-i-1" aria-label="Paso 1: Las 6 estafas más comunes">
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-i" id="ap-i-1" checked aria-label="Paso 1: Las 6 estafas más comunes">
     <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-i" id="ap-i-2" aria-label="Paso 2: En auge en LATAM">
     <article class="article-card ap-card ap-panel" id="ap-p-inter" aria-label="Guía Anti-Estafas · Intermedio">
       <header class="ap-head">
@@ -470,7 +498,7 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-i-2" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: En auge en LATAM ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-i-2" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
           </div>
         </div>
 
@@ -548,7 +576,7 @@
   <!-- AVANZADO · Seguridad Web3                                    -->
   <!-- ============================================================ -->
   <div class="ap-nivel ap-nivel-avanz">
-    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-a" id="ap-a-1" aria-label="Lección 1: Gestión de claves y riesgos de infraestructura">
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-a" id="ap-a-1" checked aria-label="Lección 1: Gestión de claves y riesgos de infraestructura">
     <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-a" id="ap-a-2" aria-label="Lección 2: El vector de ataque social">
     <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-a" id="ap-a-3" aria-label="Lección 3: Contratos inteligentes y seguridad económica">
     <article class="article-card ap-card ap-panel ap-texto-enlaces" id="ap-p-avanz" aria-label="Seguridad Web3 · Avanzado">
@@ -559,16 +587,17 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <p class="ap-puente">
-          Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
-        </p>
       <ol class="ap-stepper ap-stepper-3" aria-label="Lecciones del nivel Avanzado">
-        <li><label class="ap-seg ap-seg-1" for="ap-a-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">🔎 Gestión de claves y riesgos de infraestructura</span></span></label></li>
-        <li><label class="ap-seg ap-seg-2" for="ap-a-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">⚠️ El vector de ataque social: phishing y manipulación de interfaces</span></span></label></li>
-        <li><label class="ap-seg ap-seg-3" for="ap-a-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">3</span><span class="ap-seg-txt">💡 Contratos inteligentes y seguridad económica</span></span></label></li>
+        <li><label class="ap-seg ap-seg-1" for="ap-a-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Claves</span></span></label></li>
+        <li><label class="ap-seg ap-seg-2" for="ap-a-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">Phishing</span></span></label></li>
+        <li><label class="ap-seg ap-seg-3" for="ap-a-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">3</span><span class="ap-seg-txt">Contratos</span></span></label></li>
       </ol>
       <div class="ap-contenido">
         <div class="ap-step ap-step-1">
+          <p class="ap-puente">
+          Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
+        </p>
+
           <p>
             La seguridad en Web3 es el conjunto de metodologías y arquitecturas criptográficas diseñadas para proteger datos y activos en redes descentralizadas. A diferencia del modelo centralizado de la Web2, la Web3 delega la custodia de los activos de forma directa al usuario final y a redes blockchain auto-ejecutables.
           </p>
@@ -576,6 +605,8 @@
           <div class="ap-leccion">
             <h3 class="ap-h3"><span class="ap-num">1</span>🔎 Gestión de claves y riesgos de infraestructura</h3>
             <p class="ap-leccion-corto"><strong>En corto:</strong> tu clave privada es tu dinero; si se pierde o se filtra, no hay a quién reclamar.</p>
+            <input type="checkbox" class="ap-radio ap-more" id="ap-m-1" aria-label="Mostrar detalle y fuentes">
+            <label class="ap-more-btn" for="ap-m-1"><span class="t-open">Leer más</span><span class="t-close">Ocultar</span><span class="ap-chev" aria-hidden="true"></span></label>
             <div class="ap-leccion-detalle">
               <p>
                 El pilar fundamental de la Web3 radica en la administración de claves privadas. Su pérdida implica el extravío irreversible de los fondos al no existir intermediarios institucionales para restablecer credenciales. Al respecto, <a href="https://aws.amazon.com/what-is/web3/" target="_blank" rel="noopener noreferrer">Amazon Web Services (2024)</a> establece que la infraestructura en la nube para Web3 exige computación aislada basada en hardware dedicado (como AWS Nitro Enclaves) para procesar firmas criptográficas sin exponer secretos del sistema operativo. En el plano general de la nube, los <a href="https://access.redhat.com/compliance/ncsc-14-cloud-principles" target="_blank" rel="noopener noreferrer">14 principios de seguridad en la nube del NCSC, documentados por Red Hat</a>, piden diseñar, desarrollar y desplegar los servicios de forma que se minimicen sus amenazas. Aplicado a blockchain, esto se traduce en el endurecimiento (hardening) de los sistemas base de los nodos, indispensable para resistir ataques de denegación de servicio (DDoS) que puedan inhabilitar el acceso a la red de bloques.
@@ -585,7 +616,7 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-a-2" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: El vector de ataque social ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-2" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
           </div>
         </div>
 
@@ -593,6 +624,8 @@
           <div class="ap-leccion">
             <h3 class="ap-h3"><span class="ap-num">2</span>⚠️ El vector de ataque social: phishing y manipulación de interfaces</h3>
             <p class="ap-leccion-corto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Es la señal 2 de la Guía: tú vas al servicio.</p>
+            <input type="checkbox" class="ap-radio ap-more" id="ap-m-2" aria-label="Mostrar detalle y fuentes">
+            <label class="ap-more-btn" for="ap-m-2"><span class="t-open">Leer más</span><span class="t-close">Ocultar</span><span class="ap-chev" aria-hidden="true"></span></label>
             <div class="ap-leccion-detalle">
               <p>
                 El phishing en Web3 opera mediante la suplantación de interfaces visuales o el secuestro de nombres de dominio (DNS), induciendo al usuario a ejecutar firmas maliciosas. Para contrarrestarlo, el estándar global <a href="https://scs.owasp.org/SCSVS/" target="_blank" rel="noopener noreferrer">SCSVS de la Fundación OWASP (2026)</a> exige reglas estrictas de validación en la autenticación del origen de los mensajes firmados. Asimismo, las directrices de seguridad de <a href="https://scs.owasp.org/handbooks/07-infrastructure-security/" target="_blank" rel="noopener noreferrer">OWASP (2026)</a> alinean estas defensas con la Arquitectura de Confianza Cero (Zero Trust), tratando cualquier interacción del front-end como inherentemente hostil antes de procesar transacciones en la red.
@@ -603,7 +636,7 @@
       
           <div class="ap-nav">
             <label class="ap-btn ap-btn-prev" for="ap-a-1" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-            <label class="ap-btn ap-btn-next" for="ap-a-3" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente: Contratos inteligentes y seguridad económica ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-3" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
           </div>
         </div>
 
@@ -611,6 +644,8 @@
           <div class="ap-leccion">
             <h3 class="ap-h3"><span class="ap-num">3</span>💡 Contratos inteligentes y seguridad económica</h3>
             <p class="ap-leccion-corto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (señal 4 de la Guía).</p>
+            <input type="checkbox" class="ap-radio ap-more" id="ap-m-3" aria-label="Mostrar detalle y fuentes">
+            <label class="ap-more-btn" for="ap-m-3"><span class="t-open">Leer más</span><span class="t-close">Ocultar</span><span class="ap-chev" aria-hidden="true"></span></label>
             <div class="ap-leccion-detalle">
               <p>
                 Los contratos inteligentes ejecutan lógica de negocios de forma autónoma, pero fallas como el control de acceso deficiente o la reentrada generan exploits masivos. El estándar <a href="https://scs.owasp.org/sctop10/" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10 (2026)</a> clasifica estas vulnerabilidades lógicas como las amenazas críticas del sector. Para mitigarlas, líderes como <a href="https://developers.uniswap.org/docs/protocols/v3/audits" target="_blank" rel="noopener noreferrer">Uniswap Labs</a> someten sus contratos a auditorías independientes, mantienen programas de recompensas por errores y promueven resiliencia económica frente a la manipulación de oráculos de precios. Paralelamente, auditoras como <a href="https://www.certik.com/products/formal-verification" target="_blank" rel="noopener noreferrer">CertiK</a>, fundada por académicos de Yale y Columbia, impulsan el uso de análisis estático de código y verificación formal matemática para probar la precisión del software.
