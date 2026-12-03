@@ -34,7 +34,7 @@
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem;
   }
   #aprende-content .aprende-modulo {
-    display: flex; align-items: center; min-height: 110px; padding: 1.75rem;
+    display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-height: 100px; padding: 1.5rem 1.75rem;
     background-color: var(--surface); background-image: var(--surface-gradient);
     border: var(--border-glow); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
     transition: var(--transition-smooth);
@@ -138,14 +138,23 @@
   #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-2 .ap-seg-bar { background: var(--positive); }
   #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-2 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
 
+  /* Paso 4 activo */
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 { background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 .ap-seg-bar { background: var(--color-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 .ap-seg-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-4:focus-visible ~ .ap-panel .ap-seg-4 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-1 .ap-seg-bar, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-2 .ap-seg-bar, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-3 .ap-seg-bar { background: var(--positive); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-1 .ap-seg-num, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-2 .ap-seg-num, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-3 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
+
   /* ================= Contenido (solo el paso elegido) ================= */
   #aprende-content .ap-contenido { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  #aprende-content .ap-contenido-unico { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+  #aprende-content .ap-contenido { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
   #aprende-content .ap-step { display: none; }
   #aprende-content .ap-sr:checked ~ .ap-panel .ap-contenido { display: block; }
   #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-step-1,
   #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-step-2,
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-step-3 { display: block; animation: apIn .3s ease-out; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-step-3,
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-step-4 { display: block; animation: apIn .3s ease-out; }
 
   #aprende-content .ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   #aprende-content .ap-grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -217,6 +226,29 @@
   }
   #aprende-content .ap-leccion-detalle { margin-top: 1.1rem; }
 
+
+
+  #aprende-content .aprende-modulo-desc { font-size: .95rem; color: var(--text-muted); }
+
+  /* ================= Pantalla final de cada nivel ================= */
+  #aprende-content .ap-seg-fin .ap-seg-num { font-size: 1rem; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-step-4,
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 { }
+  #aprende-content .ap-done { text-align: center; padding: .5rem 0 0; }
+  #aprende-content .ap-done-ico { display: block; font-size: 3rem; line-height: 1; margin-bottom: .75rem; }
+  #aprende-content .ap-done-title { font-family: var(--font-primary); font-size: 1.7rem; font-weight: 800; color: var(--text-strong); margin: 0 0 .6rem; text-align: center; }
+  #aprende-content .ap-done-text { max-width: 560px; margin: 0 auto 1.75rem; font-size: 1.1rem; color: var(--text-on-surface); text-align: center; }
+  #aprende-content .ap-curso {
+    display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center;
+    max-width: 640px; margin: 0 auto; padding: 1.75rem 1.5rem;
+    background: var(--tint-secondary); border: 1px solid var(--line-secondary); border-radius: var(--radius-md);
+  }
+  #aprende-content .ap-curso-tag { font-family: var(--font-primary); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-secondary); }
+  #aprende-content .ap-curso-name { font-family: var(--font-primary); font-size: 1.4rem; font-weight: 800; line-height: 1.25; color: var(--text-strong); }
+  #aprende-content .ap-curso-desc { max-width: 480px; font-size: 1rem; line-height: 1.55; color: var(--text-on-surface); }
+  #aprende-content .ap-curso .ap-cta-actions { margin-top: 1rem; }
+  #aprende-content .ap-curso .cta-button { cursor: pointer; margin: 0; }
+  #aprende-content .ap-step-fin .ap-nav { margin-top: 1.75rem; }
 
   /* ================= Avanzado: lectura dosificada ================= */
   #aprende-content .ap-stepper-3 .ap-seg-txt { font-size: .95rem; }
@@ -304,13 +336,15 @@
     #aprende-content .aprende-modulos { grid-template-columns: 1fr; gap: .75rem; }
     #aprende-content .aprende-modulo { min-height: 0; padding: 1.25rem 1.5rem; }
     #aprende-content .ap-card { padding: 1.5rem 1.15rem; }
-    #aprende-content .ap-stepper { grid-auto-flow: row; grid-template-columns: 1fr; }
-    #aprende-content .ap-seg { flex-direction: row; align-items: center; gap: .8rem; padding: .7rem .85rem; }
-    #aprende-content .ap-seg-bar { width: .3rem; height: 2rem; flex: none; }
-    #aprende-content .ap-stepper-3 { grid-auto-flow: column; grid-template-columns: none; gap: .4rem; }
-    #aprende-content .ap-stepper-3 .ap-seg { flex-direction: column; padding: .6rem .3rem .75rem; gap: .5rem; }
-    #aprende-content .ap-stepper-3 .ap-seg-bar { width: auto; height: .3rem; align-self: stretch; }
-    #aprende-content .ap-stepper-3 .ap-seg-txt { font-size: .8rem; }
+    #aprende-content .ap-stepper { gap: .4rem; }
+    #aprende-content .ap-seg { flex-direction: column; align-items: center; text-align: center; padding: .6rem .3rem .75rem; gap: .5rem; }
+    #aprende-content .ap-seg-body { flex-direction: column; gap: .4rem; }
+    #aprende-content .ap-seg-bar { width: auto; height: .3rem; align-self: stretch; }
+    #aprende-content .ap-seg-txt { font-size: .78rem; }
+    #aprende-content .ap-done-title { font-size: 1.4rem; }
+    #aprende-content .ap-curso { padding: 1.5rem 1rem; }
+    #aprende-content .ap-curso .ap-cta-actions { flex-direction: column; align-self: stretch; }
+    #aprende-content .ap-curso .cta-button { width: 100%; text-align: center; }
     #aprende-content .ap-nav { flex-direction: column-reverse; align-items: stretch; }
     #aprende-content .ap-btn-next { margin-left: 0; }
     #aprende-content .ap-fin { flex-direction: column; align-items: flex-start; }
@@ -342,9 +376,9 @@
   <p class="ap-lead ap-lead-top">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
 
   <div class="aprende-modulos">
-    <label class="aprende-modulo" for="ap-n-basico"><span class="aprende-modulo-titulo">Básico</span></label>
-    <label class="aprende-modulo" for="ap-n-inter"><span class="aprende-modulo-titulo">Intermedio</span></label>
-    <label class="aprende-modulo" for="ap-n-avanz"><span class="aprende-modulo-titulo">Avanzado</span></label>
+    <label class="aprende-modulo" for="ap-n-basico"><span class="aprende-modulo-titulo">Básico</span><span class="aprende-modulo-desc">Señales de alerta</span></label>
+    <label class="aprende-modulo" for="ap-n-inter"><span class="aprende-modulo-titulo">Intermedio</span><span class="aprende-modulo-desc">Estafas reales</span></label>
+    <label class="aprende-modulo" for="ap-n-avanz"><span class="aprende-modulo-titulo">Avanzado</span><span class="aprende-modulo-desc">Seguridad Web3</span></label>
   </div>
 
 
@@ -352,7 +386,8 @@
   <!-- BÁSICO · Guía Anti-Estafas: Señales de alerta                -->
   <!-- ============================================================ -->
   <div class="ap-nivel ap-nivel-basico">
-    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-b" id="ap-b-1" checked aria-label="Señales de alerta">
+    <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-b" id="ap-b-1" checked aria-label="Paso 1: Señales de alerta">
+    <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-b" id="ap-b-2" aria-label="Meta: Nivel Básico completado">
     <article class="article-card ap-card ap-panel" id="ap-p-basico" aria-label="Guía Anti-Estafas · Básico">
       <header class="ap-head">
         <span class="category-badge">Guía Anti-Estafas</span>
@@ -361,7 +396,11 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <div class="ap-contenido ap-contenido-unico">
+      <ol class="ap-stepper ap-stepper-2" aria-label="Pasos del nivel Básico">
+        <li><label class="ap-seg ap-seg-1" for="ap-b-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Señales de alerta</span></span></label></li>
+        <li><label class="ap-seg ap-seg-2 ap-seg-fin" for="ap-b-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
+      </ol>
+      <div class="ap-contenido">
         <div class="ap-step ap-step-1">
           <h2 class="ap-h2">Señales de alerta antes de hacer clic</h2>
           <p>
@@ -383,8 +422,29 @@
             </div>
           </div>
 
+          <div class="ap-nav">
+            <label class="ap-btn ap-btn-next" for="ap-b-2" onclick="var c=document.getElementById('ap-p-basico');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+          </div>
+        </div>
 
-      
+        <div class="ap-step ap-step-2 ap-step-fin">
+          <div class="ap-done">
+            <span class="ap-done-ico" aria-hidden="true">🎉</span>
+            <h2 class="ap-done-title">¡Nivel Básico completado!</h2>
+            <p class="ap-done-text">Ya sabes qué señales delatan casi cualquier estafa. El siguiente nivel te las muestra en casos reales.</p>
+            <div class="ap-curso">
+              <span class="ap-curso-tag">Siguiente paso</span>
+              <strong class="ap-curso-name">Nivel Intermedio</strong>
+              <span class="ap-curso-desc">Las 6 estafas más comunes y las que están en auge en LATAM, con qué hacer en cada caso.</span>
+              <div class="ap-cta-actions">
+                <label class="cta-button" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Ir a Intermedio</label>
+                <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+              </div>
+            </div>
+          </div>
+          <div class="ap-nav">
+            <label class="ap-btn ap-btn-prev" for="ap-b-1" onclick="var c=document.getElementById('ap-p-basico');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
+          </div>
           <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
@@ -405,6 +465,7 @@
   <div class="ap-nivel ap-nivel-inter">
     <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-i" id="ap-i-1" checked aria-label="Paso 1: Las 6 estafas más comunes">
     <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-i" id="ap-i-2" aria-label="Paso 2: En auge en LATAM">
+    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-i" id="ap-i-3" aria-label="Meta: Nivel Intermedio completado">
     <article class="article-card ap-card ap-panel" id="ap-p-inter" aria-label="Guía Anti-Estafas · Intermedio">
       <header class="ap-head">
         <span class="category-badge">Guía Anti-Estafas</span>
@@ -413,9 +474,10 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <ol class="ap-stepper ap-stepper-2" aria-label="Pasos del nivel Intermedio">
-        <li><label class="ap-seg ap-seg-1" for="ap-i-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Las 6 estafas más comunes</span></span></label></li>
+      <ol class="ap-stepper ap-stepper-3" aria-label="Pasos del nivel Intermedio">
+        <li><label class="ap-seg ap-seg-1" for="ap-i-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Las 6 más comunes</span></span></label></li>
         <li><label class="ap-seg ap-seg-2" for="ap-i-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">En auge en LATAM</span></span></label></li>
+        <li><label class="ap-seg ap-seg-3 ap-seg-fin" for="ap-i-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
       </ol>
       <div class="ap-contenido">
         <div class="ap-step ap-step-1">
@@ -544,21 +606,36 @@
             </div>
           </div>
 
-          <div class="ap-cta">
-            <p class="ap-cta-title">🎉 Completaste la Guía Anti-Estafas</p>
-            <p>Ya reconoces las estafas más comunes. En el <strong>Curso 101</strong> das el siguiente paso: cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</p>
-            <div class="ap-cta-actions">
-              <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Curso 101: ¿Qué son las criptomonedas?</a>
-              <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
-            </div>
-          </div>
+
 
 
       
           <div class="ap-nav">
             <label class="ap-btn ap-btn-prev" for="ap-i-1" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
+            <label class="ap-btn ap-btn-next" for="ap-i-3" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
           </div>
-            <div class="ap-fin">
+
+        </div>
+
+        <div class="ap-step ap-step-3 ap-step-fin">
+          <div class="ap-done">
+            <span class="ap-done-ico" aria-hidden="true">🎉</span>
+            <h2 class="ap-done-title">¡Nivel Intermedio completado!</h2>
+            <p class="ap-done-text">Ya reconoces las estafas más comunes. Ahora toca aprender a protegerte con la tecnología.</p>
+            <div class="ap-curso">
+              <span class="ap-curso-tag">Siguiente paso</span>
+              <strong class="ap-curso-name">Curso 101: ¿Qué son las criptomonedas?</strong>
+              <span class="ap-curso-desc">Cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</span>
+              <div class="ap-cta-actions">
+                <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Ver el curso</a>
+                <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+              </div>
+            </div>
+          </div>
+          <div class="ap-nav">
+            <label class="ap-btn ap-btn-prev" for="ap-i-2" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
+          </div>
+          <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
               <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Básico</label>
@@ -579,6 +656,7 @@
     <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-a" id="ap-a-1" checked aria-label="Lección 1: Gestión de claves y riesgos de infraestructura">
     <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-a" id="ap-a-2" aria-label="Lección 2: El vector de ataque social">
     <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-a" id="ap-a-3" aria-label="Lección 3: Contratos inteligentes y seguridad económica">
+    <input type="radio" class="ap-radio ap-sr ap-sr-4" name="ap-a" id="ap-a-4" aria-label="Meta: Nivel Avanzado completado">
     <article class="article-card ap-card ap-panel ap-texto-enlaces" id="ap-p-avanz" aria-label="Seguridad Web3 · Avanzado">
       <header class="ap-head">
         <span class="category-badge">Seguridad Web3</span>
@@ -587,10 +665,11 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <ol class="ap-stepper ap-stepper-3" aria-label="Lecciones del nivel Avanzado">
+      <ol class="ap-stepper ap-stepper-4" aria-label="Lecciones del nivel Avanzado">
         <li><label class="ap-seg ap-seg-1" for="ap-a-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Claves</span></span></label></li>
         <li><label class="ap-seg ap-seg-2" for="ap-a-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">Phishing</span></span></label></li>
         <li><label class="ap-seg ap-seg-3" for="ap-a-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">3</span><span class="ap-seg-txt">Contratos</span></span></label></li>
+        <li><label class="ap-seg ap-seg-4 ap-seg-fin" for="ap-a-4"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
       </ol>
       <div class="ap-contenido">
         <div class="ap-step ap-step-1">
@@ -653,24 +732,36 @@
             </div>
           </div>
 
-          <div class="ap-cta">
-            <p class="ap-cta-title">➡️ Un ecosistema en evolución que invita al aprendizaje</p>
-            <p>
-              La seguridad descentralizada es una disciplina dinámica en donde la innovación tecnológica y las amenazas avanzan simultáneamente. La alfabetización fintech es vital para garantizar la soberanía digital de los usuarios. Te invitamos a expandir tus horizontes profesionales estudiando los nuevos estándares de la industria; tu aprendizaje hoy definirá la solidez y resiliencia de la infraestructura del mañana.
-            </p>
-            <p>En el curso <strong>Entiende la WEB3</strong> vemos desde cero las billeteras digitales, los contratos inteligentes y las finanzas descentralizadas (DeFi).</p>
-            <div class="ap-cta-actions">
-              <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver curso Web3</a>
-              <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
-            </div>
-          </div>
+
 
 
       
           <div class="ap-nav">
             <label class="ap-btn ap-btn-prev" for="ap-a-2" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-4" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
           </div>
-            <div class="ap-fin">
+
+        </div>
+
+        <div class="ap-step ap-step-4 ap-step-fin">
+          <div class="ap-done">
+            <span class="ap-done-ico" aria-hidden="true">🎉</span>
+            <h2 class="ap-done-title">¡Nivel Avanzado completado!</h2>
+            <p class="ap-done-text">Ya conoces los riesgos reales de la Web3: claves, phishing y contratos. Para dominarla desde cero, sigue con el curso.</p>
+            <div class="ap-curso">
+              <span class="ap-curso-tag">Siguiente paso</span>
+              <strong class="ap-curso-name">Entiende la WEB3</strong>
+              <span class="ap-curso-desc">Billeteras digitales, contratos inteligentes y finanzas descentralizadas (DeFi), desde cero.</span>
+              <div class="ap-cta-actions">
+                <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver el curso</a>
+                <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
+              </div>
+            </div>
+          </div>
+          <div class="ap-nav">
+            <label class="ap-btn ap-btn-prev" for="ap-a-3" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
+          </div>
+          <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
               <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Básico</label>
