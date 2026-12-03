@@ -93,68 +93,73 @@
     border-radius: var(--radius-sm); padding: .9rem 1.1rem;
   }
 
-  /* ================= Selector de pasos (segmentado) ================= */
-  #aprende-content .ap-stepper {
-    list-style: none; margin: 1.5rem 0 0; padding: 0;
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .6rem;
-  }
-  #aprende-content .ap-stepper li { margin: 0; }
-  #aprende-content .ap-seg {
-    height: 100%; display: flex; flex-direction: column; gap: .7rem; padding: .75rem .9rem .95rem;
+  /* ================= Ruta de pasos (acordeón: el paso elegido se abre y empuja a los siguientes) ================= */
+  #aprende-content .ap-ruta { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+  #aprende-content .ap-paso {
     background: var(--surface-inset); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-    transition: var(--transition-smooth);
+    transition: var(--transition-smooth); margin: 0;
   }
-  #aprende-content .ap-seg:hover { border-color: var(--color-primary); }
-  #aprende-content .ap-seg-bar { display: block; height: .3rem; border-radius: 99px; background: var(--line-strong); transition: var(--transition-smooth); }
-  #aprende-content .ap-seg-body { display: flex; align-items: center; gap: .7rem; }
-  #aprende-content .ap-seg-num {
-    flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
-    font-family: var(--font-primary); font-size: .95rem; font-weight: 800;
-    background: var(--tint-secondary); color: var(--color-secondary);
+  #aprende-content .ap-paso-head {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.15rem; scroll-margin-top: 90px; border-radius: var(--radius-md);
   }
-  #aprende-content .ap-seg-txt { font-family: var(--font-primary); font-size: .95rem; font-weight: 600; line-height: 1.35; color: var(--text-strong); }
+  #aprende-content .ap-paso:hover { border-color: var(--color-primary); }
+  #aprende-content .ap-paso-num {
+    flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--font-primary); font-size: 1rem; font-weight: 800;
+    background: var(--tint-secondary); color: var(--color-secondary); transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-paso-ck { display: none; }
+  #aprende-content .ap-paso-txt { flex: 1; font-family: var(--font-primary); font-size: 1.1rem; font-weight: 700; line-height: 1.35; color: var(--text-strong); }
+  #aprende-content .ap-paso .ap-chev { flex: none; color: var(--text-muted); }
+  #aprende-content .ap-paso-body { display: none; padding: 1.25rem 1.25rem 1.5rem; border-top: 1px solid var(--line); }
+  #aprende-content .ap-paso-body > .ap-step > .ap-h2:first-child { display: none; }
+  #aprende-content .ap-nivel-avanz .ap-leccion > .ap-h3 { display: none; }
 
-  /* Paso 1 activo */
-  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-seg-1 { background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
-  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-seg-1 .ap-seg-bar { background: var(--color-primary); }
-  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-seg-1 .ap-seg-num { background: var(--color-primary); color: var(--on-primary); }
-  #aprende-content .ap-sr-1:focus-visible ~ .ap-panel .ap-seg-1 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  /* Paso 1 abierto */
+  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-paso-1 { background: var(--surface); border-color: var(--color-primary); box-shadow: var(--shadow-card); }
+  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-paso-1 .ap-paso-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-paso-1 .ap-paso-body { display: block; animation: apIn .3s ease-out; }
+  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-paso-1 .ap-chev { transform: rotate(225deg) translate(-2px,-2px); color: var(--color-primary); }
+  #aprende-content .ap-sr-1:focus-visible ~ .ap-panel .ap-paso-1 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
-  /* Paso 2 activo */
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-seg-2 { background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-seg-2 .ap-seg-bar { background: var(--color-primary); }
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-seg-2 .ap-seg-num { background: var(--color-primary); color: var(--on-primary); }
-  #aprende-content .ap-sr-2:focus-visible ~ .ap-panel .ap-seg-2 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-seg-1 .ap-seg-bar { background: var(--positive); }
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-seg-1 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
+  /* Paso 2 abierto */
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-2 { background: var(--surface); border-color: var(--color-primary); box-shadow: var(--shadow-card); }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-2 .ap-paso-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-2 .ap-paso-body { display: block; animation: apIn .3s ease-out; }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-2 .ap-chev { transform: rotate(225deg) translate(-2px,-2px); color: var(--color-primary); }
+  #aprende-content .ap-sr-2:focus-visible ~ .ap-panel .ap-paso-2 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-1 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-1 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-paso-1 .ap-paso-ck { display: inline; }
 
-  /* Paso 3 activo */
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-3 { background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-3 .ap-seg-bar { background: var(--color-primary); }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-3 .ap-seg-num { background: var(--color-primary); color: var(--on-primary); }
-  #aprende-content .ap-sr-3:focus-visible ~ .ap-panel .ap-seg-3 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-1 .ap-seg-bar { background: var(--positive); }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-1 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-2 .ap-seg-bar { background: var(--positive); }
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-seg-2 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
+  /* Paso 3 abierto */
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-3 { background: var(--surface); border-color: var(--color-primary); box-shadow: var(--shadow-card); }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-3 .ap-paso-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-3 .ap-paso-body { display: block; animation: apIn .3s ease-out; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-3 .ap-chev { transform: rotate(225deg) translate(-2px,-2px); color: var(--color-primary); }
+  #aprende-content .ap-sr-3:focus-visible ~ .ap-panel .ap-paso-3 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-1 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-1 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-1 .ap-paso-ck { display: inline; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-2 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-2 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-paso-2 .ap-paso-ck { display: inline; }
 
-  /* Paso 4 activo */
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 { background: var(--tint-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 .ap-seg-bar { background: var(--color-primary); }
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 .ap-seg-num { background: var(--color-primary); color: var(--on-primary); }
-  #aprende-content .ap-sr-4:focus-visible ~ .ap-panel .ap-seg-4 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-1 .ap-seg-bar, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-2 .ap-seg-bar, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-3 .ap-seg-bar { background: var(--positive); }
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-1 .ap-seg-num, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-2 .ap-seg-num, #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-3 .ap-seg-num { background: var(--positive); color: var(--on-primary); }
-
-  /* ================= Contenido (solo el paso elegido) ================= */
-  #aprende-content .ap-contenido { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  #aprende-content .ap-contenido { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
-  #aprende-content .ap-step { display: none; }
-  #aprende-content .ap-sr:checked ~ .ap-panel .ap-contenido { display: block; }
-  #aprende-content .ap-sr-1:checked ~ .ap-panel .ap-step-1,
-  #aprende-content .ap-sr-2:checked ~ .ap-panel .ap-step-2,
-  #aprende-content .ap-sr-3:checked ~ .ap-panel .ap-step-3,
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-step-4 { display: block; animation: apIn .3s ease-out; }
+  /* Paso 4 abierto */
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-4 { background: var(--surface); border-color: var(--color-primary); box-shadow: var(--shadow-card); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-4 .ap-paso-num { background: var(--color-primary); color: var(--on-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-4 .ap-paso-body { display: block; animation: apIn .3s ease-out; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-4 .ap-chev { transform: rotate(225deg) translate(-2px,-2px); color: var(--color-primary); }
+  #aprende-content .ap-sr-4:focus-visible ~ .ap-panel .ap-paso-4 { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-1 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-1 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-1 .ap-paso-ck { display: inline; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-2 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-2 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-2 .ap-paso-ck { display: inline; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-3 .ap-paso-num { background: var(--positive); color: var(--on-primary); }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-3 .ap-paso-n { display: none; }
+  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-paso-3 .ap-paso-ck { display: inline; }
 
   #aprende-content .ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   #aprende-content .ap-grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -231,9 +236,7 @@
   #aprende-content .aprende-modulo-desc { font-size: .95rem; color: var(--text-muted); }
 
   /* ================= Pantalla final de cada nivel ================= */
-  #aprende-content .ap-seg-fin .ap-seg-num { font-size: 1rem; }
   #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-step-4,
-  #aprende-content .ap-sr-4:checked ~ .ap-panel .ap-seg-4 { }
   #aprende-content .ap-done { text-align: center; padding: .5rem 0 0; }
   #aprende-content .ap-done-ico { display: block; font-size: 3rem; line-height: 1; margin-bottom: .75rem; }
   #aprende-content .ap-done-title { font-family: var(--font-primary); font-size: 1.7rem; font-weight: 800; color: var(--text-strong); margin: 0 0 .6rem; text-align: center; }
@@ -248,12 +251,8 @@
   #aprende-content .ap-curso-desc { max-width: 480px; font-size: 1rem; line-height: 1.55; color: var(--text-on-surface); }
   #aprende-content .ap-curso .ap-cta-actions { margin-top: 1rem; }
   #aprende-content .ap-curso .cta-button { cursor: pointer; margin: 0; }
-  #aprende-content .ap-step-fin .ap-nav { margin-top: 1.75rem; }
 
   /* ================= Avanzado: lectura dosificada ================= */
-  #aprende-content .ap-stepper-3 .ap-seg-txt { font-size: .95rem; }
-  #aprende-content .ap-nivel-avanz .ap-seg { align-items: center; text-align: center; }
-  #aprende-content .ap-nivel-avanz .ap-seg-body { flex-direction: column; gap: .45rem; }
   #aprende-content .ap-nivel-avanz .ap-leccion { background: transparent; border: 0; padding: 0; box-shadow: none; }
   #aprende-content .ap-nivel-avanz .ap-leccion .ap-h3 { font-size: 1.35rem; margin-bottom: 1rem; }
   #aprende-content .ap-nivel-avanz .ap-leccion-corto { font-size: 1.05rem; }
@@ -336,11 +335,9 @@
     #aprende-content .aprende-modulos { grid-template-columns: 1fr; gap: .75rem; }
     #aprende-content .aprende-modulo { min-height: 0; padding: 1.25rem 1.5rem; }
     #aprende-content .ap-card { padding: 1.5rem 1.15rem; }
-    #aprende-content .ap-stepper { gap: .4rem; }
-    #aprende-content .ap-seg { flex-direction: column; align-items: center; text-align: center; padding: .6rem .3rem .75rem; gap: .5rem; }
-    #aprende-content .ap-seg-body { flex-direction: column; gap: .4rem; }
-    #aprende-content .ap-seg-bar { width: auto; height: .3rem; align-self: stretch; }
-    #aprende-content .ap-seg-txt { font-size: .78rem; }
+    #aprende-content .ap-paso-head { padding: .9rem .9rem; gap: .8rem; }
+    #aprende-content .ap-paso-txt { font-size: 1rem; }
+    #aprende-content .ap-paso-body { padding: 1.1rem .9rem 1.25rem; }
     #aprende-content .ap-done-title { font-size: 1.4rem; }
     #aprende-content .ap-curso { padding: 1.5rem 1rem; }
     #aprende-content .ap-curso .ap-cta-actions { flex-direction: column; align-self: stretch; }
@@ -396,12 +393,15 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <ol class="ap-stepper ap-stepper-2" aria-label="Pasos del nivel Básico">
-        <li><label class="ap-seg ap-seg-1" for="ap-b-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Señales de alerta</span></span></label></li>
-        <li><label class="ap-seg ap-seg-2 ap-seg-fin" for="ap-b-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
-      </ol>
-      <div class="ap-contenido">
-        <div class="ap-step ap-step-1">
+      <ol class="ap-ruta" aria-label="Pasos del nivel">
+      <li class="ap-paso ap-paso-1">
+        <label class="ap-paso-head" id="ap-b-h1" for="ap-b-1" onclick="setTimeout(function(){var h=document.getElementById('ap-b-h1');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">1</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">Señales de alerta antes de hacer clic</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <h2 class="ap-h2">Señales de alerta antes de hacer clic</h2>
           <p>
             Navegar por el ecosistema financiero digital, incluida la Web3 y las tecnologías descentralizadas, ofrece grandes oportunidades de autonomía financiera, pero también expone a los usuarios novatos a ataques cibernéticos y esquemas fraudulentos. Estas son las señales que aparecen (casi) en todas las estafas.
@@ -423,11 +423,19 @@
           </div>
 
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-b-2" onclick="var c=document.getElementById('ap-p-basico');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-b-2" onclick="setTimeout(function(){var h=document.getElementById('ap-b-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
         </div>
-
-        <div class="ap-step ap-step-2 ap-step-fin">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-2 ap-paso-meta">
+        <label class="ap-paso-head" id="ap-b-h2" for="ap-b-2" onclick="setTimeout(function(){var h=document.getElementById('ap-b-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <div class="ap-done">
             <span class="ap-done-ico" aria-hidden="true">🎉</span>
             <h2 class="ap-done-title">¡Nivel Básico completado!</h2>
@@ -437,24 +445,23 @@
               <strong class="ap-curso-name">Nivel Intermedio</strong>
               <span class="ap-curso-desc">Las 6 estafas más comunes y las que están en auge en LATAM, con qué hacer en cada caso.</span>
               <div class="ap-cta-actions">
-                <label class="cta-button" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Ir a Intermedio</label>
+                <label class="cta-button" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Ir a Intermedio</label>
                 <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
               </div>
             </div>
           </div>
-          <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-b-1" onclick="var c=document.getElementById('ap-p-basico');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-          </div>
           <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel is-actual" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Básico</label>
-              <label class="ap-fin-nivel" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Intermedio</label>
-              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Avanzado</label>
+              <label class="ap-fin-nivel is-actual" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
+              <label class="ap-fin-nivel" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
+              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </li>
+      </ol>
     </article>
   </div>
 
@@ -474,13 +481,15 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <ol class="ap-stepper ap-stepper-3" aria-label="Pasos del nivel Intermedio">
-        <li><label class="ap-seg ap-seg-1" for="ap-i-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Las 6 más comunes</span></span></label></li>
-        <li><label class="ap-seg ap-seg-2" for="ap-i-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">En auge en LATAM</span></span></label></li>
-        <li><label class="ap-seg ap-seg-3 ap-seg-fin" for="ap-i-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
-      </ol>
-      <div class="ap-contenido">
-        <div class="ap-step ap-step-1">
+      <ol class="ap-ruta" aria-label="Pasos del nivel">
+      <li class="ap-paso ap-paso-1">
+        <label class="ap-paso-head" id="ap-i-h1" for="ap-i-1" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h1');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">1</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">Las 6 estafas más comunes</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <h2 class="ap-h2">Las 6 estafas más comunes</h2>
           <p class="ap-lead">Lee el caso y abre cada tarjeta para ver cómo detectarla y qué hacer.</p>
 
@@ -560,11 +569,19 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-i-2" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-i-2" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
         </div>
-
-        <div class="ap-step ap-step-2">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-2">
+        <label class="ap-paso-head" id="ap-i-h2" for="ap-i-2" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">2</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">3 estafas en auge en LATAM</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <h2 class="ap-h2">3 estafas en auge en LATAM</h2>
           <p class="ap-lead">Las que más estamos viendo en la región. ¿Sabrías qué hacer?</p>
 
@@ -611,13 +628,20 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-i-1" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-            <label class="ap-btn ap-btn-next" for="ap-i-3" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-i-3" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
 
         </div>
-
-        <div class="ap-step ap-step-3 ap-step-fin">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-3 ap-paso-meta">
+        <label class="ap-paso-head" id="ap-i-h3" for="ap-i-3" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <div class="ap-done">
             <span class="ap-done-ico" aria-hidden="true">🎉</span>
             <h2 class="ap-done-title">¡Nivel Intermedio completado!</h2>
@@ -632,19 +656,18 @@
               </div>
             </div>
           </div>
-          <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-i-2" onclick="var c=document.getElementById('ap-p-inter');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-          </div>
           <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Básico</label>
-              <label class="ap-fin-nivel is-actual" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Intermedio</label>
-              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Avanzado</label>
+              <label class="ap-fin-nivel" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
+              <label class="ap-fin-nivel is-actual" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
+              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </li>
+      </ol>
     </article>
   </div>
 
@@ -665,14 +688,15 @@
           <h2 class="ap-title">Seguridad y prevención de fraudes</h2>
         </div>
       </header>
-      <ol class="ap-stepper ap-stepper-4" aria-label="Lecciones del nivel Avanzado">
-        <li><label class="ap-seg ap-seg-1" for="ap-a-1"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">1</span><span class="ap-seg-txt">Claves</span></span></label></li>
-        <li><label class="ap-seg ap-seg-2" for="ap-a-2"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">2</span><span class="ap-seg-txt">Phishing</span></span></label></li>
-        <li><label class="ap-seg ap-seg-3" for="ap-a-3"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">3</span><span class="ap-seg-txt">Contratos</span></span></label></li>
-        <li><label class="ap-seg ap-seg-4 ap-seg-fin" for="ap-a-4"><span class="ap-seg-bar"></span><span class="ap-seg-body"><span class="ap-seg-num">✓</span><span class="ap-seg-txt">Listo</span></span></label></li>
-      </ol>
-      <div class="ap-contenido">
-        <div class="ap-step ap-step-1">
+      <ol class="ap-ruta" aria-label="Pasos del nivel">
+      <li class="ap-paso ap-paso-1">
+        <label class="ap-paso-head" id="ap-a-h1" for="ap-a-1" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h1');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">1</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">🔎 Gestión de claves y riesgos de infraestructura</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <p class="ap-puente">
           Si solo te quedas con una idea, que sea esta: <strong>tu clave privada (o frase semilla) es tu cuenta.</strong> Quien la tiene controla tus fondos y, si la pierdes, nadie puede recuperarla. Nunca la compartas ni la escribas en un sitio web.
         </p>
@@ -695,11 +719,19 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-a-2" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-2" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
         </div>
-
-        <div class="ap-step ap-step-2">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-2">
+        <label class="ap-paso-head" id="ap-a-h2" for="ap-a-2" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">2</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">⚠️ El vector de ataque social: phishing y manipulación de interfaces</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <div class="ap-leccion">
             <h3 class="ap-h3"><span class="ap-num">2</span>⚠️ El vector de ataque social: phishing y manipulación de interfaces</h3>
             <p class="ap-leccion-corto"><strong>En corto:</strong> antes de firmar algo con tu billetera, confirma que estás en el sitio correcto; una firma en un sitio falso puede vaciarla. Es la señal 2 de la Guía: tú vas al servicio.</p>
@@ -714,12 +746,19 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-a-1" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-            <label class="ap-btn ap-btn-next" for="ap-a-3" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-3" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
         </div>
-
-        <div class="ap-step ap-step-3">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-3">
+        <label class="ap-paso-head" id="ap-a-h3" for="ap-a-3" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">3</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">💡 Contratos inteligentes y seguridad económica</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <div class="ap-leccion">
             <h3 class="ap-h3"><span class="ap-num">3</span>💡 Contratos inteligentes y seguridad económica</h3>
             <p class="ap-leccion-corto"><strong>En corto:</strong> tener código auditado no hace infalible a un proyecto, pero no tener auditorías es una señal de alerta (señal 4 de la Guía).</p>
@@ -737,13 +776,20 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-a-2" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-            <label class="ap-btn ap-btn-next" for="ap-a-4" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-a-4" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h4');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
           </div>
 
         </div>
-
-        <div class="ap-step ap-step-4 ap-step-fin">
+        </div>
+      </li>
+      <li class="ap-paso ap-paso-4 ap-paso-meta">
+        <label class="ap-paso-head" id="ap-a-h4" for="ap-a-4" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h4');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
+          <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
+          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-chev" aria-hidden="true"></span>
+        </label>
+        <div class="ap-paso-body">
+          <div class="ap-step">
           <div class="ap-done">
             <span class="ap-done-ico" aria-hidden="true">🎉</span>
             <h2 class="ap-done-title">¡Nivel Avanzado completado!</h2>
@@ -758,19 +804,18 @@
               </div>
             </div>
           </div>
-          <div class="ap-nav">
-            <label class="ap-btn ap-btn-prev" for="ap-a-3" onclick="var c=document.getElementById('ap-p-avanz');if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})">‹ Anterior</label>
-          </div>
           <div class="ap-fin">
             <span class="ap-fin-title">Volver a Aprende</span>
             <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel" for="ap-n-basico" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Básico</label>
-              <label class="ap-fin-nivel" for="ap-n-inter" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Intermedio</label>
-              <label class="ap-fin-nivel is-actual" for="ap-n-avanz" onclick="var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})">Avanzado</label>
+              <label class="ap-fin-nivel" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
+              <label class="ap-fin-nivel" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
+              <label class="ap-fin-nivel is-actual" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </li>
+      </ol>
     </article>
   </div>
 
