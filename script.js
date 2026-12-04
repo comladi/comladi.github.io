@@ -226,17 +226,16 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Elegir nivel: lleva al contenido sin tener que buscarlo con el scroll
-        if (el.closest('.aprende-modulo')) {
+        // Elegir nivel (desde cualquier botón): muestra de inmediato el inicio de su contenido
+        if (el.closest('label[for^="ap-n-"]')) {
+            // 150 ms: después del desplazamiento propio de los botones de aprende.html
             setTimeout(() => {
-                const wide = window.matchMedia('(min-width: 1100px)').matches;
-                const target = wide
-                    ? document.querySelector('#aprende-content .aprende-modulos')
-                    : Array.from(document.querySelectorAll('#aprende-content .ap-nivel')).find(n => n.offsetParent);
-                if (!target) return;
-                const top = target.getBoundingClientRect().top + window.scrollY - 95;
-                window.scrollTo({ top: top, behavior: 'smooth' });
-            }, 60);
+                const card = Array.from(document.querySelectorAll('#aprende-content .ap-panel')).find(n => n.offsetParent);
+                if (!card) return;
+                const nav = document.querySelector('.navbar');
+                const gap = (nav ? nav.offsetHeight : 70) + 12;
+                window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - gap, behavior: 'smooth' });
+            }, 150);
         }
     });
 })();
