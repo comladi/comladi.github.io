@@ -130,17 +130,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   APRENDE · recorrido automático de casos (bloque añadido)
-   Al elegir un caso, avanza solo hasta el último. Usa delegación porque
-   aprende.html se inserta con innerHTML.
+   APRENDE · recorrido automático y salto al inicio de la lectura (bloque añadido)
+   Usa delegación porque aprende.html se inserta con innerHTML.
    ========================================================================== */
 (function () {
-    let run = null; // { box, timer, elapsed, paused }
+    let run = null; // { box, timer, elapsed }
 
     const radiosOf = box => Array.from(box.querySelectorAll(':scope > input[type="radio"]'));
     const indexOf = box => radiosOf(box).findIndex(r => r.checked);
 
-    // Tiempo de lectura según el largo del caso (7 a 16 segundos)
+    // Coloca el elemento justo debajo del menú
+    function goTo(el) {
+        if (!el) return;
+        const nav = document.querySelector('.navbar');
+        const gap = (nav ? nav.offsetHeight : 70) + 12;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - gap, behavior: 'smooth' });
+    }
+
+    // Tiempo de lectura según el largo del texto (7 a 16 segundos)
     function duration(box) {
         const caso = box.querySelectorAll('.ap-caso')[indexOf(box)];
         const words = caso ? caso.textContent.trim().split(/\s+/).length : 20;
@@ -156,25 +163,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function paint(box, progress, text) {
+    function paint(box, progress) {
         const bar = box.querySelector('.apx-auto');
-        if (!bar) return;
-        bar.style.setProperty('--apx-t', progress);
-        bar.querySelector('button').textContent = text;
+        if (bar) bar.style.setProperty('--apx-t', progress);
     }
 
-    function stop(text) {
+    function stop() {
         if (!run) return;
         clearInterval(run.timer);
-        paint(run.box, 0, text || '▶ Reproducir');
+        paint(run.box, 0);
         run = null;
     }
 
     function start(box) {
         stop();
-        run = { box: box, elapsed: 0, paused: false };
-        paint(box, 0, '❚❚ Pausar');
-        showTab(box);
+        if (indexOf(box) >= radiosOf(box).length - 1) return;
+        run = { box: box, elapsed: 0 };
         run.timer = setInterval(tick, 100);
     }
 
@@ -185,56 +189,57 @@ document.addEventListener('DOMContentLoaded', () => {
         const r = box.getBoundingClientRect();
         const offScreen = r.bottom < 100 || r.top > window.innerHeight - 100;
         const reading = box.querySelector('.ap-caso-panel:hover') && window.matchMedia('(hover: hover)').matches;
-        if (run.paused || offScreen || reading || document.hidden) return;
+        if (offScreen || reading || document.hidden) return;
 
         run.elapsed += 100;
         const total = duration(box);
-        paint(box, Math.min(1, run.elapsed / total), '❚❚ Pausar');
+        paint(box, Math.min(1, run.elapsed / total));
         if (run.elapsed < total) return;
 
         const radios = radiosOf(box);
         const next = indexOf(box) + 1;
-        if (next >= radios.length) return stop('↺ Repetir');
         radios[next].checked = true;
         run.elapsed = 0;
         showTab(box);
+        if (next === radios.length - 1) stop();
     }
+
+    // En pantallas táctiles, tocar el texto detiene el avance para leer con calma
+    document.addEventListener('touchstart', e => {
+        if (run && e.target.closest && e.target.closest('.ap-caso') && run.box.contains(e.target)) stop();
+    }, { passive: true });
 
     document.addEventListener('click', e => {
         const el = e.target.closest ? e.target : null;
         if (!el || !el.closest('#aprende-content')) return;
 
-        const button = el.closest('.apx-auto button');
-        if (button) {
-            const box = button.closest('.ap-casos');
-            if (run && run.box === box) {
-                run.paused = !run.paused;
-                button.textContent = run.paused ? '▶ Continuar' : '❚❚ Pausar';
-            } else {
-                const radios = radiosOf(box);
-                if (indexOf(box) === radios.length - 1) radios[0].checked = true;
-                start(box);
-            }
-            return;
-        }
-
-        // Elegir un caso (pestaña o botones Anterior / Otro caso)
+        // Elegir un punto o caso (pestaña, Anterior o Siguiente): va al inicio de la lectura
         const label = el.closest('.ap-caso-tab, .apx-caso-nav label');
         if (label) {
             const box = label.closest('.ap-casos');
-            setTimeout(() => start(box), 0);
+            setTimeout(() => {
+                showTab(box);
+                goTo(box.querySelector('.ap-caso-tabs'));
+                start(box);
+            }, 60);
             return;
         }
 
-        // Elegir nivel (desde cualquier botón): muestra de inmediato el inicio de su contenido
+        // "Leer más": va al inicio de la explicación
+        const more = el.closest('.ap-more-btn');
+        if (more) {
+            setTimeout(() => {
+                const check = document.getElementById(more.htmlFor);
+                if (check && check.checked) goTo(more.parentElement.querySelector('.ap-leccion-detalle'));
+            }, 60);
+            return;
+        }
+
+        // Elegir nivel (desde cualquier botón): muestra el inicio de su contenido
         if (el.closest('label[for^="ap-n-"]')) {
             // 150 ms: después del desplazamiento propio de los botones de aprende.html
             setTimeout(() => {
-                const card = Array.from(document.querySelectorAll('#aprende-content .ap-panel')).find(n => n.offsetParent);
-                if (!card) return;
-                const nav = document.querySelector('.navbar');
-                const gap = (nav ? nav.offsetHeight : 70) + 12;
-                window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - gap, behavior: 'smooth' });
+                goTo(Array.from(document.querySelectorAll('#aprende-content .ap-panel')).find(n => n.offsetParent));
             }, 150);
         }
     });

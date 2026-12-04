@@ -650,6 +650,15 @@
   }
 </style>
 
+<!-- ================= Ajustes: un solo "Siguiente" a la vez ================= -->
+<style>
+  #aprende-content .apx-auto span { height: 4px; }
+  /* El "Siguiente" del paso aparece hasta llegar al último punto */
+  #aprende-content .ap-step:has(input[name="ap-senales"]:not(.ap-cr-3):checked) > .ap-nav,
+  #aprende-content .ap-step:has(input[name="ap-casos-comunes"]:not(.ap-cr-6):checked) > .ap-nav,
+  #aprende-content .ap-step:has(input[name="ap-casos-latam"]:not(.ap-cr-3):checked) > .ap-nav { display: none; }
+</style>
+
 <div class="aprende" id="aprende-inicio">
 
   <!-- Radios de nivel (deben ir antes del menú y de los paneles) -->
@@ -699,7 +708,7 @@
             <input type="radio" class="ap-radio ap-cr-1" name="ap-senales" id="ap-s-1" checked aria-label="La urgencia">
             <input type="radio" class="ap-radio ap-cr-2" name="ap-senales" id="ap-s-2" aria-label="El link que llegó">
             <input type="radio" class="ap-radio ap-cr-3" name="ap-senales" id="ap-s-3" aria-label="Pagar para liberar">
-            <div class="apx-auto"><button type="button">▶ Reproducir</button><span aria-hidden="true"></span></div>
+            <div class="apx-auto"><span aria-hidden="true"></span></div>
             <div class="ap-caso-tabs">
               <label class="ap-caso-tab ap-ct-1" for="ap-s-1"><span class="ap-caso-emoji" aria-hidden="true">⏱️</span><span>La urgencia</span></label>
               <label class="ap-caso-tab ap-ct-2" for="ap-s-2"><span class="ap-caso-emoji" aria-hidden="true">🔗</span><span>El link que llegó</span></label>
@@ -709,17 +718,17 @@
               <article class="ap-caso ap-caso-1">
                 <h3 class="ap-h3"><span class="ap-num">1</span>⏱️ La urgencia es la señal número uno</h3>
                 <p>Ninguna oportunidad legítima exige que decidas antes de entender el escenario. En Web3 suele aparecer como temporizadores en cuenta regresiva para obligarte a conectar tu billetera sin verificar la URL. Recuérdalo siempre: la prisa es mala consejera.</p>
-                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 3</span><label for="ap-s-2">Otra señal ›</label></div>
+                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 3</span><label for="ap-s-2">Siguiente ›</label></div>
               </article>
               <article class="ap-caso ap-caso-2">
                 <h3 class="ap-h3"><span class="ap-num">2</span>🔗 Nunca hagas clic en el link que llegó</h3>
                 <p>El link que llega listo por correo, DM, WhatsApp o comentario es el vector más común de estafa. La regla es clara: <strong>tú vas al servicio. El servicio no viene a ti.</strong></p>
-                <div class="apx-caso-nav"><label for="ap-s-1">‹ Anterior</label><span class="apx-count">2 de 3</span><label for="ap-s-3">Otra señal ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-s-1">‹ Anterior</label><span class="apx-count">2 de 3</span><label for="ap-s-3">Siguiente ›</label></div>
               </article>
               <article class="ap-caso ap-caso-3">
                 <h3 class="ap-h3"><span class="ap-num">3</span>🔒 Si te piden dinero para liberar tu dinero, es estafa</h3>
                 <p>Una plataforma legítima no cobra por devolver lo que es tuyo. Si el retiro solo sale después de un nuevo depósito, el monto anterior probablemente ya no está ahí.</p>
-                <div class="apx-caso-nav"><label for="ap-s-2">‹ Anterior</label><span class="apx-count">3 de 3</span><label for="ap-s-1">↺ Repasar</label></div>
+                <div class="apx-caso-nav"><label for="ap-s-2">‹ Anterior</label><span class="apx-count">3 de 3</span><span class="apx-gap"></span></div>
               </article>
             </div>
           </div>
@@ -803,7 +812,7 @@
             <input type="radio" class="ap-radio ap-cr-5" name="ap-casos-comunes" id="ap-c2-5" aria-label="La estafa que empieza con afecto">
             <input type="radio" class="ap-radio ap-cr-6" name="ap-casos-comunes" id="ap-c2-6" aria-label="Sitio o app clonado">
 
-            <div class="apx-auto"><button type="button">▶ Reproducir</button><span aria-hidden="true"></span></div>
+            <div class="apx-auto"><span aria-hidden="true"></span></div>
           <div class="ap-caso-tabs">
               <label class="ap-caso-tab ap-ct-1" for="ap-c2-1"><span class="ap-caso-emoji" aria-hidden="true">👤</span><span>Acceso no autorizado a la cuenta</span></label>
               <label class="ap-caso-tab ap-ct-2" for="ap-c2-2"><span class="ap-caso-emoji" aria-hidden="true">👛</span><span>Permisos que drenan la billetera</span></label>
@@ -821,7 +830,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> activa la verificación en dos pasos, revisa los dispositivos conectados y cierra la sesión al terminar de usarla.</p>
                 </div>
-                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 6</span><label for="ap-c2-2">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 6</span><label for="ap-c2-2">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-2">
@@ -831,7 +840,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> revisa y revoca los permisos que ya no usas.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c2-1">‹ Anterior</label><span class="apx-count">2 de 6</span><label for="ap-c2-3">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-c2-1">‹ Anterior</label><span class="apx-count">2 de 6</span><label for="ap-c2-3">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-3">
@@ -841,7 +850,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> el soporte oficial no inicia conversaciones. Nunca compartas tu código de verificación o contraseña.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c2-2">‹ Anterior</label><span class="apx-count">3 de 6</span><label for="ap-c2-4">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-c2-2">‹ Anterior</label><span class="apx-count">3 de 6</span><label for="ap-c2-4">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-4">
@@ -851,7 +860,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> compáralo con el costo de oportunidad. Si paga mucho más que el mercado, hay un riesgo que no estás viendo.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c2-3">‹ Anterior</label><span class="apx-count">4 de 6</span><label for="ap-c2-5">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-c2-3">‹ Anterior</label><span class="apx-count">4 de 6</span><label for="ap-c2-5">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-5">
@@ -861,7 +870,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> separa el afecto de la billetera. Quien te quiere no administra tus activos.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c2-4">‹ Anterior</label><span class="apx-count">5 de 6</span><label for="ap-c2-6">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-c2-4">‹ Anterior</label><span class="apx-count">5 de 6</span><label for="ap-c2-6">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-6">
@@ -871,7 +880,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> escribe la dirección tú mismo y, si tu exchange o plataforma lo ofrece, activa el Código Anti-Phishing. Es la señal 2 en acción: tú vas al servicio.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c2-5">‹ Anterior</label><span class="apx-count">6 de 6</span><label for="ap-c2-1">↺ Repasar</label></div>
+                <div class="apx-caso-nav"><label for="ap-c2-5">‹ Anterior</label><span class="apx-count">6 de 6</span><span class="apx-gap"></span></div>
               </article>
             </div>
           </div>
@@ -899,7 +908,7 @@
             <input type="radio" class="ap-radio ap-cr-2" name="ap-casos-latam" id="ap-c3-2" aria-label="Falso mentor">
             <input type="radio" class="ap-radio ap-cr-3" name="ap-casos-latam" id="ap-c3-3" aria-label="Grupos de señales y apuestas">
 
-            <div class="apx-auto"><button type="button">▶ Reproducir</button><span aria-hidden="true"></span></div>
+            <div class="apx-auto"><span aria-hidden="true"></span></div>
           <div class="ap-caso-tabs">
               <label class="ap-caso-tab ap-ct-1" for="ap-c3-1"><span class="ap-caso-emoji" aria-hidden="true">💲</span><span>Saldo falso</span></label>
               <label class="ap-caso-tab ap-ct-2" for="ap-c3-2"><span class="ap-caso-emoji" aria-hidden="true">🧑‍🏫</span><span>Falso mentor</span></label>
@@ -913,7 +922,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la señal 3: te piden depositar más para poder retirar.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
                 </div>
-                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 3</span><label for="ap-c3-2">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 3</span><label for="ap-c3-2">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-2">
@@ -922,7 +931,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c3-1">‹ Anterior</label><span class="apx-count">2 de 3</span><label for="ap-c3-3">Otro caso ›</label></div>
+                <div class="apx-caso-nav"><label for="ap-c3-1">‹ Anterior</label><span class="apx-count">2 de 3</span><label for="ap-c3-3">Siguiente ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-3">
@@ -931,7 +940,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
                 </div>
-                <div class="apx-caso-nav"><label for="ap-c3-2">‹ Anterior</label><span class="apx-count">3 de 3</span><label for="ap-c3-1">↺ Repasar</label></div>
+                <div class="apx-caso-nav"><label for="ap-c3-2">‹ Anterior</label><span class="apx-count">3 de 3</span><span class="apx-gap"></span></div>
               </article>
             </div>
           </div>
