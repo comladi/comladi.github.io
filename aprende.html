@@ -362,6 +362,207 @@
   }
 </style>
 
+<!-- ================= REDISEÑO VISUAL (capa añadida) =================
+     Todo lo de esta capa usa clases "apx-" o redefine solo la apariencia.
+     Para volver al diseño anterior: borra este bloque <style> y los
+     elementos con clase "apx-". -->
+<style>
+  /* Un color por nivel */
+  #aprende-content .aprende { --apx-b: var(--color-primary); --apx-i: var(--color-secondary); --apx-a: var(--warm-text); }
+  #aprende-content .ap-nivel-basico, #aprende-content label[for="ap-n-basico"] { --apx: var(--apx-b); }
+  #aprende-content .ap-nivel-inter,  #aprende-content label[for="ap-n-inter"]  { --apx: var(--apx-i); }
+  #aprende-content .ap-nivel-avanz,  #aprende-content label[for="ap-n-avanz"]  { --apx: var(--apx-a); }
+
+  /* ---------- Selector de nivel: tarjetas de ruta ---------- */
+  #aprende-content .aprende-modulos { position: relative; align-items: stretch; }
+  #aprende-content .aprende-modulo {
+    position: relative; overflow: hidden; isolation: isolate; justify-content: flex-start; gap: .35rem;
+    padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--line-strong); border-radius: var(--radius-xl);
+    animation: apxRise .55s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  #aprende-content .aprende-modulo:nth-child(2) { animation-delay: .09s; }
+  #aprende-content .aprende-modulo:nth-child(3) { animation-delay: .18s; }
+  #aprende-content .aprende-modulo::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--apx);
+  }
+  #aprende-content .aprende-modulo::after {
+    content: ""; position: absolute; z-index: -1; width: 190px; height: 190px; right: -70px; top: -70px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--apx) 30%, transparent), transparent);
+    transition: transform .5s ease;
+  }
+  #aprende-content .aprende-modulo:hover { transform: translateY(-6px); border-color: var(--apx); }
+  #aprende-content .aprende-modulo:hover::after { transform: scale(1.5); }
+  #aprende-content .apx-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .6rem; }
+  #aprende-content .apx-ico {
+    display: grid; place-items: center; width: 3.2rem; height: 3.2rem; font-size: 1.65rem; border-radius: 1rem;
+    background: color-mix(in srgb, var(--apx) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--apx) 40%, transparent);
+    transition: transform .4s cubic-bezier(.175,.885,.32,1.5);
+  }
+  #aprende-content .aprende-modulo:hover .apx-ico { transform: rotate(-8deg) scale(1.1); }
+  #aprende-content .apx-meter { display: flex; gap: 3px; align-items: flex-end; height: 18px; }
+  #aprende-content .apx-meter i { width: 5px; border-radius: 3px; background: var(--line-strong); }
+  #aprende-content .apx-meter i:nth-child(1) { height: 7px; }
+  #aprende-content .apx-meter i:nth-child(2) { height: 12px; }
+  #aprende-content .apx-meter i:nth-child(3) { height: 18px; }
+  #aprende-content .apx-meter i.on { background: var(--apx); }
+  #aprende-content .apx-meta {
+    font-family: var(--font-primary); font-size: .8rem; font-weight: 600; color: var(--text-muted);
+    margin-top: auto; padding-top: .9rem;
+  }
+  #aprende-content .apx-go {
+    display: flex; justify-content: space-between; align-items: center; margin-top: .6rem; padding-top: .75rem;
+    border-top: 1px solid var(--line); font-family: var(--font-primary); font-size: .9rem; font-weight: 700; color: var(--apx);
+  }
+  #aprende-content .apx-go::after { content: "→"; transition: transform .25s ease; }
+  #aprende-content .aprende-modulo:hover .apx-go::after { transform: translateX(6px); }
+  #aprende-content .apx-go .apx-on { display: none; }
+  #aprende-content #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"],
+  #aprende-content #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"],
+  #aprende-content #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] {
+    border-color: var(--apx); background-color: var(--surface);
+    background-image: linear-gradient(160deg, color-mix(in srgb, var(--apx) 22%, transparent), transparent 75%);
+    box-shadow: inset 0 0 0 1px var(--apx), 0 14px 34px -14px var(--apx); transform: translateY(-4px);
+  }
+  #aprende-content #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"] .aprende-modulo-titulo,
+  #aprende-content #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"] .aprende-modulo-titulo,
+  #aprende-content #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] .aprende-modulo-titulo { color: var(--apx); }
+  #aprende-content #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"] .apx-off,
+  #aprende-content #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"] .apx-off,
+  #aprende-content #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] .apx-off { display: none; }
+  #aprende-content #ap-n-basico:checked ~ .aprende-modulos label[for="ap-n-basico"] .apx-on,
+  #aprende-content #ap-n-inter:checked  ~ .aprende-modulos label[for="ap-n-inter"] .apx-on,
+  #aprende-content #ap-n-avanz:checked  ~ .aprende-modulos label[for="ap-n-avanz"] .apx-on { display: inline; }
+
+  /* ---------- Panel del nivel y barra de avance ---------- */
+  #aprende-content .ap-card { border-radius: var(--radius-xl); border-color: color-mix(in srgb, var(--apx) 30%, transparent); }
+  #aprende-content .ap-ruta-icon {
+    display: grid; place-items: center; flex: none; width: 3.6rem; height: 3.6rem; border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--apx) 16%, transparent);
+  }
+  #aprende-content .ap-head::after {
+    content: ""; display: block; height: 8px; margin-top: 1.25rem; border-radius: 99px;
+    background: linear-gradient(var(--apx), var(--apx)) 0 0 / var(--apx-p, 0%) 100% no-repeat, var(--tint-2);
+    transition: background-size .6s cubic-bezier(.16,1,.3,1);
+  }
+  /* Básico: 1 paso + meta · Intermedio: 2 + meta · Avanzado: 3 + meta */
+  #aprende-content .ap-nivel-basico .ap-sr-1:checked ~ .ap-panel { --apx-p: 50%; }
+  #aprende-content .ap-nivel-basico .ap-sr-2:checked ~ .ap-panel { --apx-p: 100%; }
+  #aprende-content .ap-nivel-inter .ap-sr-1:checked ~ .ap-panel { --apx-p: 33.4%; }
+  #aprende-content .ap-nivel-inter .ap-sr-2:checked ~ .ap-panel { --apx-p: 66.7%; }
+  #aprende-content .ap-nivel-inter .ap-sr-3:checked ~ .ap-panel { --apx-p: 100%; }
+  #aprende-content .ap-nivel-avanz .ap-sr-1:checked ~ .ap-panel { --apx-p: 25%; }
+  #aprende-content .ap-nivel-avanz .ap-sr-2:checked ~ .ap-panel { --apx-p: 50%; }
+  #aprende-content .ap-nivel-avanz .ap-sr-3:checked ~ .ap-panel { --apx-p: 75%; }
+  #aprende-content .ap-nivel-avanz .ap-sr-4:checked ~ .ap-panel { --apx-p: 100%; }
+
+  /* ---------- Línea de tiempo entre pasos ---------- */
+  #aprende-content .ap-ruta { gap: 1rem; }
+  #aprende-content .ap-paso { position: relative; border-radius: var(--radius-lg); }
+  #aprende-content .ap-paso:not(:last-child)::after {
+    content: ""; position: absolute; left: 2.3rem; top: 100%; height: calc(1rem + 2px); width: 2px;
+    background: color-mix(in srgb, var(--apx) 45%, transparent);
+  }
+  #aprende-content .ap-paso-num { width: 2.5rem; height: 2.5rem; }
+
+  /* ---------- Señales de alerta: filas con número protagonista ---------- */
+  #aprende-content .ap-grid-2 { grid-template-columns: 1fr; gap: .85rem; }
+  #aprende-content .ap-item {
+    position: relative; padding: 1.25rem 1.35rem 1.25rem 4.6rem; border-radius: var(--radius-lg);
+    animation: apxRise .5s cubic-bezier(.16,1,.3,1) backwards; transition: var(--transition-smooth);
+  }
+  #aprende-content .ap-item:nth-child(2) { animation-delay: .1s; }
+  #aprende-content .ap-item:nth-child(3) { animation-delay: .2s; }
+  #aprende-content .ap-item:hover { transform: translateX(6px); border-color: var(--apx); }
+  #aprende-content .ap-item .ap-h3 .ap-num {
+    position: absolute; left: 1.1rem; top: 1.15rem; width: 2.6rem; height: 2.6rem; border-radius: .85rem; font-size: 1.15rem;
+  }
+  #aprende-content .ap-item .ap-h3 { font-size: 1.12rem; }
+
+  /* ---------- Casos: expediente Detecta → Actúa ---------- */
+  #aprende-content .ap-caso-tab { padding: .8rem .85rem; }
+  #aprende-content .ap-caso-emoji {
+    display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem;
+    border-radius: .7rem; background: var(--tint-2);
+  }
+  #aprende-content .ap-caso-tab:hover { transform: translateX(4px); }
+  #aprende-content .ap-caso-panel {
+    background: linear-gradient(165deg, color-mix(in srgb, var(--apx) 11%, transparent), transparent 45%), var(--surface-inset);
+    border-radius: var(--radius-lg);
+  }
+  #aprende-content .ap-sa { grid-template-columns: 1fr; gap: 1.6rem; }
+  #aprende-content .ap-sa p { position: relative; border-left-width: 5px; border-radius: var(--radius-md); }
+  #aprende-content .ap-sa .ap-alerta { animation: apxRise .45s .08s backwards; }
+  #aprende-content .ap-sa .ap-accion { animation: apxRise .45s .3s backwards; }
+  #aprende-content .ap-sa .ap-accion::before {
+    content: "↓"; position: absolute; left: 50%; top: -1.45rem; transform: translateX(-50%);
+    font-weight: 800; line-height: 1.2; color: var(--positive);
+  }
+  #aprende-content .apx-caso-nav {
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: 1.25rem;
+  }
+  #aprende-content .apx-caso-nav label {
+    display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem; border-radius: 99px;
+    border: 1px solid var(--line-strong); background: var(--surface); white-space: nowrap;
+    font-family: var(--font-primary) !important; font-size: .88rem !important; font-weight: 600; color: var(--text-strong);
+  }
+  #aprende-content .apx-caso-nav label:hover { border-color: var(--apx); color: var(--apx); }
+  #aprende-content .apx-count { font-family: var(--font-primary); font-size: .85rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  #aprende-content .apx-gap { min-width: 6rem; }
+
+  /* ---------- Avanzado: lectura ---------- */
+  #aprende-content .ap-puente, #aprende-content .ap-leccion-corto {
+    border-left: 4px solid var(--apx); background: color-mix(in srgb, var(--apx) 11%, transparent);
+    border-radius: var(--radius-md); padding: 1.1rem 1.25rem;
+  }
+  #aprende-content .ap-nivel-avanz .ap-leccion-detalle {
+    padding: 1.1rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-md);
+  }
+
+  /* ---------- Logro final ---------- */
+  #aprende-content .ap-done { position: relative; overflow: hidden; }
+  #aprende-content .ap-done-ico {
+    display: grid; place-items: center; width: 6rem; height: 6rem; margin: .5rem auto 1rem; border-radius: 50%;
+    background: color-mix(in srgb, var(--apx) 15%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--apx) 7%, transparent);
+    animation: apxPop .7s cubic-bezier(.175,.885,.32,1.6) backwards;
+  }
+  #aprende-content .ap-done::before, #aprende-content .ap-done::after {
+    content: "✦  ●  ▲  ✦  ■  ●  ✦"; position: absolute; left: 0; right: 0; top: 0; white-space: pre;
+    text-align: center; letter-spacing: 1.4rem; color: var(--apx); pointer-events: none; opacity: 0;
+    animation: apxFall 1.8s ease-in forwards;
+  }
+  #aprende-content .ap-done::after { color: var(--color-accent); letter-spacing: 2.4rem; animation-delay: .35s; }
+
+  @keyframes apxRise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes apxPop { from { opacity: 0; transform: scale(.3) rotate(-25deg); } }
+  @keyframes apxFall { 15% { opacity: 1; } to { opacity: 0; transform: translateY(190px); } }
+
+  @media (max-width: 767px) {
+    #aprende-content .aprende-modulo {
+      display: grid; grid-template-columns: auto 1fr auto; column-gap: .9rem; row-gap: 0; align-items: center; padding: 1.1rem 1rem;
+    }
+    #aprende-content .apx-top { display: contents; }
+    #aprende-content .apx-ico { grid-column: 1; grid-row: 1 / span 3; }
+    #aprende-content .apx-meter { grid-column: 3; grid-row: 1; }
+    #aprende-content .aprende-modulo-titulo, #aprende-content .aprende-modulo-desc, #aprende-content .apx-meta { grid-column: 2; }
+    #aprende-content .apx-meta { padding-top: .2rem; }
+    #aprende-content .apx-go { grid-column: 1 / -1; }
+    #aprende-content .ap-paso:not(:last-child)::after { left: 2.1rem; }
+    #aprende-content .ap-item { padding: 1.1rem; }
+    #aprende-content .ap-item .ap-h3 .ap-num { position: static; width: 2rem; height: 2rem; font-size: .95rem; }
+    #aprende-content .ap-item:hover { transform: none; }
+    #aprende-content .ap-caso-tab:hover { transform: none; }
+    #aprende-content .apx-gap { min-width: 0; }
+    #aprende-content .apx-caso-nav label { padding: .4rem .65rem; font-size: .8rem !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #aprende-content .aprende *, #aprende-content .aprende *::before, #aprende-content .aprende *::after {
+      animation: none !important; transition: none !important;
+    }
+  }
+</style>
+
 <div class="aprende" id="aprende-inicio">
 
   <!-- Radios de nivel (deben ir antes del menú y de los paneles) -->
@@ -373,9 +574,9 @@
   <p class="ap-lead ap-lead-top">El mayor riesgo al empezar no es la tecnología, es caer en una estafa. Elige por dónde empezar: lecciones cortas, a tu ritmo.</p>
 
   <div class="aprende-modulos">
-    <label class="aprende-modulo" for="ap-n-basico"><span class="aprende-modulo-titulo">Básico</span><span class="aprende-modulo-desc">Señales de alerta</span></label>
-    <label class="aprende-modulo" for="ap-n-inter"><span class="aprende-modulo-titulo">Intermedio</span><span class="aprende-modulo-desc">Estafas reales</span></label>
-    <label class="aprende-modulo" for="ap-n-avanz"><span class="aprende-modulo-titulo">Avanzado</span><span class="aprende-modulo-desc">Seguridad Web3</span></label>
+    <label class="aprende-modulo" for="ap-n-basico"><span class="apx-top" aria-hidden="true"><span class="apx-ico">🛡️</span><span class="apx-meter"><i class="on"></i><i></i><i></i></span></span><span class="aprende-modulo-titulo">Básico</span><span class="aprende-modulo-desc">Señales de alerta</span><span class="apx-meta">3 señales clave</span><span class="apx-go"><span class="apx-off">Empezar</span><span class="apx-on">Estás aquí</span></span></label>
+    <label class="aprende-modulo" for="ap-n-inter"><span class="apx-top" aria-hidden="true"><span class="apx-ico">🕵️</span><span class="apx-meter"><i class="on"></i><i class="on"></i><i></i></span></span><span class="aprende-modulo-titulo">Intermedio</span><span class="aprende-modulo-desc">Estafas reales</span><span class="apx-meta">9 casos reales</span><span class="apx-go"><span class="apx-off">Empezar</span><span class="apx-on">Estás aquí</span></span></label>
+    <label class="aprende-modulo" for="ap-n-avanz"><span class="apx-top" aria-hidden="true"><span class="apx-ico">🔐</span><span class="apx-meter"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="aprende-modulo-titulo">Avanzado</span><span class="aprende-modulo-desc">Seguridad Web3</span><span class="apx-meta">3 lecciones</span><span class="apx-go"><span class="apx-off">Empezar</span><span class="apx-on">Estás aquí</span></span></label>
   </div>
 
 
@@ -518,6 +719,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un inicio de sesión, dispositivo o sesión que no reconoces.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> activa la verificación en dos pasos, revisa los dispositivos conectados y cierra la sesión al terminar de usarla.</p>
                 </div>
+                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 6</span><label for="ap-c2-2">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-2">
@@ -527,6 +729,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un sitio que pide aprobación "solo para verificar tu billetera".</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> revisa y revoca los permisos que ya no usas.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c2-1">‹ Anterior</label><span class="apx-count">2 de 6</span><label for="ap-c2-3">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-3">
@@ -536,6 +739,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> un soporte que te contacta primero.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> el soporte oficial no inicia conversaciones. Nunca compartas tu código de verificación o contraseña.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c2-2">‹ Anterior</label><span class="apx-count">3 de 6</span><label for="ap-c2-4">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-4">
@@ -545,6 +749,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> retorno alto sin riesgo, el sueño que no existe.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> compáralo con el costo de oportunidad. Si paga mucho más que el mercado, hay un riesgo que no estás viendo.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c2-3">‹ Anterior</label><span class="apx-count">4 de 6</span><label for="ap-c2-5">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-5">
@@ -554,6 +759,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien que nunca conociste en persona hablando de dinero.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> separa el afecto de la billetera. Quien te quiere no administra tus activos.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c2-4">‹ Anterior</label><span class="apx-count">5 de 6</span><label for="ap-c2-6">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-6">
@@ -563,6 +769,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> una dirección que no escribiste, urgencia extraña, solicitud de código.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> escribe la dirección tú mismo y, si tu exchange o plataforma lo ofrece, activa el Código Anti-Phishing. Es la señal 2 en acción: tú vas al servicio.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c2-5">‹ Anterior</label><span class="apx-count">6 de 6</span><label for="ap-c2-1">↺ Repasar</label></div>
               </article>
             </div>
           </div>
@@ -603,6 +810,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> el dinero aparece en la pantalla, pero no sale. El token mostrado es una imitación. Es la versión más común de la señal 3: te piden depositar más para poder retirar.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> prueba siempre la salida con un monto pequeño antes de depositar alto.</p>
                 </div>
+                <div class="apx-caso-nav"><span class="apx-gap"></span><span class="apx-count">1 de 3</span><label for="ap-c3-2">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-2">
@@ -611,6 +819,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> alguien insiste en "guiarte" por el proceso, especialmente después de enviarte un link de registro.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> rechaza la ayuda y el link. Abre tu cuenta tú mismo, por la app o el sitio oficial.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c3-1">‹ Anterior</label><span class="apx-count">2 de 3</span><label for="ap-c3-3">Otro caso ›</label></div>
               </article>
 
               <article class="ap-caso ap-caso-3">
@@ -619,6 +828,7 @@
                   <p class="ap-alerta">🚨 <strong>Señal:</strong> prometen dinero fácil y convierten a las personas en apostadores compulsivos, siempre pensando que la próxima entrada recupera todo.</p>
                   <p class="ap-accion">✅ <strong>Acción:</strong> si estás operando para recuperar lo que perdiste (y no para invertir), detente.</p>
                 </div>
+                <div class="apx-caso-nav"><label for="ap-c3-2">‹ Anterior</label><span class="apx-count">3 de 3</span><label for="ap-c3-1">↺ Repasar</label></div>
               </article>
             </div>
           </div>
