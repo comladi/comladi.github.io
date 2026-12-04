@@ -128,3 +128,115 @@ document.addEventListener('DOMContentLoaded', () => {
     initCube();
     initRevealOnScroll();
 });
+
+/* ==========================================================================
+   APRENDE · recorrido automático de casos (bloque añadido)
+   Al elegir un caso, avanza solo hasta el último. Usa delegación porque
+   aprende.html se inserta con innerHTML.
+   ========================================================================== */
+(function () {
+    let run = null; // { box, timer, elapsed, paused }
+
+    const radiosOf = box => Array.from(box.querySelectorAll(':scope > input[type="radio"]'));
+    const indexOf = box => radiosOf(box).findIndex(r => r.checked);
+
+    // Tiempo de lectura según el largo del caso (7 a 16 segundos)
+    function duration(box) {
+        const caso = box.querySelectorAll('.ap-caso')[indexOf(box)];
+        const words = caso ? caso.textContent.trim().split(/\s+/).length : 20;
+        return Math.min(16000, Math.max(7000, 2500 + words * 280));
+    }
+
+    // En móvil, desliza la fila de pestañas sin mover la página
+    function showTab(box) {
+        const list = box.querySelector('.ap-caso-tabs');
+        const tab = list && list.children[indexOf(box)];
+        if (tab && list.scrollWidth > list.clientWidth) {
+            list.scrollTo({ left: tab.offsetLeft - list.children[0].offsetLeft, behavior: 'smooth' });
+        }
+    }
+
+    function paint(box, progress, text) {
+        const bar = box.querySelector('.apx-auto');
+        if (!bar) return;
+        bar.style.setProperty('--apx-t', progress);
+        bar.querySelector('button').textContent = text;
+    }
+
+    function stop(text) {
+        if (!run) return;
+        clearInterval(run.timer);
+        paint(run.box, 0, text || '▶ Reproducir');
+        run = null;
+    }
+
+    function start(box) {
+        stop();
+        run = { box: box, elapsed: 0, paused: false };
+        paint(box, 0, '❚❚ Pausar');
+        showTab(box);
+        run.timer = setInterval(tick, 100);
+    }
+
+    function tick() {
+        const box = run.box;
+        // Se cerró el paso, se cambió de nivel o de sección
+        if (!box.isConnected || !box.offsetParent) return stop();
+        const r = box.getBoundingClientRect();
+        const offScreen = r.bottom < 100 || r.top > window.innerHeight - 100;
+        const reading = box.querySelector('.ap-caso-panel:hover') && window.matchMedia('(hover: hover)').matches;
+        if (run.paused || offScreen || reading || document.hidden) return;
+
+        run.elapsed += 100;
+        const total = duration(box);
+        paint(box, Math.min(1, run.elapsed / total), '❚❚ Pausar');
+        if (run.elapsed < total) return;
+
+        const radios = radiosOf(box);
+        const next = indexOf(box) + 1;
+        if (next >= radios.length) return stop('↺ Repetir');
+        radios[next].checked = true;
+        run.elapsed = 0;
+        showTab(box);
+    }
+
+    document.addEventListener('click', e => {
+        const el = e.target.closest ? e.target : null;
+        if (!el || !el.closest('#aprende-content')) return;
+
+        const button = el.closest('.apx-auto button');
+        if (button) {
+            const box = button.closest('.ap-casos');
+            if (run && run.box === box) {
+                run.paused = !run.paused;
+                button.textContent = run.paused ? '▶ Continuar' : '❚❚ Pausar';
+            } else {
+                const radios = radiosOf(box);
+                if (indexOf(box) === radios.length - 1) radios[0].checked = true;
+                start(box);
+            }
+            return;
+        }
+
+        // Elegir un caso (pestaña o botones Anterior / Otro caso)
+        const label = el.closest('.ap-caso-tab, .apx-caso-nav label');
+        if (label) {
+            const box = label.closest('.ap-casos');
+            setTimeout(() => start(box), 0);
+            return;
+        }
+
+        // Elegir nivel: lleva al contenido sin tener que buscarlo con el scroll
+        if (el.closest('.aprende-modulo')) {
+            setTimeout(() => {
+                const wide = window.matchMedia('(min-width: 1100px)').matches;
+                const target = wide
+                    ? document.querySelector('#aprende-content .aprende-modulos')
+                    : Array.from(document.querySelectorAll('#aprende-content .ap-nivel')).find(n => n.offsetParent);
+                if (!target) return;
+                const top = target.getBoundingClientRect().top + window.scrollY - 95;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }, 60);
+        }
+    });
+})();

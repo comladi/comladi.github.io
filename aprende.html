@@ -563,6 +563,70 @@
   }
 </style>
 
+<!-- ================= Distribución en laptop / PC y recorrido automático (capa añadida) ================= -->
+<style>
+  /* Control del recorrido automático (el botón funciona con script.js) */
+  #aprende-content .apx-auto { grid-column: 1 / -1; display: flex; align-items: center; gap: .8rem; }
+  #aprende-content .apx-auto button {
+    min-height: 40px; min-width: 9rem; padding: .4rem 1rem; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-strong);
+    font-family: var(--font-primary); font-size: .85rem; font-weight: 600;
+  }
+  #aprende-content .apx-auto span {
+    flex: 1; height: 6px; border-radius: 99px;
+    background: linear-gradient(var(--apx), var(--apx)) 0 0 / calc(var(--apx-t, 0) * 100%) 100% no-repeat, var(--tint-2);
+  }
+  /* Todos los casos ocupan el mismo espacio: la página no salta al avanzar */
+  #aprende-content .ap-caso-panel { display: grid; min-width: 0; }
+  #aprende-content .ap-caso-panel > .ap-caso { grid-area: 1 / 1; display: flex; flex-direction: column; visibility: hidden; }
+  #aprende-content .ap-caso-panel .apx-caso-nav { margin-top: auto; padding-top: 1.25rem; }
+  #aprende-content .ap-cr-1:checked ~ .ap-caso-panel .ap-caso-1,
+  #aprende-content .ap-cr-2:checked ~ .ap-caso-panel .ap-caso-2,
+  #aprende-content .ap-cr-3:checked ~ .ap-caso-panel .ap-caso-3,
+  #aprende-content .ap-cr-4:checked ~ .ap-caso-panel .ap-caso-4,
+  #aprende-content .ap-cr-5:checked ~ .ap-caso-panel .ap-caso-5,
+  #aprende-content .ap-cr-6:checked ~ .ap-caso-panel .ap-caso-6 { display: flex; visibility: visible; }
+
+  @media (min-width: 1100px) {
+    #aprende-content { max-width: 1160px; }
+    #aprende-content .ap-lead-top { margin-bottom: 2.5rem; }
+    #aprende-content .aprende-modulos { gap: 1.75rem; }
+
+    /* Con un nivel elegido: niveles fijos a la izquierda, contenido a la derecha */
+    #aprende-content .aprende:has(> .ap-radio:checked) {
+      display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 2rem; align-items: start;
+    }
+    #aprende-content .aprende:has(> .ap-radio:checked) > * { grid-column: 1 / -1; }
+    #aprende-content .aprende:has(> .ap-radio:checked) > .aprende-modulos {
+      grid-column: 1; grid-row: 3; grid-template-columns: 1fr; gap: 1rem; position: sticky; top: 95px;
+    }
+    #aprende-content .aprende:has(> .ap-radio:checked) > .ap-nivel { grid-column: 2; grid-row: 3; min-width: 0; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .aprende-modulo { min-height: 0; padding: 1.1rem 1.15rem; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-ico { width: 2.6rem; height: 2.6rem; font-size: 1.3rem; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-meta { padding-top: .3rem; }
+
+    #aprende-content .aprende:has(> .ap-radio:checked) .aprende-modulo {
+      display: grid; grid-template-columns: auto 1fr; column-gap: .85rem; row-gap: 0; align-content: center; align-items: center;
+    }
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-top { display: contents; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-ico { grid-column: 1; grid-row: 1 / span 3; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-meter,
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-go { display: none; }
+    #aprende-content .aprende:has(> .ap-radio:checked) .aprende-modulo-titulo,
+    #aprende-content .aprende:has(> .ap-radio:checked) .aprende-modulo-desc,
+    #aprende-content .aprende:has(> .ap-radio:checked) .apx-meta { grid-column: 2; }
+    #aprende-content .ap-card { padding: 2.5rem; }
+    #aprende-content .ap-ruta { margin-top: 2rem; gap: 1.25rem; }
+    #aprende-content .ap-paso:not(:last-child)::after { height: calc(1.25rem + 2px); }
+    #aprende-content .ap-paso-head { padding: 1.2rem 1.5rem; }
+    #aprende-content .ap-paso-body { padding: 1.75rem 1.75rem 2rem; }
+    #aprende-content .ap-grid { gap: 1.25rem; margin-top: 1.75rem; }
+    #aprende-content .ap-casos { grid-template-columns: 250px minmax(0, 1fr); gap: 1.5rem; margin-top: 1.75rem; }
+    #aprende-content .ap-caso-tabs { gap: .6rem; }
+    #aprende-content .ap-caso-panel { padding: 1.75rem; align-self: stretch; }
+  }
+</style>
+
 <div class="aprende" id="aprende-inicio">
 
   <!-- Radios de nivel (deben ir antes del menú y de los paneles) -->
@@ -702,7 +766,8 @@
             <input type="radio" class="ap-radio ap-cr-5" name="ap-casos-comunes" id="ap-c2-5" aria-label="La estafa que empieza con afecto">
             <input type="radio" class="ap-radio ap-cr-6" name="ap-casos-comunes" id="ap-c2-6" aria-label="Sitio o app clonado">
 
-            <div class="ap-caso-tabs">
+            <div class="apx-auto"><button type="button">▶ Reproducir</button><span aria-hidden="true"></span></div>
+          <div class="ap-caso-tabs">
               <label class="ap-caso-tab ap-ct-1" for="ap-c2-1"><span class="ap-caso-emoji" aria-hidden="true">👤</span><span>Acceso no autorizado a la cuenta</span></label>
               <label class="ap-caso-tab ap-ct-2" for="ap-c2-2"><span class="ap-caso-emoji" aria-hidden="true">👛</span><span>Permisos que drenan la billetera</span></label>
               <label class="ap-caso-tab ap-ct-3" for="ap-c2-3"><span class="ap-caso-emoji" aria-hidden="true">🎧</span><span>Falso soporte</span></label>
@@ -797,7 +862,8 @@
             <input type="radio" class="ap-radio ap-cr-2" name="ap-casos-latam" id="ap-c3-2" aria-label="Falso mentor">
             <input type="radio" class="ap-radio ap-cr-3" name="ap-casos-latam" id="ap-c3-3" aria-label="Grupos de señales y apuestas">
 
-            <div class="ap-caso-tabs">
+            <div class="apx-auto"><button type="button">▶ Reproducir</button><span aria-hidden="true"></span></div>
+          <div class="ap-caso-tabs">
               <label class="ap-caso-tab ap-ct-1" for="ap-c3-1"><span class="ap-caso-emoji" aria-hidden="true">💲</span><span>Saldo falso</span></label>
               <label class="ap-caso-tab ap-ct-2" for="ap-c3-2"><span class="ap-caso-emoji" aria-hidden="true">🧑‍🏫</span><span>Falso mentor</span></label>
               <label class="ap-caso-tab ap-ct-3" for="ap-c3-3"><span class="ap-caso-emoji" aria-hidden="true">💬</span><span>Grupos de señales y apuestas</span></label>
