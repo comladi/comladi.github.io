@@ -472,13 +472,11 @@
                             <h3>¿Cómo nació este curso?</h3>
                             <p>Sigo el ecosistema Bitcoin y blockchain desde sus inicios. Mientras otros se rendían por confusión, yo convertí los errores en lecciones. Así nació este curso hace cinco años: una experiencia pulida a fondo para ser directa, práctica y vibrante.</p>
                         </div>
-                        <!-- Autor (antes ficha debajo del carrusel) -->
+                        <!-- Autor / cierre del recorrido -->
                         <div class="module module-author">
-                            <div class="author-avatar" aria-hidden="true">Q</div>
-                            <h3>Escrito y verificado por Fundador de Curso Cripto</h3>
-                            <div class="author-role">Mentor en Tecnología Blockchain y Criptomonedas</div>
+                            <h3>Mentor en Tecnología Blockchain y Criptomonedas</h3>
                             <p class="author-bio">"Especialista en divulgación tecnológica y el futuro del dinero con más de 5 años traduciendo conceptos complejos a un lenguaje simple. Apasionado por la educación digital sin humo, ayuda a principiantes a navegar la Web3 con seguridad, confianza y cero miedos."</p>
-                            <a href="#razones" onclick="showContent('razones'); return false;" class="cta-button author-cta">Razones para Registrarse <span aria-hidden="true">→</span></a>
+                            <a href="#razones" onclick="showContent('razones'); return false;" class="cta-button cta-next author-cta">Razones para Registrarse <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
 
@@ -501,7 +499,7 @@
             <article>
                 <h2 class="section-title">Razones para Registrarse</h2>
 
-                <div class="carousel">
+                <div class="carousel carousel-adaptive">
                     <div class="carousel-inner" id="carousel-inner-razones">
                         <!-- Razón 1 -->
                         <div class="module">
@@ -532,29 +530,13 @@
                             <p>🚀 Estar a la altura de los avances actuales<br>
                                🔔 ¡No te quedes fuera!</p>
                         </div>
-                    </div>
-
-                    <button class="carousel-button prev" id="prev-button-razones" onclick="moveSlideRazones(-1)" aria-label="Razón anterior">&lt;</button>
-                    <button class="carousel-button next" id="next-button-razones" onclick="moveSlideRazones(1)" aria-label="Razón siguiente">&gt;</button>
-                    <a href="#tablero-indicadores" class="carousel-button back hidden" id="back-button-razones" onclick="document.getElementById('tablero-indicadores')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;" aria-label="Ir al tablero de indicadores financieros">⬇️</a>
-
-                    <div class="carousel-dots" id="carousel-dots-razones">
-                        <button class="carousel-dot active" onclick="goToSlideRazones(0)" aria-label="Razón 1"></button>
-                        <button class="carousel-dot" onclick="goToSlideRazones(1)" aria-label="Razón 2"></button>
-                        <button class="carousel-dot" onclick="goToSlideRazones(2)" aria-label="Razón 3"></button>
-                        <button class="carousel-dot" onclick="goToSlideRazones(3)" aria-label="Razón 4"></button>
-                        <button class="carousel-dot" onclick="goToSlideRazones(4)" aria-label="Razón 5"></button>
-                    </div>
-                </div>
-
-                <!-- Tablero de Demostración de Indicadores Financieros -->
-                <div class="market-dashboard-container" id="tablero-indicadores">
-                    <div class="market-dashboard-header">
-                        <h2>📊 Tablero de Indicadores Financieros <span class="badge-live">🟢 En Vivo</span></h2>
-                        <p class="market-legend">Aprenderás a entender estos indicadores, cómo se interrelacionan y de qué depende el comportamiento de sus precios.</p>
-                    </div>
-
-                    <div class="indicators-grid">
+                        <!-- Tablero de Indicadores Financieros -->
+                        <div class="module module-dashboard" id="tablero-indicadores">
+                            <div class="market-dashboard-header">
+                                <h2>📊 Tablero de Indicadores Financieros <span class="badge-live">🟢 En Vivo</span></h2>
+                                <p class="market-legend">Aprenderás a entender estos indicadores, cómo se interrelacionan y de qué depende el comportamiento de sus precios.</p>
+                            </div>
+                            <div class="indicators-grid">
                         <!-- USD/MXN (FIX) -->
                         <div class="indicator-card" id="card-usd">
                             <div class="indicator-meta">
@@ -662,14 +644,28 @@
                                 <span class="indicator-change stable" id="chg-silver">● En tiempo real</span>
                             </div>
                         </div>
+                            </div>
+                        </div>
+                        <!-- Garantía Anti-Humo -->
+                        <div class="module module-guarantee">
+                            <h3>Garantía Anti-Humo</h3>
+                            <p>Nuestra única meta es la educación en ciberseguridad y la soberanía de tus datos.</p>
+                            <a href="#presentacion" onclick="showContent('presentacion'); return false;" class="cta-button cta-next">Ir a ¿Sabías que...? <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Garantía Anti-Humo -->
-                <div class="sidebar-widget guarantee-widget">
-                    <h3 class="widget-title">Garantía Anti-Humo</h3>
-                    <p>Nuestra única meta es la educación en ciberseguridad y la soberanía de tus datos.</p>
-                    <a href="#presentacion" onclick="showContent('presentacion'); return false;" class="cta-button" style="padding: 0.65rem 1rem; font-size: 0.9rem; width: 100%; display: block; text-align: center;">Ir a ¿Sabías que...?</a>
+                    <button class="carousel-button prev" id="prev-button-razones" onclick="moveSlideRazones(-1)" aria-label="Razón anterior">&lt;</button>
+                    <button class="carousel-button next" id="next-button-razones" onclick="moveSlideRazones(1)" aria-label="Razón siguiente">&gt;</button>
+
+                    <div class="carousel-dots" id="carousel-dots-razones">
+                        <button class="carousel-dot active" onclick="goToSlideRazones(0)" aria-label="Razón 1"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(1)" aria-label="Razón 2"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(2)" aria-label="Razón 3"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(3)" aria-label="Razón 4"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(4)" aria-label="Razón 5"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(5)" aria-label="Tablero de indicadores financieros"></button>
+                        <button class="carousel-dot" onclick="goToSlideRazones(6)" aria-label="Garantía anti-humo"></button>
+                    </div>
                 </div>
             </article>
         </section>
