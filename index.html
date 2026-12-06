@@ -839,10 +839,9 @@
                     var answers = {};          // respuestas elegidas (window.sqAnswers)
                     window.sqAnswers = answers;
                     var busy = false;          // evita dobles clics durante la transición
-                    var goContactOnClose = false;
-                    var modalWasOpen = false;
+                    // "Quiero unirme" abre WhatsApp con este mensaje ya escrito
+                    var WA_URL = 'https://wa.me/525531095907?text=' + encodeURIComponent('¡Hola! Deseo recibir informes sobre los cursos y las promociones.');
 
-                    function getModal() { return document.getElementById('finalMessageModal'); }
                     function setProgress(pct) {
                         document.getElementById('progress-bar-fill').style.width = pct + '%';
                         document.getElementById('sq-progress').setAttribute('aria-valuenow', Math.round(pct));
@@ -875,12 +874,6 @@
                         document.querySelectorAll('#questionnaire .sq-option').forEach(function (b) { b.classList.remove('is-picked'); });
                         show('q1', true);
                     }
-                    function modalIsOpen() {
-                        var modal = getModal();
-                        if (!modal) return false;
-                        var cs = getComputedStyle(modal);
-                        return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0;
-                    }
 
                     // Avanza a la pantalla indicada (con una breve pausa para ver la opción marcada)
                     window.sqGo = function (id, btn) {
@@ -890,36 +883,17 @@
                         setTimeout(function () { show(id); busy = false; }, btn ? 120 : 0);
                     };
 
-                    // "¡Totalmente, quiero unirme!": abre la ventana emergente; al cerrarla lleva a Contacto
+                    // "¡Totalmente, quiero unirme!": abre WhatsApp con el mensaje de informes y lleva a Contacto
                     window.sqJoin = function (btn) {
                         if (busy) return;
+                        busy = true;
                         pick(btn);
                         setProgress(100);
-                        goContactOnClose = true;
-                        modalWasOpen = false;
-                        if (typeof showPage === 'function') showPage();
-                        else if (getModal()) getModal().style.display = 'flex';
-                        if (modalIsOpen()) modalWasOpen = true;
+                        var w = window.open(WA_URL, '_blank');          // debe ocurrir dentro del clic para que no lo bloquee el navegador
+                        if (w) { try { w.opener = null; } catch (e) {} }
+                        else { window.location.href = WA_URL; }         // si bloquea la ventana nueva, abre en esta misma pestaña
+                        setTimeout(function () { goSection('contacto'); resetQuiz(); busy = false; }, 400);
                     };
-                    function checkClosed() {
-                        if (!goContactOnClose) return;
-                        if (modalIsOpen()) { modalWasOpen = true; return; }
-                        if (modalWasOpen) {
-                            goContactOnClose = false;
-                            modalWasOpen = false;
-                            goSection('contacto');
-                            resetQuiz();
-                        }
-                    }
-                    document.addEventListener('DOMContentLoaded', function () {
-                        var modal = getModal();
-                        if (modal) modal.addEventListener('click', function () { setTimeout(checkClosed, 350); });
-                        if (typeof window.closeModal !== 'function') {
-                            window.closeModal = function () { if (getModal()) getModal().style.display = 'none'; };
-                        }
-                    });
-                    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setTimeout(checkClosed, 350); });
-                    setInterval(checkClosed, 250); // respaldo
 
                     // Termina el cuestionario y lleva a la sección indicada
                     window.sqFinish = function (section) {
@@ -1036,6 +1010,26 @@
         </div>
     </footer>
 
+    <!-- Cinta de indicadores en vivo (aparece al terminar la intro) -->
+    <div class="ticker" role="region" aria-label="Indicadores financieros en vivo">
+        <div class="ticker-label">En vivo</div>
+        <div class="ticker-viewport">
+            <div class="ticker-track">
+                <div class="tk-group">
+                    <span class="tk-item" data-k="usd"><span class="tk-name">USD/MXN</span><span class="tk-val">$20.24 MXN</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="cetes"><span class="tk-name">CETES 28d</span><span class="tk-val">11.05%</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="banxico"><span class="tk-name">Banxico</span><span class="tk-val">11.00%</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="btc"><span class="tk-name">BTC</span><span class="tk-val">$92,450.00 USD</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="eth"><span class="tk-name">ETH</span><span class="tk-val">$3,120.00 USD</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="etc"><span class="tk-name">ETC</span><span class="tk-val">$24.50 USD</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="xrp"><span class="tk-name">XRP</span><span class="tk-val">$1.15 USD</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="gold"><span class="tk-name">Oro</span><span class="tk-val">$2,380.00 USD</span><span class="tk-chg stable">●</span></span>
+                    <span class="tk-item" data-k="silver"><span class="tk-name">Plata</span><span class="tk-val">$28.40 USD</span><span class="tk-chg stable">●</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal de mensaje final (Centrado a nivel raíz de la página) -->
     <div id="finalMessageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closeModal()">
         <div class="modal-content">
@@ -1078,7 +1072,7 @@
    target="_blank" 
    rel="noopener noreferrer" 
    aria-label="Contactar por WhatsApp"
-   style="position: fixed !important; bottom: 25px !important; right: 25px !important; width: 60px !important; height: 60px !important; min-width: 60px !important; max-width: 60px !important; min-height: 60px !important; max-height: 60px !important; background-color: #25D366 !important; color: #ffffff !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; z-index: 99999 !important; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important; text-decoration: none !important; transition: transform 0.25s ease !important;"
+   style="position: fixed !important; bottom: calc(25px + var(--tk-h, 0px)) !important; right: 25px !important; width: 60px !important; height: 60px !important; min-width: 60px !important; max-width: 60px !important; min-height: 60px !important; max-height: 60px !important; background-color: #25D366 !important; color: #ffffff !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; z-index: 99999 !important; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important; text-decoration: none !important; transition: transform 0.25s ease, bottom 0.5s cubic-bezier(.22,1,.36,1) !important;"
    onmouseover="this.style.transform='scale(1.1) translateY(-3px)';"
    onmouseout="this.style.transform='scale(1) translateY(0)';"
 >
