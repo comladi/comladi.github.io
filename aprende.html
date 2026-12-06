@@ -758,7 +758,7 @@
   <div class="ap-nivel ap-nivel-inter">
     <input type="radio" class="ap-radio ap-sr ap-sr-1" name="ap-i" id="ap-i-1" checked aria-label="Paso 1: Las 6 estafas más comunes">
     <input type="radio" class="ap-radio ap-sr ap-sr-2" name="ap-i" id="ap-i-2" aria-label="Paso 2: En auge en LATAM">
-    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-i" id="ap-i-3" aria-label="Meta: Nivel Intermedio completado">
+    <input type="radio" class="ap-radio ap-sr ap-sr-3" name="ap-i" id="ap-i-3" aria-label="Nivel Intermedio completado (abre la inscripción)">
     <article class="article-card ap-card ap-panel" id="ap-p-inter" aria-label="Guía Anti-Estafas · Intermedio">
       <header class="ap-head">
         <span class="category-badge">Guía Anti-Estafas</span>
@@ -925,34 +925,9 @@
 
       
           <div class="ap-nav">
-            <label class="ap-btn ap-btn-next" for="ap-i-3" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">Siguiente ›</label>
+            <label class="ap-btn ap-btn-next" for="ap-i-3" onclick="showPage()" aria-haspopup="dialog">Siguiente ›</label>
           </div>
 
-        </div>
-        </div>
-      </li>
-      <li class="ap-paso ap-paso-3 ap-paso-meta">
-        <label class="ap-paso-head" id="ap-i-h3" for="ap-i-3" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
-          <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
-          <span class="ap-paso-txt">Nivel Intermedio completado</span>
-          <span class="ap-chev" aria-hidden="true"></span>
-        </label>
-        <div class="ap-paso-body">
-          <div class="ap-step">
-          <div class="ap-done">
-            <span class="ap-done-ico" aria-hidden="true">🎉</span>
-            <h2 class="ap-done-title">¡Nivel Intermedio completado!</h2>
-            <p class="ap-done-text">Ya reconoces las estafas más comunes. Ahora toca aprender a protegerte con la tecnología.</p>
-            <div class="ap-curso">
-              <span class="ap-curso-tag">Siguiente paso</span>
-              <strong class="ap-curso-name">Curso 101: ¿Qué son las criptomonedas?</strong>
-              <span class="ap-curso-desc">Cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</span>
-              <div class="ap-cta-actions">
-                <a href="#inscripcion" onclick="showPage(); return false;" class="cta-button" aria-haspopup="dialog">Inscríbete al curso</a>
-                <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
-              </div>
-            </div>
-          </div>
         </div>
         </div>
       </li>
