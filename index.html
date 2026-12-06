@@ -472,29 +472,27 @@
                             <h3>¿Cómo nació este curso?</h3>
                             <p>Sigo el ecosistema Bitcoin y blockchain desde sus inicios. Mientras otros se rendían por confusión, yo convertí los errores en lecciones. Así nació este curso hace cinco años: una experiencia pulida a fondo para ser directa, práctica y vibrante.</p>
                         </div>
+                        <!-- Autor (antes ficha debajo del carrusel) -->
+                        <div class="module module-author">
+                            <div class="author-avatar" aria-hidden="true">Q</div>
+                            <h3>Escrito y verificado por Fundador de Curso Cripto</h3>
+                            <div class="author-role">Mentor en Tecnología Blockchain y Criptomonedas</div>
+                            <p class="author-bio">"Especialista en divulgación tecnológica y el futuro del dinero con más de 5 años traduciendo conceptos complejos a un lenguaje simple. Apasionado por la educación digital sin humo, ayuda a principiantes a navegar la Web3 con seguridad, confianza y cero miedos."</p>
+                            <a href="#razones" onclick="showContent('razones'); return false;" class="cta-button author-cta">Razones para Registrarse <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
 
                     <button class="carousel-button prev" id="prev-button-sobre" onclick="moveSlideSobre(-1)" aria-label="Tarjeta anterior">&lt;</button>
                     <button class="carousel-button next" id="next-button-sobre" onclick="moveSlideSobre(1)" aria-label="Tarjeta siguiente">&gt;</button>
-                    <a href="#autor-seccion" class="carousel-button back hidden" id="back-button-sobre" onclick="document.getElementById('autor-seccion')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;" aria-label="Ir a Escrito y verificado por Fundador de Curso Cripto">⬇️</a>
 
                     <div class="carousel-dots" id="carousel-dots-sobre">
                         <button class="carousel-dot active" onclick="goToSlideSobre(0)" aria-label="Diapositiva 1"></button>
                         <button class="carousel-dot" onclick="goToSlideSobre(1)" aria-label="Diapositiva 2"></button>
                         <button class="carousel-dot" onclick="goToSlideSobre(2)" aria-label="Diapositiva 3"></button>
+                        <button class="carousel-dot" onclick="goToSlideSobre(3)" aria-label="Diapositiva 4: autor"></button>
                     </div>
                 </div>
 
-                <!-- Ficha de Autor EEAT Integrada -->
-                <section class="author-widget" id="autor-seccion" style="margin-top: 2.5rem;">
-                    <div class="author-avatar">Q</div>
-                    <div class="author-details">
-                        <h4>Escrito y verificado por Fundador de Curso Cripto</h4>
-                        <div class="author-role">Mentor en Tecnología Blockchain y Criptomonedas</div>
-                        <p class="author-bio">"Especialista en divulgación tecnológica y el futuro del dinero con más de 5 años traduciendo conceptos complejos a un lenguaje simple. Apasionado por la educación digital sin humo, ayuda a principiantes a navegar la Web3 con seguridad, confianza y cero miedos."</p>
-                        <a href="#razones" onclick="showContent('razones'); return false;" class="author-link">🔗 Razones para Registrarse</a>
-                    </div>
-                </section>
             </article>
         </section>
 

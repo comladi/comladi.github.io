@@ -742,3 +742,44 @@
     .ct-channel:hover, .ct-channel:focus-visible { transform: none; }
     .ct-cta.cta-button:hover::after { transform: none; }
 }
+
+/* ==========================================================================
+   SOBRE NOSOTROS · el autor es ahora la 4.ª diapositiva del carrusel
+   ========================================================================== */
+/* Con una diapositiva más alta, el contenido de las demás se centra para no quedar pegado arriba */
+#carousel-inner-sobre .module { justify-content: center; padding-top: 2.25rem; padding-bottom: 2.25rem; }
+
+#carousel-inner-sobre .module-author { gap: 0; }
+#carousel-inner-sobre .module-author .author-avatar {
+    width: 3.618rem;
+    height: 3.618rem;
+    font-size: 1.5rem;
+    margin: 0 auto .618rem;
+}
+#carousel-inner-sobre .module-author h3 { margin-bottom: .618rem; font-size: clamp(1.2rem, 2.6vw, 1.45rem); line-height: 1.3; }
+#carousel-inner-sobre .module-author .author-role { margin-bottom: 1rem; font-size: .95rem; text-align: center; }
+#carousel-inner-sobre .module-author .author-bio {
+    max-width: 34rem;
+    margin: 0 auto 1.618rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+#carousel-inner-sobre .module-author .author-cta.cta-button {
+    padding: .85rem 1.618rem;
+    font-size: 1.05rem;
+    gap: .618rem;
+}
+#carousel-inner-sobre .module-author .author-cta span { transition: transform .25s ease; }
+#carousel-inner-sobre .module-author .author-cta:hover span { transform: translateX(5px); }
+#carousel-inner-sobre .module-author .author-cta:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+
+/* Flecha de la última diapositiva: reinicio (↻) */
+#next-button-sobre { font-size: 1.3rem; }
+
+@media (max-width: 480px) {
+    #carousel-inner-sobre .module-author .author-bio { font-size: .98rem !important; }
+    #carousel-inner-sobre .module-author .author-cta.cta-button { width: 100%; padding: .85rem .618rem; font-size: .95rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #carousel-inner-sobre .module-author .author-cta:hover span { transform: none; }
+}
