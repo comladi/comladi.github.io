@@ -484,3 +484,11 @@
 #contacto-content .modal-offer-box .cta-button{display:table;margin:1rem auto 0}
 #contacto-content p.contact-hint{font-size:.85rem!important;line-height:1.5!important}
 #contacto-content .contact-text small{font-size:.74rem!important}
+
+#contacto-content .contact-copy{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-size:.85rem;cursor:pointer}
+#contacto-content .contact-copy:hover{background:#ffffff2e}
+#contacto-content .contact-copy:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#contacto-content .contact-copy-status{display:block;min-height:1.6rem;font-size:.85rem;margin:.35rem 0}
+#contacto-content .contact-safety{max-width:700px;margin:0 auto;padding:1rem 1.25rem;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--tint-1);text-align:center;font-size:.9rem}
+#contacto-content .contact-safety p{margin:.35rem 0;font-size:.9rem}
+#contacto-content .contact-safety a{color:var(--link)}

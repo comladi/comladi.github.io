@@ -976,7 +976,7 @@
                             </span>
                             <span class="contact-text"><strong>Correo</strong><small>ventas@cursocripto.com.mx</small></span>
                         </a>
-                        <a href="https://wa.me/525531095907" target="_blank" rel="noopener noreferrer" class="contact-button whatsapp-link" id="whatsapp-link-contacto">
+                        <a href="https://wa.me/525531095907?text=%C2%A1Hola!%20Deseo%20informes%20del%20curso." target="_blank" rel="noopener noreferrer" class="contact-button whatsapp-link" id="whatsapp-link-contacto">
                             <span class="contact-icon" aria-hidden="true">
                                 <img src="images/whatsapp.png" alt="" class="icono">
                             </span>
@@ -989,6 +989,8 @@
                             <span class="contact-text"><strong>Llamada</strong><small>Habla con nosotros</small></span>
                         </a>
                     </div>
+                    <button type="button" class="contact-copy" onclick="copiarCorreo(this)">📋 Copiar correo</button>
+                    <span class="contact-copy-status" role="status"></span>
                     <p class="contact-hint">En computadora, al elegir WhatsApp o Llamada aparece un código QR para escanear con tu celular.</p>
                     <div class="qr-container" aria-live="polite">
                         <div class="qr-telefono" id="qr-whatsapp-contacto" style="display: none;">
@@ -999,6 +1001,10 @@
                         </div>
                     </div>
                 </div>
+                <aside class="contact-safety">
+                    <p><strong>🛡️ Por tu seguridad:</strong> nunca compartas tus contraseñas, claves privadas ni tu frase semilla, ni por mensaje, correo o llamada.</p>
+                    <p><a href="#aviso-privacidad" onclick="showContent('aviso-privacidad'); return false;">Consulta nuestro Aviso de Privacidad</a></p>
+                </aside>
             </article>
         </section>
 

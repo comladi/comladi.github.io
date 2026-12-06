@@ -244,3 +244,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 })();
+
+/* Contacto: copiar el correo al portapapeles */
+function copiarCorreo(btn) {
+    const correo = 'ventas@cursocripto.com.mx';
+    const status = btn.parentElement.querySelector('.contact-copy-status');
+    const avisar = texto => {
+        status.textContent = texto;
+        clearTimeout(status.timer);
+        status.timer = setTimeout(() => { status.textContent = ''; }, 4000);
+    };
+    const fallo = () => avisar('No se pudo copiar. El correo es ' + correo);
+    if (!navigator.clipboard) return fallo();
+    navigator.clipboard.writeText(correo).then(() => avisar('✔ Correo copiado'), fallo);
+}
