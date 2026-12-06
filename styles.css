@@ -919,3 +919,135 @@ body.intro-done .ticker { transform: translateY(0); }
     .tk-group[aria-hidden="true"] { display: none; }
     .ticker-label::before { animation: none; }
 }
+
+/* ==========================================================================
+   CAPA ÁUREA · proporción φ (1.618) en todo el sitio
+   --------------------------------------------------------------------------
+   · Escala tipográfica  φ^(n/4):  .786 · .887 · 1 · 1.128 · 1.272 · 1.435 · 1.618 · 2.058 · 2.618 · 3.33 · 4.236
+   · Espaciado           φ^n:      .382 · .618 · 1 · 1.618 · 2.618 · 4.236 · 6.854
+   · Radios              Fibonacci: 8 · 13 · 21 · 34
+   · Medida de lectura   1100 / φ = 680 px  (≈ 62 caracteres por línea)
+   · Interlineado        1.618 en texto corrido, 1.236 (2/φ) en títulos
+   Todo vive en variables: cambiar un valor aquí cambia el sitio entero.
+   ========================================================================== */
+:root {
+    --phi: 1.618;
+
+    /* Tipografía */
+    --t-xs: .786rem;
+    --t-sm: .887rem;
+    --t-0: 1rem;
+    --t-1: 1.128rem;
+    --t-2: 1.272rem;
+    --t-3: 1.435rem;
+    --t-4: 1.618rem;
+    --t-5: 2.058rem;
+    --t-6: 2.618rem;
+    --t-7: 3.33rem;
+    --t-8: 4.236rem;
+    --lh-body: 1.618;
+    --lh-title: 1.236;
+    --font-size-reading: 1.0625rem;
+    --line-height-reading: var(--lh-body);
+
+    /* Espaciado */
+    --p-2: .382rem;
+    --p-1: .618rem;
+    --p0: 1rem;
+    --p1: 1.618rem;
+    --p2: 2.618rem;
+    --p3: 4.236rem;
+    --p4: 6.854rem;
+
+    /* Medidas */
+    --w-wide: 68.75rem;      /* 1100 px */
+    --measure: 40rem;        /* 680 px = 1100 / φ */
+
+    /* Radios (Fibonacci) */
+    --radius-sm: 8px;
+    --radius-md: 13px;
+    --radius-lg: 21px;
+    --radius-xl: 34px;
+}
+
+/* Base un poco mayor en pantallas medianas y grandes: todo el sitio está en rem y escala de forma pareja */
+@media (min-width: 641px) { html { font-size: 17px; } }
+
+body {
+    line-height: var(--lh-body);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    font-feature-settings: "kern", "liga", "calt";
+    text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(0, 204, 255, .28); color: var(--text-strong); }
+
+/* ---------- Títulos: más ligeros y con tracking fino = aire premium ---------- */
+h1, h2, h3 { text-wrap: balance; }
+h1, .hero-card h1 {
+    font-weight: 600;
+    letter-spacing: -.028em;
+    line-height: var(--lh-title);
+}
+.hero-card h1 { font-size: clamp(1.9rem, 4.6vw, var(--t-6)); margin-bottom: var(--p0); }
+h1 { font-size: clamp(1.9rem, 4.6vw, var(--t-6)); }
+.section-title { font-weight: 600; letter-spacing: -.034em; }
+h2 {
+    font-size: clamp(var(--t-3), 3.4vw, var(--t-5));
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: var(--lh-title);
+    margin-top: var(--p2);
+    margin-bottom: var(--p1);
+}
+h3 { font-size: var(--t-3); font-weight: 600; letter-spacing: -.012em; line-height: var(--lh-title); padding-bottom: var(--p-1); }
+.module h3, .info-card h3 { font-size: var(--t-3); margin-bottom: var(--p0); }
+
+/* ---------- Texto corrido: medida áurea e interlineado 1.618 ---------- */
+p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-body); letter-spacing: .003em; }
+@media (min-width: 641px) { p { text-wrap: pretty; } }
+.module p { font-size: var(--t-1); line-height: var(--lh-body); }
+.article-card p, .info-card p { line-height: var(--lh-body); }
+.hero-card p { font-size: var(--font-size-reading); }
+@media (min-width: 641px) { .hero-card p { font-size: var(--t-1); } }
+
+/* ---------- Navegación ---------- */
+.nav-links a { font-size: .9375rem; letter-spacing: .004em; white-space: nowrap; }
+@media (min-width: 1041px) and (max-width: 1180px) { .nav-links a { padding-left: .6rem; padding-right: .6rem; font-size: .9rem; } }
+.logo { letter-spacing: -.035em; }
+
+/* ---------- Botones: relación 1 : φ² entre alto y ancho de relleno ---------- */
+@media (min-width: 481px) {
+    .cta-button { font-size: var(--font-size-reading); padding: var(--p0) var(--p2); letter-spacing: .005em; }
+}
+.cta-button { border-radius: var(--radius-md); font-weight: 600; }
+
+/* ---------- Tarjetas y paneles: relleno φ y radios Fibonacci ---------- */
+.article-card { border-radius: var(--radius-lg); padding: var(--p2); margin-bottom: var(--p1); }
+.info-card { padding: var(--p1); }
+.module { border-radius: var(--radius-lg); }
+@media (min-width: 641px) { .module { padding-left: var(--p3); padding-right: var(--p3); } }
+.carousel { border-radius: var(--radius-lg); margin: var(--p1) auto var(--p2); }
+.carousel-dots { margin-top: var(--p1); gap: var(--p-1); }
+
+/* ---------- Inicio: la tarjeta principal es un rectángulo áureo (900 × 556) ---------- */
+@media (min-width: 961px) {
+    .hero-card {
+        aspect-ratio: 1.618 / 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-xl);
+    }
+    .hero-card .cta-button { margin-top: var(--p0); }
+}
+@media (max-width: 960px) { .hero-card { border-radius: var(--radius-lg); } }
+
+/* ---------- Carruseles de lectura: cada diapositiva es un rectángulo áureo (750 × 463) ---------- */
+@media (min-width: 768px) {
+    .carousel:not(.carousel-adaptive) .module { min-height: 28.9rem; }
+}
+
+/* ---------- Pie de página ---------- */
+.footer { padding: var(--p2) var(--p0) var(--p1); }
