@@ -287,22 +287,6 @@
   #aprende-content .ap-btn-next { margin-left: auto; color: var(--on-primary); background: var(--color-primary); border-color: var(--color-primary); }
   #aprende-content .ap-btn-next:hover { color: var(--on-primary); filter: brightness(1.08); transform: translateY(-2px); }
 
-  /* ================= Cierre: volver a Aprende ================= */
-  #aprende-content .ap-fin {
-    display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; flex-wrap: wrap;
-    margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-md);
-    background: var(--surface-inset); border: 1px solid var(--line-strong);
-  }
-  #aprende-content .ap-fin-title { font-family: var(--font-primary); font-size: 1rem; font-weight: 700; color: var(--text-strong); }
-  #aprende-content .ap-fin-niveles { display: flex; flex-wrap: wrap; gap: .5rem; }
-  #aprende-content .ap-fin-nivel {
-    padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface);
-    font-family: var(--font-primary); font-size: .92rem; font-weight: 600; color: var(--text-strong);
-    transition: var(--transition-smooth);
-  }
-  #aprende-content .ap-fin-nivel:hover { border-color: var(--color-primary); color: var(--color-primary); }
-  #aprende-content .ap-fin-nivel.is-actual { background: var(--tint-primary); border-color: var(--color-primary); }
-  #aprende-content .ap-fin-nivel.is-actual::after { content: " ✓"; color: var(--color-primary); }
 
   /* Llamado a la acción */
   #aprende-content .ap-cta {
@@ -344,7 +328,6 @@
     #aprende-content .ap-curso .cta-button { width: 100%; text-align: center; }
     #aprende-content .ap-nav { flex-direction: column-reverse; align-items: stretch; }
     #aprende-content .ap-btn-next { margin-left: 0; }
-    #aprende-content .ap-fin { flex-direction: column; align-items: flex-start; }
     #aprende-content .ap-grid,
     #aprende-content .ap-grid-2,
     #aprende-content .ap-casos,
@@ -742,7 +725,7 @@
       <li class="ap-paso ap-paso-2 ap-paso-meta">
         <label class="ap-paso-head" id="ap-b-h2" for="ap-b-2" onclick="setTimeout(function(){var h=document.getElementById('ap-b-h2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
           <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
-          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-paso-txt">Nivel Básico completado</span>
           <span class="ap-chev" aria-hidden="true"></span>
         </label>
         <div class="ap-paso-body">
@@ -752,21 +735,13 @@
             <h2 class="ap-done-title">¡Nivel Básico completado!</h2>
             <p class="ap-done-text">Ya sabes qué señales delatan casi cualquier estafa. El siguiente nivel te las muestra en casos reales.</p>
             <div class="ap-curso">
-              <span class="ap-curso-tag">Siguiente paso</span>
+              <span class="ap-curso-tag">Siguiente nivel</span>
               <strong class="ap-curso-name">Nivel Intermedio</strong>
               <span class="ap-curso-desc">Las 6 estafas más comunes y las que están en auge en LATAM, con qué hacer en cada caso.</span>
               <div class="ap-cta-actions">
                 <label class="cta-button" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Ir a Intermedio</label>
                 <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
               </div>
-            </div>
-          </div>
-          <div class="ap-fin">
-            <span class="ap-fin-title">Volver a Aprende</span>
-            <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel is-actual" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
-              <label class="ap-fin-nivel" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
-              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
@@ -959,7 +934,7 @@
       <li class="ap-paso ap-paso-3 ap-paso-meta">
         <label class="ap-paso-head" id="ap-i-h3" for="ap-i-3" onclick="setTimeout(function(){var h=document.getElementById('ap-i-h3');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
           <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
-          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-paso-txt">Nivel Intermedio completado</span>
           <span class="ap-chev" aria-hidden="true"></span>
         </label>
         <div class="ap-paso-body">
@@ -973,17 +948,9 @@
               <strong class="ap-curso-name">Curso 101: ¿Qué son las criptomonedas?</strong>
               <span class="ap-curso-desc">Cómo se mantiene segura la blockchain y cómo adquirir, guardar y proteger tus bitcoins, con una sesión para resolver tus dudas.</span>
               <div class="ap-cta-actions">
-                <a href="#curso-101" onclick="showContent('curso-101'); return false;" class="cta-button">Ver el curso</a>
+                <a href="#inscripcion" onclick="showPage(); return false;" class="cta-button" aria-haspopup="dialog">Inscríbete al curso</a>
                 <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
               </div>
-            </div>
-          </div>
-          <div class="ap-fin">
-            <span class="ap-fin-title">Volver a Aprende</span>
-            <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
-              <label class="ap-fin-nivel is-actual" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
-              <label class="ap-fin-nivel" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
@@ -1107,7 +1074,7 @@
       <li class="ap-paso ap-paso-4 ap-paso-meta">
         <label class="ap-paso-head" id="ap-a-h4" for="ap-a-4" onclick="setTimeout(function(){var h=document.getElementById('ap-a-h4');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)">
           <span class="ap-paso-num"><span class="ap-paso-n">🎉</span><span class="ap-paso-ck" aria-hidden="true">✓</span></span>
-          <span class="ap-paso-txt">Listo: tu siguiente paso</span>
+          <span class="ap-paso-txt">Nivel Avanzado completado</span>
           <span class="ap-chev" aria-hidden="true"></span>
         </label>
         <div class="ap-paso-body">
@@ -1124,14 +1091,6 @@
                 <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="cta-button">Ver el curso</a>
                 <a href="#contacto" onclick="showContent('contacto'); return false;" class="cta-button sobre-nosotros-btn">Contáctanos</a>
               </div>
-            </div>
-          </div>
-          <div class="ap-fin">
-            <span class="ap-fin-title">Volver a Aprende</span>
-            <div class="ap-fin-niveles">
-              <label class="ap-fin-nivel" for="ap-n-basico" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Básico</label>
-              <label class="ap-fin-nivel" for="ap-n-inter" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Intermedio</label>
-              <label class="ap-fin-nivel is-actual" for="ap-n-avanz" onclick="setTimeout(function(){var a=document.getElementById('aprende-inicio');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)">Avanzado</label>
             </div>
           </div>
         </div>
