@@ -948,56 +948,78 @@
         <!-- Sección: Créditos (Cargado dinámicamente desde creditos.html) -->
         <section id="creditos-content" class="content"></section>
 
-        <!-- Contacto Section -->
+        <!-- Contacto Section · distribución áurea (φ = 1.618) -->
         <section id="contacto-content" class="content">
             <article>
                 <h2 class="section-title">Criptomonedas &amp; Blockchain</h2>
                 <p>Aprende rápido, evita riesgos y lidera el futuro del dinero.</p>
 
-                <div class="modal-offer-box">
-                    <h3>💥 Oferta exclusiva por tiempo limitado:</h3>
-                    <ul class="offer-list">
-                        <li><strong>25% de descuento</strong> en tu inscripción.</li>
-                        <li><strong>1 consulta gratuita personalizada</strong> para resolver todas tus dudas.</li>
-                    </ul>
-                    <a href="https://wa.me/525531095907?text=¡Hola!%20Deseo%20inscribirme%20al%20curso%20con%20el%2025%25%20de%20descuento%20y%20la%20consulta%20gratuita." class="cta-button" target="_blank" rel="noopener noreferrer">¡Inscríbete Ahora!</a>
-                </div>
+                <div class="ct-shell">
 
-                <div class="contact-options-container">
-                    <h2>Contáctanos hoy</h2>
-                    <p>Comienza tu viaje cripto. Elige cómo prefieres contactarnos:</p>
-                    <div class="contact-grid">
-                        <a href="mailto:ventas@cursocripto.com.mx?subject=Informes%20del%20curso" class="contact-button email-link">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg class="icono" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#00ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M22 6L12 13L2 6" stroke="#00ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            </span>
-                            <span class="contact-text"><strong>Correo</strong><small>ventas@cursocripto.com.mx</small></span>
-                        </a>
-                        <a href="https://wa.me/525531095907" target="_blank" rel="noopener noreferrer" class="contact-button whatsapp-link" id="whatsapp-link-contacto">
-                            <span class="contact-icon" aria-hidden="true">
-                                <img src="images/whatsapp.png" alt="" class="icono">
-                            </span>
-                            <span class="contact-text"><strong>WhatsApp</strong><small>Envíanos un mensaje</small></span>
-                        </a>
-                        <a href="tel:+525531095907" class="contact-button telefono-link" id="telefono-link-contacto">
-                            <span class="contact-icon" aria-hidden="true">
-                                <img src="images/llamada.png" alt="" class="icono">
-                            </span>
-                            <span class="contact-text"><strong>Llamada</strong><small>Habla con nosotros</small></span>
-                        </a>
-                    </div>
-                    <p class="contact-hint">En computadora, al elegir WhatsApp o Llamada aparece un código QR para escanear con tu celular.</p>
-                    <div class="qr-container" aria-live="polite">
-                        <div class="qr-telefono" id="qr-whatsapp-contacto" style="display: none;">
-                            <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.onerror=null;this.src='images/contacto.png'">
+                    <!-- Panel mayor (61.8%): oferta -->
+                    <div class="ct-panel ct-offer">
+                        <svg class="ct-spiral" viewBox="0 0 161.8 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+                            <g class="ct-spiral-grid">
+                                <rect x="0" y="0" width="161.8" height="100"></rect>
+                                <path d="M100 0V100M100 61.8H161.8M123.6 61.8V100M100 76.4H123.6M114.6 61.8V76.4M114.6 70.8H123.6"></path>
+                            </g>
+                            <path class="ct-spiral-curve" d="M0 100A100 100 0 0 1 100 0A61.8 61.8 0 0 1 161.8 61.8A38.2 38.2 0 0 1 123.6 100A23.6 23.6 0 0 1 100 76.4A14.6 14.6 0 0 1 114.6 61.8A9 9 0 0 1 123.6 70.8"></path>
+                        </svg>
+
+                        <div class="ct-offer-main">
+                            <span class="ct-badge">💥 Oferta exclusiva por tiempo limitado</span>
+                            <div class="ct-big"><span class="ct-num">25</span><span class="ct-pct">%</span></div>
+                            <div class="ct-big-label"><strong>de descuento</strong> en tu inscripción.</div>
                         </div>
-                        <div class="qr-telefono" id="qr-telefono-contacto" style="display: none;">
-                            <img src="images/contacto.png" alt="Código QR de contacto telefónico">
+
+                        <div class="ct-offer-foot">
+                            <div class="ct-perk">
+                                <span class="ct-perk-icon" aria-hidden="true">✓</span>
+                                <span class="ct-perk-text"><strong>1 consulta gratuita personalizada</strong> para resolver todas tus dudas.</span>
+                            </div>
+                            <a href="https://wa.me/525531095907?text=¡Hola!%20Deseo%20inscribirme%20al%20curso%20con%20el%2025%25%20de%20descuento%20y%20la%20consulta%20gratuita." class="cta-button ct-cta" target="_blank" rel="noopener noreferrer">¡Inscríbete Ahora!</a>
                         </div>
                     </div>
+
+                    <!-- Panel menor (38.2%): canales de contacto -->
+                    <div class="ct-panel ct-channels-panel">
+                        <div class="ct-channels-head">
+                            <h3 class="ct-channels-title">Contáctanos hoy</h3>
+                            <div class="ct-sub">Comienza tu viaje cripto. Elige cómo prefieres contactarnos:</div>
+                        </div>
+
+                        <div class="ct-channels">
+                            <a href="mailto:ventas@cursocripto.com.mx?subject=Informes%20del%20curso" class="ct-channel email-link">
+                                <span class="ct-icon" aria-hidden="true">
+                                    <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M22 6L12 13L2 6" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="ct-text"><strong>Correo</strong><small>ventas@cursocripto.com.mx</small></span>
+                            </a>
+                            <a href="https://wa.me/525531095907" target="_blank" rel="noopener noreferrer" class="ct-channel whatsapp-link" id="whatsapp-link-contacto">
+                                <span class="ct-icon" aria-hidden="true"><img src="images/whatsapp.png" alt="" class="icono" width="32" height="32"></span>
+                                <span class="ct-text"><strong>WhatsApp</strong><small>Envíanos un mensaje</small></span>
+                            </a>
+                            <a href="tel:+525531095907" class="ct-channel telefono-link" id="telefono-link-contacto">
+                                <span class="ct-icon" aria-hidden="true"><img src="images/llamada.png" alt="" class="icono" width="32" height="32"></span>
+                                <span class="ct-text"><strong>Llamada</strong><small>Habla con nosotros</small></span>
+                            </a>
+                        </div>
+
+                        <div class="ct-hint">En computadora, al elegir WhatsApp o Llamada aparece un código QR para escanear con tu celular.</div>
+
+                        <div class="qr-container" aria-live="polite">
+                            <div class="qr-telefono" id="qr-whatsapp-contacto" style="display: none;">
+                                <img src="images/whatsapp-qr.png" alt="Código QR de WhatsApp" onerror="this.onerror=null;this.src='images/contacto.png'">
+                            </div>
+                            <div class="qr-telefono" id="qr-telefono-contacto" style="display: none;">
+                                <img src="images/contacto.png" alt="Código QR de contacto telefónico">
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </article>
         </section>
