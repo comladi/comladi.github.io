@@ -460,3 +460,27 @@
 @media (hover: none) {
     .courses-stage .golden-course-tile { --tz: 0px; --ty: 0px; }
 }
+
+/* ===== Contacto: tarjetas con texto ===== */
+#contacto-content .modal-offer-box .cta-button{display:inline-block;margin-top:1rem}
+#contacto-content .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:1rem;margin:1.5rem 0 1rem}
+#contacto-content .contact-button{width:auto;height:auto;flex-direction:column;justify-content:flex-start;gap:.75rem;padding:1.25rem .6rem;color:#fff;text-decoration:none}
+#contacto-content .contact-button:hover,#contacto-content .contact-button:focus-visible{background:#ffffff40;border-color:#fff;transform:translateY(-4px)}
+#contacto-content .contact-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#contacto-content .contact-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:56px;height:56px;border-radius:50%;background:#fff}
+#contacto-content .contact-icon .icono{width:32px;height:32px}
+#contacto-content .contact-text{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+#contacto-content .contact-text strong{font-size:1.05rem}
+#contacto-content .contact-text small{font-size:.8rem;line-height:1.4;opacity:.92;overflow-wrap:anywhere}
+#contacto-content .contact-hint{font-size:.85rem;margin:0}
+@media (hover:none){#contacto-content .contact-hint{display:none}}
+@media (max-width:600px){
+#contacto-content .contact-grid{grid-template-columns:1fr}
+#contacto-content .contact-button{flex-direction:row;gap:1rem;padding:.9rem 1rem;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){#contacto-content .contact-button:hover{transform:none}}
+#contacto-content .modal-offer-box{max-width:700px;margin-left:auto;margin-right:auto;text-align:center}
+#contacto-content .offer-list{display:inline-block;text-align:left}
+#contacto-content .modal-offer-box .cta-button{display:table;margin:1rem auto 0}
+#contacto-content p.contact-hint{font-size:.85rem!important;line-height:1.5!important}
+#contacto-content .contact-text small{font-size:.74rem!important}
