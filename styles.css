@@ -1129,3 +1129,55 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
 .recurso-card .category-badge { margin: 0; }
 
 #sobre-nosotros-content #razones-content .section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+
+/* Recursos: leyenda al pie de cada tarjeta */
+.recurso-card .category-badge { margin: auto 0 0; align-self: center; text-align: center; }
+.recurso-card h3 { align-self: center; }
+
+/* Cursos: figuras debajo del botón */
+.courses-stage .golden-course-tile .cube-stage,
+.courses-stage .golden-course-tile .ico-stage { margin: 0.618rem 0 0; }
+
+/* Cursos en PC y laptop: tres tarjetas iguales y barra inferior, sin huecos */
+@media (min-width: 961px) {
+    #cursos-content .courses-stage .gtk-golden-paned {
+        display: flex; flex-direction: column; height: auto; min-height: 0;
+    }
+    #cursos-content .courses-stage .gtk-pane-major,
+    #cursos-content .courses-stage .gtk-pane-minor {
+        width: 100%; max-width: none; height: auto; min-height: 0; flex: none; border-left: 0;
+    }
+    #cursos-content .courses-stage .golden-fibonacci-canvas {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto;
+        gap: 1rem; height: auto; min-height: 0;
+    }
+    #cursos-content .courses-stage .golden-subrow { display: contents; }
+    #cursos-content .courses-stage .golden-course-tile {
+        display: flex; flex-direction: column; align-items: center; justify-content: center !important;
+        height: auto; min-height: 17rem; padding: 3.6rem 1rem 1rem;
+    }
+    #cursos-content .courses-stage .golden-primary-inner {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.618rem; width: 100%; height: auto; padding: 0;
+    }
+    #cursos-content .courses-stage .golden-course-tile .curso {
+        width: 100% !important; min-height: 4.6rem; margin: 0;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    #cursos-content .courses-stage .golden-primary-vector,
+    #cursos-content .courses-stage .golden-course-tile .cube-stage,
+    #cursos-content .courses-stage .golden-course-tile .ico-stage {
+        height: 9rem; display: grid; place-items: center; flex: none;
+    }
+    #cursos-content .courses-stage .golden-primary-vector svg { width: 8.5rem; height: 8.5rem; }
+    #cursos-content .courses-stage .golden-course-tile .cube-stage { --cube: 5rem; }
+    #cursos-content .courses-stage .golden-course-tile .ico-stage { --ico: 6.2rem; display: block; width: 100%; }
+    #cursos-content .courses-stage .gtk-pane-minor {
+        display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem;
+    }
+    #cursos-content .courses-stage .gtk-minor-toggle-bar { flex: 1 1 0; margin: 0; }
+    #cursos-content .courses-stage .learn-more-action {
+        flex: 1 1 0; margin: 0 !important; padding: 0 !important; width: auto !important;
+    }
+    #cursos-content .courses-stage .anti-fear-box { order: 3; flex: 1 0 100%; }
+}
