@@ -1181,3 +1181,34 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
     }
     #cursos-content .courses-stage .anti-fear-box { order: 3; flex: 1 0 100%; }
 }
+
+/* Indicadores dentro de Aprende */
+#mercado-bloque { display: none; max-width: 1100px; margin: 2.618rem auto 0; padding: 0 1rem; scroll-margin-top: 90px; text-align: center; }
+#aprende-content.active + #mercado-bloque { display: block; }
+#mercado-bloque .section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+#mercado-bloque .indicators-grid { margin-top: 1.618rem; text-align: left; }
+.indicator-nota { margin: 0.618rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--text-muted); }
+.indicator-aviso { margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); }
+
+/* Contacto: panel de canales con el mismo estilo que el resto del sitio */
+#contacto-content .ct-channels-panel {
+    background-color: var(--surface);
+    background-image: var(--surface-gradient);
+    border: var(--border-glow);
+    box-shadow: var(--shadow-card);
+    color: var(--text-on-surface);
+}
+#contacto-content .ct-channels-panel::before,
+#contacto-content .ct-channels-panel::after { display: none; }
+#contacto-content .ct-channels-title,
+#contacto-content .ct-channel strong { color: var(--text-strong); }
+#contacto-content .ct-sub,
+#contacto-content .ct-hint,
+#contacto-content .ct-channel small,
+#contacto-content .ct-channel::after { color: var(--text-muted); }
+#contacto-content .ct-channel { background: rgba(0, 204, 255, 0.06); border: 1px solid rgba(0, 204, 255, 0.3); color: var(--text-strong); }
+#contacto-content .ct-channel:hover,
+#contacto-content .ct-channel:focus-visible { background: rgba(0, 204, 255, 0.14); border-color: var(--color-primary); }
+#mercado-bloque article > p { margin-inline: auto; max-width: 46rem; }
+#mercado-bloque .indicator-card .indicator-nota { font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 560px) { #mercado-bloque .indicators-grid { grid-template-columns: 1fr; } }
