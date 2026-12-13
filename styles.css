@@ -1056,12 +1056,13 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
    FIGURAS 3D · icosaedro en Cursos, cubo en NFT
    ========================================================================== */
 .ico-stage {
-    --ico: clamp(5.5rem, 8.2vw, 7.2rem);
+    --ico: clamp(8rem, 12vw, 11rem);
     align-self: center;
     justify-self: center;
     flex: 0 0 auto;
     width: 100%;
     max-width: calc(var(--ico) * 2.618);
+    min-height: calc(var(--ico) * 1.618);
     height: calc(var(--ico) * 1.618);
     margin-inline: auto;
     cursor: grab;
@@ -1072,30 +1073,17 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
 .ico-stage.is-dragging { cursor: grabbing; }
 .ico-stage canvas { display: block; }
 
-#curso-nft-content .cube-stage {
-    overflow: hidden;
-    --s-1: 0.618rem;
-    --s1: 1.618rem;
-    --cube-edge: rgba(0, 255, 204, 0.85);
-    --cube-fill: rgba(0, 204, 255, 0.07);
-    --cube-glow: rgba(0, 255, 204, 0.38);
-    --grid-line: rgba(0, 204, 255, 0.22);
-    --glyph: #00ffcc;
-    --core-fill: rgba(255, 92, 200, 0.14);
-    --core-edge: rgba(255, 140, 220, 0.9);
-    --cube: clamp(5.5rem, 12vw, 7.5rem);
+/* Cubo dentro de la tarjeta "Creación de NFT": adorno, no intercepta el clic */
+.courses-stage .golden-course-tile .cube-stage {
+    --cube: clamp(3.2rem, 5.5vw, 4.4rem);
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
     width: 100%;
-    height: calc(var(--cube) * 2);
+    height: calc(var(--cube) * 1.9);
     aspect-ratio: auto;
-    margin: 0 auto 1.618rem;
+    margin-bottom: 0.618rem;
+    pointer-events: none;
 }
-:root[data-theme="light"] #curso-nft-content .cube-stage {
-    overflow: hidden;
-    --cube-edge: rgba(0, 121, 107, 0.95);
-    --cube-fill: rgba(3, 105, 161, 0.07);
-    --cube-glow: rgba(0, 121, 107, 0.28);
-    --grid-line: rgba(3, 105, 161, 0.18);
-    --glyph: #00796b;
-    --core-fill: rgba(160, 60, 200, 0.12);
-    --core-edge: rgba(150, 50, 190, 0.85);
-}
+.courses-stage .golden-course-tile .cube-floor { display: none; }
+.courses-stage .tile-stagger-2 { flex-direction: column; }
