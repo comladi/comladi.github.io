@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3NCP6ZF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NCP6ZF');</script>
 <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,6 +59,10 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NCP6ZF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
     <!-- Immersive Welcome Section -->
     <section id="welcome-section" aria-live="polite">
         <div id="particles-js"></div>
@@ -85,9 +88,9 @@
                     <li><a href="#inicio" class="active" onclick="showContent('inicio'); return false;">Inicio</a></li>
                     <li><a href="#cursos" onclick="showContent('cursos'); return false;">Cursos</a></li>
                     <li><a href="#sobre-nosotros" onclick="showContent('sobre-nosotros'); return false;">Sobre nosotros</a></li>
-                    <li><a href="#razones" onclick="showContent('razones'); return false;">Razones para registrarse</a></li>
-                    <li><a href="#presentacion" onclick="showContent('presentacion'); return false;">¿Sabías que…?</a></li>
+                                        <li><a href="#presentacion" onclick="showContent('presentacion'); return false;">¿Sabías que…?</a></li>
                     <li><a href="#aprende" onclick="showContent('aprende'); return false;">Aprende</a></li>
+                    <li><a href="#recursos" onclick="showContent('recursos'); return false;">Recursos</a></li>
                     <li><a href="#contacto" onclick="showContent('contacto'); return false;">Contacto</a></li>
                 </ul>
                 <div class="nav-actions">
@@ -203,7 +206,7 @@
                                         <span class="curso" style="width: 100%;">Creación de NFT</span>
                                     </a>
                                     <a href="#curso-web3" onclick="showContent('curso-web3'); return false;" class="golden-course-tile flash-sheen-card tile-stagger-3" title="Entendiendo la Web3" style="justify-content: center; align-items: center;">
-                                        <span class="tile-num" aria-hidden="true"></span><svg class="curso-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-web3"></use></svg>
+                                        <span class="tile-num" aria-hidden="true"></span><div class="ico-stage" aria-hidden="true"></div>
                                         <span class="curso" style="width: 100%;">Entiende la Web3</span>
                                     </a>
                                 </div>
@@ -212,7 +215,6 @@
 
                         <!-- Zona menor áurea (38.2%): Dos botones mutuamente excluyentes + secciones ocultas + Conoce Sobre nosotros -->
                         <aside class="gtk-pane-minor is-compact" id="cursos-minor-pane">
-                            <div class="ico-stage" aria-hidden="true"></div>
 
                             <div class="gtk-minor-toggle-bar" role="toolbar" aria-label="Información del curso">
                                 <button type="button" class="gtk-btn" id="btn-anti-fear-no" onclick="toggleAntiFear('no')" aria-expanded="false" aria-pressed="false">
@@ -476,7 +478,7 @@
                         <div class="module module-author">
                             <h3>Mentor en tecnología blockchain y criptomonedas</h3>
                             <p class="author-bio">“Especialista en divulgación tecnológica y en el futuro del dinero, con más de cinco años traduciendo conceptos complejos a un lenguaje sencillo. Apasionado por la educación digital sin humo, ayuda a los principiantes a navegar la Web3 con seguridad, confianza y sin miedo.”</p>
-                            <a href="#razones" onclick="showContent('razones'); return false;" class="cta-button cta-next author-cta">Razones para registrarse <span aria-hidden="true">→</span></a>
+                            <a href="#razones-content" onclick="document.getElementById('razones-content').scrollIntoView({behavior:'smooth'}); return false;" class="cta-button cta-next author-cta">Razones para registrarse <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
 
@@ -491,12 +493,7 @@
                     </div>
                 </div>
 
-            </article>
-        </section>
-
-        <!-- Razones Section -->
-        <section id="razones-content" class="content">
-            <article>
+                <div id="razones-content" style="margin-top: 2.618rem; scroll-margin-top: 90px;">
                 <h2 class="section-title">Razones para registrarse</h2>
 
                 <div class="carousel carousel-adaptive">
@@ -666,6 +663,32 @@
                         <button class="carousel-dot" onclick="goToSlideRazones(5)" aria-label="Tablero de indicadores financieros"></button>
                         <button class="carousel-dot" onclick="goToSlideRazones(6)" aria-label="Garantía antihumo"></button>
                     </div>
+                </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Recursos Section -->
+        <section id="recursos-content" class="content">
+            <article>
+                <h2 class="section-title">Recursos</h2>
+                <p>Material de libre acceso para preparar, acompañar y ampliar el curso.</p>
+                <div class="recursos-grid">
+                    <a class="recurso-card" href="/anexos">
+                        <span class="category-badge">Antes del curso</span>
+                        <h3>Anexos</h3>
+                        <p>Historia, economía y tecnología: definiciones y contexto.</p>
+                    </a>
+                    <a class="recurso-card" href="/apendice">
+                        <span class="category-badge">Para quienes cursan o ya tomaron el curso</span>
+                        <h3>Apéndice</h3>
+                        <p>Casos de uso, pruebas de concepto, sistemas de pago y banca.</p>
+                    </a>
+                    <a class="recurso-card" href="/glosario">
+                        <span class="category-badge">En cualquier momento</span>
+                        <h3>Glosario</h3>
+                        <p>Conceptos para ampliar la lectura, con fuentes oficiales primarias.</p>
+                    </a>
                 </div>
             </article>
         </section>

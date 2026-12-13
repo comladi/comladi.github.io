@@ -1087,3 +1087,45 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
 }
 .courses-stage .golden-course-tile .cube-floor { display: none; }
 .courses-stage .tile-stagger-2 { flex-direction: column; }
+
+/* Icosaedro dentro de la tarjeta "Web3" */
+.courses-stage .golden-course-tile .ico-stage {
+    --ico: clamp(4.2rem, 6.5vw, 5.4rem);
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    max-width: 100%;
+    height: calc(var(--ico) * 1.45);
+    margin-bottom: 0.618rem;
+    pointer-events: none;
+}
+.courses-stage .tile-stagger-3 { flex-direction: column; }
+
+/* Recursos */
+.recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.618rem;
+    text-align: left;
+}
+.recurso-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.618rem;
+    padding: 1.618rem;
+    border: 1px solid rgba(0, 204, 255, 0.35);
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.recurso-card:hover,
+.recurso-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+}
+.recurso-card .category-badge { margin: 0; }
+
+#sobre-nosotros-content #razones-content .section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); }
