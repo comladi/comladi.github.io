@@ -298,3 +298,84 @@ window.syncTickerItem = function (k) {
     }
     document.addEventListener('DOMContentLoaded', init);
 })();
+
+/* ===== Cuestionario "¿Sabías que…?" ===== */
+// Quiz unificado: una pantalla a la vez; se avanza solo al contestar.
+(function () {
+    var PROGRESS = { 'q1': 0, 'sq-r1': 1, 'q2': 2, 'sq-r2': 3, 'q3': 4, 'description1': 5, 'q5': 6, 'description2': 7, 'sq-r4': 8, 'sq-btc': 9, 'sq-eth': 10, 'sq-xrp': 11, 'q7': 12, 'q8': 13, 'sq-r6': 14 };
+    var TOTAL = 14;
+    var answers = {};          // respuestas elegidas (window.sqAnswers)
+    window.sqAnswers = answers;
+    var busy = false;          // evita dobles clics durante la transición
+    // "Quiero unirme" abre WhatsApp con este mensaje ya escrito
+    var WA_URL = 'https://wa.me/525531095907?text=' + encodeURIComponent('¡Hola! Deseo recibir informes sobre los cursos y las promociones.');
+
+    function setProgress(pct) {
+        document.getElementById('progress-bar-fill').style.width = pct + '%';
+        document.getElementById('sq-progress').setAttribute('aria-valuenow', Math.round(pct));
+    }
+    function pick(btn) {
+        if (!btn) return;
+        var step = btn.closest('.sq-step');
+        if (step) {
+            step.querySelectorAll('.sq-option').forEach(function (b) { b.classList.remove('is-picked'); });
+            answers[step.id] = btn.dataset.value;
+        }
+        btn.classList.add('is-picked');
+    }
+    function show(id, noScroll) {
+        var target = document.getElementById(id);
+        if (!target) return;
+        document.querySelectorAll('#questionnaire .sq-step').forEach(function (el) { el.classList.add('hidden'); });
+        target.classList.remove('hidden');
+        setProgress((PROGRESS[id] / TOTAL) * 100);
+        var box = document.getElementById('questionnaire');
+        if (!noScroll && box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+    function goSection(section) {
+        if (typeof showContent === 'function') showContent(section);
+        else location.hash = section;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function resetQuiz() {
+        Object.keys(answers).forEach(function (k) { delete answers[k]; });
+        document.querySelectorAll('#questionnaire .sq-option').forEach(function (b) { b.classList.remove('is-picked'); });
+        show('q1', true);
+    }
+
+    // Avanza a la pantalla indicada (con una breve pausa para ver la opción marcada)
+    window.sqGo = function (id, btn) {
+        if (busy) return;
+        busy = true;
+        pick(btn);
+        setTimeout(function () { show(id); busy = false; }, btn ? 120 : 0);
+    };
+
+    // "¡Totalmente, quiero unirme!": abre WhatsApp con el mensaje de informes y lleva a Contacto
+    window.sqJoin = function (btn) {
+        if (busy) return;
+        busy = true;
+        pick(btn);
+        setProgress(100);
+        var w = window.open(WA_URL, '_blank');          // debe ocurrir dentro del clic para que no lo bloquee el navegador
+        if (w) { try { w.opener = null; } catch (e) {} }
+        else { window.location.href = WA_URL; }         // si bloquea la ventana nueva, abre en esta misma pestaña
+        setTimeout(function () { goSection('contacto'); resetQuiz(); busy = false; }, 400);
+    };
+
+    // Termina el cuestionario y lleva a la sección indicada
+    window.sqFinish = function (section) {
+        setProgress(100);
+        setTimeout(function () { goSection(section); resetQuiz(); }, 300);
+    };
+})();
+
+/* ===== Desplazamientos ===== */
+function irA(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+function verMercado() {
+    showContent('aprende');
+    setTimeout(() => irA('mercado-bloque'), 700);
+}
