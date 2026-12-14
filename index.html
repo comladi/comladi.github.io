@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <script>if (location.hash === '#recursos') location.replace('/recursos.html');</script>
+    <script>if (location.hash.length > 1) document.documentElement.classList.add('sin-intro');</script>
+    <style>.sin-intro #welcome-section { display: none !important; }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <script>
@@ -523,17 +525,17 @@
                         <div class="module">
                             <h3>Aprende a leer el mercado</h3>
                             <p>Entenderás qué significan los principales indicadores financieros.</p>
-                            <a href="#mercado-bloque" onclick="verMercado(); return false;" class="cta-button">Ver el tablero <span aria-hidden="true">→</span></a>
                         </div>
                         <!-- Garantía Anti-Humo -->
                         <div class="module module-guarantee">
                             <h3>Garantía antihumo</h3>
                             <p>Nuestra única meta es la educación en ciberseguridad y la soberanía de tus datos.</p>
                             <a href="#presentacion" onclick="showContent('presentacion'); return false;" class="cta-button cta-next">Ir a ¿Sabías que…? <span aria-hidden="true">→</span></a>
+                            <a href="#mercado-bloque" onclick="verMercado(); return false;" class="cta-button">Ver el tablero <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
 
-                    <button class="carousel-button prev" id="prev-button-razones" onclick="moveSlideRazones(-1)" aria-label="Razón anterior">&lt;</button>
+                    <button class="carousel-button prev hidden" id="prev-button-razones" onclick="moveSlideRazones(-1)" aria-label="Razón anterior">&lt;</button>
                     <button class="carousel-button next" id="next-button-razones" onclick="moveSlideRazones(1)" aria-label="Razón siguiente">&gt;</button>
 
                     <div class="carousel-dots" id="carousel-dots-razones">
@@ -965,7 +967,7 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
     <script type="module" src="figura3d.js?v=6"></script>
 <!-- ======================================================== -->
 <!-- BOTÓN FLOTANTE DE WHATSAPP                               -->
