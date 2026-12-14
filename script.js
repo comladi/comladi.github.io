@@ -379,3 +379,14 @@ function verMercado() {
     showContent('aprende');
     setTimeout(() => irA('mercado-bloque'), 700);
 }
+
+/* ===== Enlaces directos: /#seccion y /recursos.html ===== */
+(function () {
+    function abrirDesdeHash() {
+        const id = location.hash.slice(1);
+        if (id === 'recursos') { location.replace('/recursos.html'); return; }
+        if (id && document.getElementById(id + '-content')) showContent(id);
+    }
+    document.addEventListener('DOMContentLoaded', abrirDesdeHash);
+    window.addEventListener('hashchange', abrirDesdeHash);
+})();

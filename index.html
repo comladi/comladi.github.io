@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3NCP6ZF');</script>
-<!-- End Google Tag Manager -->
     <meta charset="UTF-8">
+    <script>if (location.hash === '#recursos') location.replace('/recursos.html');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <script>
@@ -59,10 +53,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NCP6ZF"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
     <!-- Immersive Welcome Section -->
     <section id="welcome-section" aria-live="polite">
         <div id="particles-js"></div>
@@ -90,7 +80,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li><a href="#sobre-nosotros" onclick="showContent('sobre-nosotros'); return false;">Sobre nosotros</a></li>
                                         <li><a href="#presentacion" onclick="showContent('presentacion'); return false;">¿Sabías que…?</a></li>
                     <li><a href="#aprende" onclick="showContent('aprende'); return false;">Aprende</a></li>
-                    <li><a href="#recursos" onclick="showContent('recursos'); return false;">Recursos</a></li>
+                    <li><a href="/recursos.html">Recursos</a></li>
                     <li><a href="#contacto" onclick="showContent('contacto'); return false;">Contacto</a></li>
                 </ul>
                 <div class="nav-actions">
@@ -560,31 +550,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </article>
         </section>
 
-        <!-- Recursos Section -->
-        <section id="recursos-content" class="content">
-            <article>
-                <h2 class="section-title">Recursos</h2>
-                <p>Material de libre acceso para preparar, acompañar y ampliar el curso.</p>
-                <div class="recursos-grid">
-                    <a class="recurso-card" href="/anexos">
-                        <h3>Anexos</h3>
-                        <p>Historia, economía y tecnología: definiciones y contexto.</p>
-                        <span class="category-badge">Recomendado antes del curso</span>
-                    </a>
-                    <a class="recurso-card" href="/apendice">
-                        <h3>Apéndice</h3>
-                        <p>Casos de uso, pruebas de concepto, sistemas de pago y banca.</p>
-                        <span class="category-badge">Para quienes cursan o ya tomaron el curso</span>
-                    </a>
-                    <a class="recurso-card" href="/glosario">
-                        <h3>Glosario</h3>
-                        <p>Conceptos para ampliar la lectura, con fuentes oficiales primarias.</p>
-                        <span class="category-badge">Para consultar en cualquier momento</span>
-                    </a>
-                </div>
-            </article>
-        </section>
-
         <!-- ¿Sabías que…? Section — Quiz unificado (¿Sabías que…? + Aprende) -->
         <!-- Cada pantalla es una pregunta o una respuesta; se avanza únicamente al contestar.
              Las diapositivas originales de "¿Sabías que…?" aparecen como respuesta/explicación. -->
@@ -1000,7 +965,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
     <script type="module" src="figura3d.js?v=6"></script>
 <!-- ======================================================== -->
 <!-- BOTÓN FLOTANTE DE WHATSAPP                               -->
