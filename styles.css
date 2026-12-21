@@ -1409,3 +1409,44 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
     #contacto-content .ct-channel--principal .ct-icon .icono { width: 2rem; height: 2rem; }
     #contacto-content .ct-channel--principal::after { display: none; }
 }
+
+/* ==========================================================================
+   CONTACTO · cabecera editorial (misma familia visual que el hero) + selector de curso
+   ========================================================================== */
+#contacto-content .ct-head { position: relative; isolation: isolate; text-align: center; padding: clamp(.75rem, 2.5vw, 1.5rem) 0 var(--p0); }
+#contacto-content .ct-head::before { content: ""; position: absolute; inset: -12% 0 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 42%, var(--hero-spot), transparent 70%),
+        linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 25%, transparent 78%); }
+#contacto-content .ct-head .category-badge { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: .5rem; }
+#contacto-content .ct-head .category-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 10px var(--color-primary); }
+#contacto-content .ct-head h2.section-title { max-width: 20ch; margin: .25rem auto .6rem; font-size: clamp(1.8rem, 4.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance;
+    background: none; -webkit-text-fill-color: var(--text-strong); color: var(--text-strong); filter: none; }
+#contacto-content .ct-head h2.section-title::after { display: none; }
+#contacto-content .ct-acento { background: linear-gradient(100deg, var(--color-secondary), var(--color-primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+#contacto-content .ct-head p { max-width: 46ch; margin: 0 auto; font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.5; color: var(--text-strong); opacity: .74; }
+
+/* Selector de curso */
+#contacto-content .ct-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#contacto-content .ct-chips-label { flex: 1 0 100%; font-family: var(--font-primary); font-size: .85rem; font-weight: 600; color: var(--text-strong); }
+#contacto-content .ct-chip { font-family: var(--font-reading); font-size: .9rem; font-weight: 500; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; touch-action: manipulation;
+    background: var(--tint-1); border: 1px solid var(--line-strong); color: var(--text-muted); transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+#contacto-content .ct-chip:hover { border-color: var(--glow-line); color: var(--text-strong); }
+#contacto-content .ct-chip:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+#contacto-content .ct-chip.is-active { background: var(--tint-primary-strong); border-color: var(--color-primary); color: var(--text-strong); }
+#contacto-content .ct-chips-nota { flex: 1 0 100%; margin: .25rem 0 0; font-family: var(--font-reading); font-size: .85rem; line-height: 1.4; color: var(--text-muted); }
+/* En Contacto, el botón flotante de WhatsApp sobra: ya está el canal principal */
+body:has(#contacto-content.active) .wa-float { display: none !important; }
+
+/* Contacto compacto: los tres canales caben sin bajar en una pantalla de laptop */
+#contacto-content .ct-shell { margin-top: var(--p0); }
+#contacto-content .ct-channels-panel { padding: var(--p1); gap: var(--p0); }
+#contacto-content .ct-channel--sec { grid-template-columns: 2.618rem minmax(0, 1fr); align-items: center; }
+#contacto-content .ct-channel--sec .ct-icon { width: 2.618rem; height: 2.618rem; }
+#contacto-content .ct-channel--sec .ct-icon .icono { width: 1.618rem; height: 1.618rem; }
+#contacto-content .ct-chips-nota { text-align: left; }
+#contacto-content .ct-head { margin-top: -2rem; padding-top: 0; }
+@media (max-width: 560px) { #contacto-content .ct-head { margin-top: 0; padding-top: .75rem; } }

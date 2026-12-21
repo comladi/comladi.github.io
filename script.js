@@ -557,3 +557,25 @@ function verMercado() {
     box.querySelectorAll('[data-dx-destino]').forEach(b =>
         b.addEventListener('click', () => irA(b.dataset.dxDestino)));
 })();
+
+/* ==========================================================================
+   CONTACTO · el curso elegido viaja en el mensaje de WhatsApp
+   ========================================================================== */
+(function () {
+    const wa = document.getElementById('whatsapp-link-contacto');
+    const chips = document.querySelectorAll('#contacto-content .ct-chip');
+    const nota = document.getElementById('ct-chips-nota');
+    if (!wa || !chips.length) return;
+    const BASE = 'https://wa.me/525531095907?text=';
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        chips.forEach(c => {
+            c.classList.toggle('is-active', c === chip);
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        });
+        const curso = chip.dataset.curso;
+        wa.href = BASE + encodeURIComponent(curso
+            ? '¡Hola! Deseo informes sobre el curso "' + curso + '".'
+            : '¡Hola! Deseo informes sobre los cursos de criptomonedas.');
+        if (nota) nota.textContent = curso ? 'El chat se abrirá con el curso «' + curso + '».' : 'El chat se abrirá con tu consulta general.';
+    }));
+})();
