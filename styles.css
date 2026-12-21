@@ -1300,3 +1300,112 @@ p { max-width: var(--measure); margin-bottom: var(--p1); line-height: var(--lh-b
 }
 
 .wa-float:hover { transform: scale(1.1) translateY(-3px); }
+
+
+/* ==========================================================================
+   HERO DEL INICIO · acabado editorial (eyebrow · H1 con foco · subtítulo · fondo con profundidad)
+   ========================================================================== */
+:root, :root[data-theme=dark] { --hero-grid: rgba(255, 255, 255, .055); --hero-spot: rgba(0, 204, 255, .20); }
+:root[data-theme=light] { --hero-grid: rgba(15, 27, 51, .07); --hero-spot: rgba(0, 150, 220, .16); }
+
+/* Fondo: cuadrícula tenue que se desvanece hacia los bordes + resplandor radial detrás del título */
+.hero-card::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 45% at 50% 34%, var(--hero-spot), transparent 70%),
+        linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 38%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 38%, #000 25%, transparent 78%); }
+.content .hero-card { aspect-ratio: auto; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+.hero-card:before { z-index: 0; }
+.hero-card > * { z-index: 1; }
+
+/* Eyebrow con punto de acento */
+.hero-card .category-badge { display: inline-flex; align-items: center; gap: .55rem; }
+.hero-card .category-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 10px var(--color-primary); }
+
+/* H1: 2-3 líneas, peso alto, interlineado cerrado, tracking negativo */
+.content .hero-card h1 { max-width: 24ch; margin: .25rem auto 1.1rem; font-size: clamp(1.8rem, 5.6vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance;
+    background: none; -webkit-text-fill-color: var(--text-strong); color: var(--text-strong); filter: none; }
+/* Punto focal: solo dos palabras, con degradado */
+.content .hero-card h1 .h1-acento { background: linear-gradient(100deg, var(--color-secondary), var(--color-primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Subtítulo corto y nota, con contraste por opacidad */
+.content .hero-card .hero-lead { max-width: 46ch; margin: 0 auto .9rem; font-size: clamp(1.05rem, 2.2vw, 1.3rem) !important; line-height: 1.5 !important; font-weight: 400; color: var(--text-strong); opacity: .74; }
+.content .hero-card .hero-nota { max-width: 52ch; margin: 0 auto 1.5rem; font-size: .95rem !important; line-height: 1.55 !important; color: var(--text-strong); opacity: .5; }
+
+/* ==========================================================================
+   DIAGNÓSTICO DE NIVEL (inicio) · mismo aspecto que el cuestionario "¿Sabías que…?"
+   ========================================================================== */
+#diagnostico { width: 100%; max-width: 700px; margin: 2rem auto; scroll-margin-top: 90px; }
+#diagnostico .dx-intro { font-family: var(--font-reading); font-size: var(--font-size-reading); line-height: var(--line-height-reading); color: var(--text-soft); text-align: center; margin: 0 auto; }
+#diagnostico .dx-panel { background: var(--surface); background-image: var(--surface-gradient); border: var(--border-glow); padding: 3.5rem 2.5rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); text-align: left; }
+#diagnostico .dx-step { animation: sqFade 0.2s ease-out; }
+#diagnostico .dx-q { font-family: var(--font-primary); font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 600; line-height: 1.35; color: var(--color-primary); margin: 0 0 1.5rem; text-align: left; }
+#diagnostico .dx-q:focus { outline: none; }
+#diagnostico .dx-tag { font-family: var(--font-primary); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-secondary); margin: 0 0 .75rem; text-align: left; }
+#diagnostico .dx-tag:empty { display: none; }
+#diagnostico .dx-lead { font-family: var(--font-reading); font-size: var(--font-size-reading); color: var(--text-strong); font-weight: 600; margin: 0 0 1rem; border-left: 4px solid var(--color-primary); padding-left: 1.1rem; text-align: left; }
+#diagnostico .dx-curso { font-family: var(--font-primary); font-size: 1.2rem; font-weight: 600; color: var(--text-strong); margin: 0 0 1.25rem; text-align: left; }
+
+/* Opciones: botón completo clicable */
+#diagnostico .dx-option { font-family: var(--font-reading); font-size: var(--font-size-reading); line-height: var(--line-height-reading); display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.15rem 1.5rem; margin: 0 0 1rem; background: var(--tint-1); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+#diagnostico .dx-option::after { content: "›"; font-size: 1.5rem; line-height: 1; color: var(--color-primary); opacity: .6; transition: transform .2s ease, opacity .2s ease; }
+#diagnostico .dx-option:hover, #diagnostico .dx-option:focus-visible { background: var(--tint-primary); border: 1px solid var(--glow-line); color: var(--text-strong); outline: none; }
+#diagnostico .dx-option:hover::after { opacity: 1; transform: translateX(4px); }
+#diagnostico .dx-option.is-picked { background: var(--tint-primary-strong); border: 1px solid var(--color-primary); color: var(--text-strong); }
+
+/* Botones de acción (reutilizan .cta-button del sitio) */
+#diagnostico .cta-button { animation: none; margin-left: 0; margin-right: 0; border: 0; cursor: pointer; font-family: var(--font-primary); white-space: normal; text-align: center; }
+#diagnostico .dx-fila { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-start; margin-bottom: 1.5rem; }
+#diagnostico .dx-fila .cta-button { margin: 0; }
+#diagnostico #dx-basico, #diagnostico #dx-invitacion, #diagnostico #dx-muestra { margin-bottom: 1.5rem; }
+
+/* Enlaces discretos: Anterior · Ahora no · Volver a empezar */
+#diagnostico .dx-back { display: block; font-family: var(--font-reading); font-size: .95rem; font-weight: 500; padding: .55rem 0; margin-top: .5rem; background: transparent; border: 0; color: var(--text-muted); text-decoration: underline; cursor: pointer; touch-action: manipulation; }
+#diagnostico .dx-back:hover { color: var(--color-primary); }
+#diagnostico .dx-back:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+@media (max-width: 640px) {
+    #diagnostico .dx-panel { padding: 2.25rem 1.25rem; }
+    #diagnostico .dx-option { padding: 1rem; }
+}
+#diagnostico #dx-progress { scroll-margin-top: 90px; margin-top: 1rem; }
+
+/* Títulos de las páginas de curso: ya no son <h1> (el único H1 es el del inicio), conservan el mismo aspecto */
+.content h2.titulo-curso { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -.028em; line-height: var(--lh-title); margin-top: 0; margin-bottom: 1.5rem; text-align: center; background: var(--heading-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: var(--heading-filter); }
+
+/* Contacto con un solo panel (la oferta está comentada en index.html): tarjeta centrada */
+#contacto-content .ct-shell--solo { grid-template-columns: minmax(0, 36rem); justify-content: center; }
+
+/* ==========================================================================
+   CONTACTO · canal principal (WhatsApp) + dos canales secundarios
+   ========================================================================== */
+#contacto-content .ct-shell--solo { grid-template-columns: minmax(0, 40rem); }
+#contacto-content .ct-channels { display: flex; flex-direction: column; gap: var(--p0); }
+
+/* Principal */
+#contacto-content .ct-channel--principal { grid-template-columns: 4.236rem minmax(0, 1fr) auto; gap: var(--p0); padding: var(--p0) var(--p1); border-color: var(--color-primary);
+    background: linear-gradient(135deg, var(--tint-secondary), var(--tint-primary)); box-shadow: 0 14px 34px -18px var(--color-primary); }
+#contacto-content .ct-channel--principal .ct-icon { width: 4.236rem; height: 4.236rem; }
+#contacto-content .ct-channel--principal .ct-icon .icono { width: 2.618rem; height: 2.618rem; }
+#contacto-content .ct-channel--principal .ct-text { gap: 4px; }
+#contacto-content .ct-channel--principal strong { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.2; }
+#contacto-content .ct-channel--principal small { font-size: .9rem; opacity: 1; }
+#contacto-content .ct-tag { align-self: flex-start; font-family: var(--font-primary); font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-primary); }
+#contacto-content .ct-channel--principal:hover, #contacto-content .ct-channel--principal:focus-visible { background: linear-gradient(135deg, var(--tint-secondary), var(--tint-primary-strong)); transform: translateY(-2px); }
+
+/* Secundarios: dos mosaicos */
+#contacto-content .ct-channels-sec { display: grid; grid-template-columns: 1fr 1fr; gap: var(--p0); }
+#contacto-content .ct-channel--sec { grid-template-columns: 1fr; justify-items: start; align-content: start; gap: var(--p-1); padding: var(--p0); }
+#contacto-content .ct-channel--sec::after { display: none; }
+#contacto-content .ct-channel--sec:hover, #contacto-content .ct-channel--sec:focus-visible { transform: translateY(-3px); }
+
+@media (max-width: 560px) {
+    #contacto-content .ct-channels-sec { grid-template-columns: 1fr; }
+    #contacto-content .ct-channel--sec { grid-template-columns: 2.618rem minmax(0, 1fr); align-items: center; }
+    #contacto-content .ct-channel--principal { grid-template-columns: 3.236rem minmax(0, 1fr); padding: var(--p0); }
+    #contacto-content .ct-channel--principal .ct-icon { width: 3.236rem; height: 3.236rem; }
+    #contacto-content .ct-channel--principal .ct-icon .icono { width: 2rem; height: 2rem; }
+    #contacto-content .ct-channel--principal::after { display: none; }
+}

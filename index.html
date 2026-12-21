@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3NCP6ZF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5FSKV2K"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     <script>if (location.hash === '#recursos') location.replace('/recursos.html');</script>
     <script>if (location.hash.length > 1) document.documentElement.classList.add('sin-intro');</script>
     <style>.sin-intro #welcome-section { display: none !important; }</style>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <script>
         /* Aplica el tema guardado (o el del sistema) antes de pintar, para evitar parpadeos */
@@ -58,7 +58,7 @@
     <title>CursoCripto: aprende criptomonedas y blockchain desde cero</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
     <!-- Immersive Welcome Section -->
@@ -86,7 +86,7 @@
                     <li><a href="#inicio" class="active" onclick="showContent('inicio'); return false;">Inicio</a></li>
                     <li><a href="#cursos" onclick="showContent('cursos'); return false;">Cursos</a></li>
                     <li><a href="#sobre-nosotros" onclick="showContent('sobre-nosotros'); return false;">Sobre nosotros</a></li>
-                                        <li><a href="#presentacion" onclick="showContent('presentacion'); return false;">¿Sabías que…?</a></li>
+                    <li><a href="#presentacion" onclick="showContent('presentacion'); return false;">¿Sabías que…?</a></li>
                     <li><a href="#aprende" onclick="showContent('aprende'); return false;">Aprende</a></li>
                     <li><a href="/recursos.html">Recursos</a></li>
                     <li><a href="#contacto" onclick="showContent('contacto'); return false;">Contacto</a></li>
@@ -114,13 +114,75 @@
             <!-- Hero Banner de Conversión -->
             <article class="article-card hero-card">
                 <span class="category-badge">El futuro del dinero</span>
-                <h1>Criptomonedas y blockchain</h1>
-                <p class="hero-lead">
-                Aprende de forma clara y práctica a dominar las tecnologías que están redefiniendo la economía global.</p>
-                <p>No necesitas ser experto en finanzas ni en tecnología. El curso está diseñado especialmente para quienes quieren ir un paso adelante.</p>
+                <h1>Aprende criptomonedas y blockchain <span class="h1-acento">desde cero</span></h1>
+                <p class="hero-lead">De forma clara y práctica, domina las tecnologías que están redefiniendo la economía global.</p>
+                <p class="hero-nota">No necesitas ser experto en finanzas ni en tecnología. El curso está diseñado especialmente para quienes quieren ir un paso adelante.</p>
 
                 <div class="hero-actions">
                     <a href="#curso-101" class="cta-button" onclick="showContent('cursos'); return false;">Explorar Cursos</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- Diagnóstico de nivel · página propia (se abre desde el final de Cursos) -->
+        <section id="diagnostico-content" class="content">
+            <!-- Diagnóstico de nivel (antes quiz.html): recomienda el curso según lo que ya sabes.
+                 Estilos: styles.css (#diagnostico) · Lógica: script.js (bloque "Diagnóstico de nivel") -->
+            <article id="diagnostico" aria-labelledby="dx-titulo">
+                <h2 class="section-title" id="dx-titulo"><span class="title-emoji">🧭</span> ¿Cuál es tu nivel?</h2>
+                <p class="dx-intro">Responde unas preguntas y te recomendamos el curso ideal para ti.</p>
+
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del diagnóstico" id="dx-progress">
+                    <div class="progress-bar-fill" id="dx-progress-fill"></div>
+                </div>
+
+                <div class="dx-panel">
+                    <!-- 1 · Nivel -->
+                    <div id="dx-s1" class="dx-step">
+                        <h3 class="dx-q" id="dx-q-nivel">¿Qué tanto sabes de criptomonedas y blockchain?</h3>
+                        <div class="dx-opts" role="group" aria-labelledby="dx-q-nivel">
+                            <button type="button" class="dx-option" data-dx-nivel="A">Casi nada. Quiero que me lo expliquen desde cero.</button>
+                            <button type="button" class="dx-option" data-dx-nivel="B">He escuchado cosas, pero me falta ordenar las ideas y entender cómo encajan.</button>
+                            <button type="button" class="dx-option" data-dx-nivel="C">Ya sé del tema. Quiero ponerme a prueba.</button>
+                        </div>
+                    </div>
+
+                    <!-- 2 · Preguntas (una a la vez) -->
+                    <div id="dx-s2" class="dx-step hidden">
+                        <p class="dx-tag" id="dx-tag"></p>
+                        <h3 class="dx-q" id="dx-pregunta"></h3>
+                        <div class="dx-opts" id="dx-opciones" role="group" aria-labelledby="dx-pregunta"></div>
+                        <button type="button" class="dx-back" id="dx-anterior">← Anterior</button>
+                    </div>
+
+                    <!-- 3 · Resultado y curso recomendado -->
+                    <div id="dx-s3" class="dx-step hidden">
+                        <p class="dx-tag" id="dx-puntos"></p>
+                        <h3 class="dx-q" id="dx-resultado" tabindex="-1"></h3>
+
+                        <div id="dx-invitacion" class="hidden">
+                            <button type="button" class="cta-button" id="dx-ir-siguiente"></button>
+                        </div>
+
+                        <div id="dx-cursos">
+                            <p class="dx-lead">Curso recomendado:</p>
+                            <div class="dx-fila hidden" id="dx-avanzados">
+                                <button type="button" class="cta-button" data-dx-destino="web3">Inscribirme a Web3</button>
+                                <button type="button" class="cta-button" data-dx-destino="nft">Inscribirme a NFT</button>
+                            </div>
+                            <div id="dx-basico">
+                                <h4 class="dx-curso">¿Qué son las criptomonedas?</h4>
+                                <button type="button" class="cta-button" data-dx-destino="cripto">Inscribirme</button>
+                            </div>
+                            <button type="button" class="dx-back" id="dx-ahora-no">Ahora no</button>
+                        </div>
+
+                        <div id="dx-muestra" class="hidden">
+                            <button type="button" class="cta-button" data-dx-destino="muestra">Ver clase muestra gratis</button>
+                        </div>
+
+                        <button type="button" class="dx-back" id="dx-reiniciar">↺ Volver a empezar</button>
+                    </div>
                 </div>
             </article>
         </section>
@@ -244,7 +306,7 @@
                             </div>
 
                             <div class="u-ancho learn-more-action" id="cursos-learn-more">
-                                <a href="#sobre-nosotros" onclick="showContent('sobre-nosotros'); return false;" class="u-ancho cta-button sobre-nosotros-btn">🔍 ¡Conoce quiénes somos!</a>
+                                <a href="#diagnostico" onclick="showContent('diagnostico'); return false;" class="u-ancho cta-button sobre-nosotros-btn">🧭 ¿No sabes cuál elegir? Descubre tu nivel</a>
                             </div>
                         </aside>
                     </div>
@@ -255,7 +317,7 @@
         <!-- Curso 101 Detail Section (Carrusel limpio + revelación automática tipo PowerPoint por tema) -->
         <section id="curso-101-content" class="content courses-wide-section">
             <article>
-                <h1>Curso 101: ¿Qué son las criptomonedas?</h1>
+                <h2 class="titulo-curso">Curso 101: ¿Qué son las criptomonedas?</h2>
                 <p>✅ Diseñado para que comprendas las nuevas formas de dinero, este curso te guía por los fundamentos de las criptomonedas, su tecnología y su impacto en el sistema monetario.</p>
                 <h2>Descripción de los módulos</h2>
 
@@ -346,7 +408,7 @@
         <!-- Sección: Creación de NFT -->
         <section id="curso-nft-content" class="content">
             <article>
-                <h1>Creación de NFT</h1>
+                <h2 class="titulo-curso">Creación de NFT</h2>
                 <h2>Descripción de los módulos</h2>
 
 <div class="carousel">
@@ -400,7 +462,7 @@
         <!-- Sección: Entiende la Web3 -->
         <section id="curso-web3-content" class="content">
             <article>
-                <h1>Entiende la Web3</h1>
+                <h2 class="titulo-curso">Entiende la Web3</h2>
                 <h2>Descripción de los módulos</h2>
 
                 <div class="carousel">
@@ -581,7 +643,6 @@
                     <!-- 1 · RESPUESTA — ¿Sabías que…? (diapositiva 1) -->
                     <div id="sq-r1" class="sq-step hidden">
                         <p class="sq-fact">El mundo de las criptomonedas y los activos digitales está transformando la economía global.</p>
-                        <p class="sq-empty"></p>
                         <button type="button" class="sq-option" id="sq-r1-ok" data-value="ok" onclick="sqGo('q2', this)">💡 ¡Entendido, continuemos!</button>
                     </div>
 
@@ -830,13 +891,13 @@
         <!-- Contacto Section · distribución áurea (φ = 1.618) -->
         <section id="contacto-content" class="content">
             <article>
-                <h2 class="section-title">Criptomonedas y blockchain</h2>
-                <p>Aprende rápido, evita riesgos y lidera el futuro del dinero.</p>
+                <h2 class="section-title">Contáctanos</h2>
+                <p>Resuelve tus dudas sobre los cursos de criptomonedas y blockchain. Elige cómo prefieres escribirnos.</p>
 
-                <div class="ct-shell">
+                <div class="ct-shell ct-shell--solo">
 
-                    <!-- Panel mayor (61.8%): oferta -->
-                    <div class="ct-panel ct-offer">
+                    <!-- OFERTA (desactivada por ahora). Para reactivarla: quita este comentario y la clase ct-shell--solo del contenedor ct-shell.
+                                        <div class="ct-panel ct-offer">
                         <svg class="ct-spiral" viewBox="0 0 161.8 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
                             <g class="ct-spiral-grid">
                                 <rect x="0" y="0" width="161.8" height="100"></rect>
@@ -859,33 +920,36 @@
                             <a href="https://wa.me/525531095907?text=¡Hola!%20Deseo%20inscribirme%20al%20curso%20con%20el%2025%25%20de%20descuento%20y%20la%20consulta%20gratuita." class="cta-button ct-cta" target="_blank" rel="noopener noreferrer">¡Inscríbete ahora!</a>
                         </div>
                     </div>
+                    -->
 
                     <!-- Panel menor (38.2%): canales de contacto -->
                     <div class="ct-panel ct-channels-panel">
-                        <div class="ct-channels-head">
-                            <h3 class="ct-channels-title">Contáctanos hoy</h3>
-                            <div class="ct-sub">Comienza tu viaje cripto. Elige cómo prefieres contactarnos:</div>
-                        </div>
+                        <nav class="ct-channels" aria-label="Canales de contacto">
+                            <a href="https://wa.me/525531095907?text=%C2%A1Hola!%20Deseo%20informes%20sobre%20los%20cursos%20de%20criptomonedas." target="_blank" rel="noopener noreferrer" class="ct-channel ct-channel--principal whatsapp-link" id="whatsapp-link-contacto" aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)">
+                                <span class="ct-icon" aria-hidden="true"><img src="images/whatsapp.png" alt="" class="icono" width="32" height="32"></span>
+                                <span class="ct-text">
+                                    <span class="ct-tag">Canal principal</span>
+                                    <strong>Escríbenos por WhatsApp</strong>
+                                    <small>Cuéntanos qué curso te interesa y te orientamos.</small>
+                                </span>
+                            </a>
 
-                        <div class="ct-channels">
-                            <a href="mailto:ventas@cursocripto.com.mx?subject=Informes%20del%20curso" class="ct-channel email-link">
-                                <span class="ct-icon" aria-hidden="true">
-                                    <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <div class="ct-channels-sec">
+                                <a href="mailto:ventas@cursocripto.com.mx?subject=Informes%20del%20curso" class="ct-channel ct-channel--sec email-link">
+                                    <span class="ct-icon" aria-hidden="true">
+                                        <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M22 6L12 13L2 6" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
-                                </span>
-                                <span class="ct-text"><strong>Correo</strong><small>ventas@cursocripto.com.mx</small></span>
-                            </a>
-                            <a href="https://wa.me/525531095907" target="_blank" rel="noopener noreferrer" class="ct-channel whatsapp-link" id="whatsapp-link-contacto">
-                                <span class="ct-icon" aria-hidden="true"><img src="images/whatsapp.png" alt="" class="icono" width="32" height="32"></span>
-                                <span class="ct-text"><strong>WhatsApp</strong><small>Envíanos un mensaje</small></span>
-                            </a>
-                            <a href="tel:+525531095907" class="ct-channel telefono-link" id="telefono-link-contacto">
-                                <span class="ct-icon" aria-hidden="true"><img src="images/llamada.png" alt="" class="icono" width="32" height="32"></span>
-                                <span class="ct-text"><strong>Llamada</strong><small>Habla con nosotros</small></span>
-                            </a>
-                        </div>
+                                    </span>
+                                    <span class="ct-text"><strong>Correo</strong><small>ventas@cursocripto.com.mx</small></span>
+                                </a>
+                                <a href="tel:+525531095907" class="ct-channel ct-channel--sec telefono-link" id="telefono-link-contacto">
+                                    <span class="ct-icon" aria-hidden="true"><img src="images/llamada.png" alt="" class="icono" width="32" height="32"></span>
+                                    <span class="ct-text"><strong>Llamada</strong><small>Habla con nosotros</small></span>
+                                </a>
+                            </div>
+                        </nav>
 
                         <div class="ct-hint">En computadora, al elegir WhatsApp o Llamada, aparece un código QR para escanear con tu celular.</div>
 
@@ -901,6 +965,24 @@
 
                 </div>
             </article>
+
+            <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "CursoCripto",
+                "url": "https://cursocripto.com.mx",
+                "email": "ventas@cursocripto.com.mx",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "sales",
+                    "telephone": "+52-55-3109-5907",
+                    "email": "ventas@cursocripto.com.mx",
+                    "areaServed": "MX",
+                    "availableLanguage": "es"
+                }
+            }
+            </script>
         </section>
 
     </main>
@@ -970,25 +1052,17 @@
         </div>
     </div>
 
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/525531095907?text=%C2%A1Hola!%20Deseo%20informes%20sobre%20el%20curso%20de%20criptomonedas." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="wa-float">
+        <svg width="34" height="34" viewBox="0 0 32 32" class="wa-float-ico" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 2C8.268 2 2 8.268 2 16c0 2.482.646 4.887 1.874 7.014L2 30l7.218-1.836A13.916 13.916 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.59a11.536 11.536 0 0 1-5.882-1.6l-.422-.25-4.28 1.09 1.144-4.17-.275-.438A11.542 11.542 0 0 1 4.41 16c0-6.39 5.2-11.59 11.59-11.59 6.39 0 11.59 5.2 11.59 11.59 0 6.39-5.2 11.59-11.59 11.59zm6.353-8.675c-.348-.174-2.06-1.016-2.378-1.132-.32-.116-.552-.174-.784.174-.233.348-.899 1.132-1.103 1.364-.203.232-.407.261-.755.087-.348-.174-1.469-.541-2.798-1.727-1.034-.922-1.733-2.062-1.936-2.41-.203-.348-.022-.536.152-.71.157-.156.348-.407.523-.61.174-.203.232-.348.348-.58.116-.232.058-.436-.029-.61-.087-.174-.784-1.888-1.074-2.585-.282-.678-.569-.586-.784-.597l-.668-.01c-.232 0-.61.087-.929.436-.319.348-1.22 1.192-1.22 2.907 0 1.715 1.249 3.372 1.423 3.604.174.233 2.457 3.753 5.953 5.263.832.36 1.482.575 1.988.736.835.265 1.596.228 2.197.138.67-.1 2.06-.842 2.35-1.655.291-.813.291-1.51.203-1.655-.087-.145-.319-.232-.667-.406z"/>
+        </svg>
+        <span class="wa-float-punto"></span>
+    </a>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=11"></script>
     <script type="module" src="figura3d.js?v=6"></script>
-<!-- ======================================================== -->
-<!-- BOTÓN FLOTANTE DE WHATSAPP                               -->
-<!-- ======================================================== -->
-<a href="https://wa.me/525531095907?text=%C2%A1Hola!%20Deseo%20informes%20sobre%20el%20curso%20de%20criptomonedas." 
-   target="_blank" 
-   rel="noopener noreferrer" 
-   aria-label="Contactar por WhatsApp"
-   class="wa-float"
->
-    <!-- Icono de WhatsApp con tamaño estrictamente bloqueado en 34x34 px -->
-    <svg width="34" height="34" viewBox="0 0 32 32" class="wa-float-ico" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 2C8.268 2 2 8.268 2 16c0 2.482.646 4.887 1.874 7.014L2 30l7.218-1.836A13.916 13.916 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.59a11.536 11.536 0 0 1-5.882-1.6l-.422-.25-4.28 1.09 1.144-4.17-.275-.438A11.542 11.542 0 0 1 4.41 16c0-6.39 5.2-11.59 11.59-11.59 6.39 0 11.59 5.2 11.59 11.59 0 6.39-5.2 11.59-11.59 11.59zm6.353-8.675c-.348-.174-2.06-1.016-2.378-1.132-.32-.116-.552-.174-.784.174-.233.348-.899 1.132-1.103 1.364-.203.232-.407.261-.755.087-.348-.174-1.469-.541-2.798-1.727-1.034-.922-1.733-2.062-1.936-2.41-.203-.348-.022-.536.152-.71.157-.156.348-.407.523-.61.174-.203.232-.348.348-.58.116-.232.058-.436-.029-.61-.087-.174-.784-1.888-1.074-2.585-.282-.678-.569-.586-.784-.597l-.668-.01c-.232 0-.61.087-.929.436-.319.348-1.22 1.192-1.22 2.907 0 1.715 1.249 3.372 1.423 3.604.174.233 2.457 3.753 5.953 5.263.832.36 1.482.575 1.988.736.835.265 1.596.228 2.197.138.67-.1 2.06-.842 2.35-1.655.291-.813.291-1.51.203-1.655-.087-.145-.319-.232-.667-.406z"/>
-    </svg>
-    <!-- Punto verde en línea -->
-    <span class="wa-float-punto"></span>
-</a>
 </body>
 </html>
